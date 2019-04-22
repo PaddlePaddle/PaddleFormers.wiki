@@ -16,6 +16,7 @@ PaddleHub的数据预处理模块Reader对常见的NLP和CV任务进行了抽象
 * `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
 * `random_seed`: 随机种子，默认为None
 
+------
 
 ### hub.reader.LACClassifyReader
 #### Class `LACClassifyReader`
@@ -24,6 +25,8 @@ PaddleHub的数据预处理模块Reader对常见的NLP和CV任务进行了抽象
 **参数:**
 * `TDB`:
 *
+
+------
 
 ### hub.reader.SequenceLabelReader
 #### Class `SequenceLabelReader`
