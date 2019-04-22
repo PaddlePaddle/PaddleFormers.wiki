@@ -2,7 +2,7 @@
 
 PaddleHub是PaddlePaddle生态下的预训练模型的管理工具，旨在让PaddlePaddle生态下的开发者更便捷体验到大规模预训练模型的价值。
 
-![PaddleHub](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/paddlehub_figure.png)
+![PaddleHub](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/paddlehub_figure.jpg)
 
 PaddleHub主要包括两个功能：
 ## 命令行工具：
