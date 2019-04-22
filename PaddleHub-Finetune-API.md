@@ -2,7 +2,7 @@
 
 ![Fine-tune API 全景图](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/finetune_api_figure.png)
 
-# 类
+* Finetune [Finetune](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Finetune)
 * 迁移任务 [Task](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Task)
 * 运行配置 [RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
 * 优化策略 [Strategy](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Strategy)
