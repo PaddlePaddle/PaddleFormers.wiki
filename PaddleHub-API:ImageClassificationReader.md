@@ -12,3 +12,39 @@
 > * images_mean: 进行标准化处理时所减均值。默认为None
 > * images_std: 进行标准化处理时所除标准差。默认为None
 > * data_augmentation: 是否使用图像增广，当开启这个选项时，会对输入数据进行随机变换，包括左右对换，上下倒置，旋转一定的角度，对比度调整等
+
+**示例**
+```python
+import paddlehub as hub
+
+dataset = hub.dataset.Flowers()
+
+data_reader = hub.reader.ImageClassificationReader(
+    image_width=module.get_expected_image_width(),
+    image_height=module.get_expected_image_height(),
+    images_mean=module.get_pretrained_images_mean(),
+    images_std=module.get_pretrained_images_std(),
+    dataset=dataset)
+```
+
+#### `data_generator`
+
+**参数**
+> * batch_size: 所返回的batch reader的batch大小
+> * phase: 生成什么类型的数据集，phase只能是{train/test/val/dev/predict}中的一个，其中train表示训练集，test表示测试集，val或dev表示验证集，predict表示预测数据。默认为"train"
+> * shuffle: 是否打乱数据。默认为False
+> * data: 待预测数据，当phase为"predict"时，需要提供将预测数据填入这个字段
+
+**示例**
+```python
+...
+data_reader = hub.reader.ImageClassificationReader(
+    image_width=module.get_expected_image_width(),
+    image_height=module.get_expected_image_height(),
+    images_mean=module.get_pretrained_images_mean(),
+    images_std=module.get_pretrained_images_std(),
+    dataset=dataset)
+...
+hub.finetune_and_eval(
+    task, feed_list=feed_list, data_reader=data_reader, config=config)
+```
