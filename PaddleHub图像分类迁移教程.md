@@ -1,4 +1,4 @@
-# 图像分类Fine-tune
+# 如何使用PaddleHub进行图像分类迁移
 
 Fine-tune是[迁移学习](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/transfer_learning_turtorial.md)中使用得最多的技巧。
 
