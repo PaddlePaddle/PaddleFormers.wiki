@@ -1,1 +1,1 @@
-Welcome to the PaddleHub wiki!
+欢迎使用PaddleHub！
