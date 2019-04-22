@@ -1,1 +1,1 @@
-`@PaddlePaddle`
+PaddlePaddle, 源于产业实践的开源深度学习平台
