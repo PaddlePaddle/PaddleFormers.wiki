@@ -2,7 +2,7 @@
 ChnSentiCorp 是中文情感分析数据集，其目标是判断一段话的情感态度。
 
 
-#LCQMC
+# LCQMC
 LCQMC 是哈尔滨工业大学在自然语言处理国际顶会 COLING2018 构建的问答匹配数据集，其目标是判断两个问题的语义是否相同。
 
 #NLPCC_DPQA
