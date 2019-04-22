@@ -52,7 +52,7 @@
 > import paddlehub as hub
 > ...
 > task = hub.create_img_cls_task(
->     feature=feature_map, label=label, num_classes=2)
+>     feature=feature_map, num_classes=2)
 > main_program = task.main_program()
 > ```
 
@@ -64,7 +64,7 @@
 > import paddlehub as hub
 > ...
 > task = hub.create_img_cls_task(
->     feature=feature_map, label=label, num_classes=2)
+>     feature=feature_map, num_classes=2)
 > startup_program = task.startup_program()
 > ```
 
@@ -76,7 +76,7 @@
 > import paddlehub as hub
 > ...
 > task = hub.create_img_cls_task(
->     feature=feature_map, label=label, num_classes=2)
+>     feature=feature_map, num_classes=2)
 > inference_program = task.inference_program()
 > ```
 
@@ -88,12 +88,12 @@
 > import paddlehub as hub
 > ...
 > task = hub.create_img_cls_task(
->     feature=feature_map, label=label, num_classes=2)
+>     feature=feature_map, num_classes=2)
 > metric_variable_names = task.metric_variable_names()
 > ```
 
 
-## `method paddlehub.finetune.task.create_img_cls_task(feature, label, num_classes, hidden_units=None):`
+## `method paddlehub.finetune.task.create_img_cls_task(feature, num_classes, hidden_units=None):`
 
 基于输入的特征，添加一个或多个全连接层来创建一个[图像分类](https://github.com/PaddlePaddle/PaddleHub/tree/develop/demo/image-classification)任务用于finetune
 > ### 参数
