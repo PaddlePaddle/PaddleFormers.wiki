@@ -130,7 +130,8 @@ feed_list = [
 
 ### 启动Fine-tuning
 
-当配置好迁移任务、数据预处理、feedlist和RunConfig后，就可以启动finetune_and_eval任务了。
+当配置好迁移任务、数据预处理、`FeedList`和`RunConfig`后，就可以使用`finetune_and_eval`启动Fine-tuning任务了
+
 ```python
 hub.finetune_and_eval(
     task=cls_task, 
