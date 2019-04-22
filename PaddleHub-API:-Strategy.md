@@ -71,3 +71,36 @@ config = hub.RunConfig(
     checkpoint_dir="hub_finetune_ckpt",
     strategy=strategy)
 ```
+
+### Class `hub.finetune.strategy.L2SPFinetuneStrategy`
+
+```python
+hub.L2SPFinetuneStrategy(
+    learning_rate=1e-4,
+    optimizer_name="adam",
+    regularization_coeff=1e-3)
+```
+
+使用L2SP正则作为惩罚因子的Finetune策略
+
+**参数**
+> * learning_rate: 全局学习率。默认为1e-4
+> * optimizer_name: 优化器名称。默认为None，此时会使用Adam
+> * regularization_coeff: 正则化的λ参数。默认为1e-3
+
+**返回**
+
+`L2SPFinetuneStrategy`
+
+**示例**
+```python
+...
+strategy = hub.L2SPFinetuneStrategy()
+
+config = hub.RunConfig(
+    use_cuda=True,
+    num_epoch=10,
+    batch_size=32,
+    checkpoint_dir="hub_finetune_ckpt",
+    strategy=strategy)
+```
