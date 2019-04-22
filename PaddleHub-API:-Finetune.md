@@ -1,5 +1,4 @@
 # paddlehub.finetune
-----
 
 ### hub.finetune_and_eval
 ```python
