@@ -67,6 +67,7 @@ data_reader = hub.reader.ImageClassificationReader(
 ```
 
 #### `data_generator`
+为数据集或者指定的数据生成对应的batch reader
 
 **参数**
 > * batch_size: 所返回的batch reader的batch大小
