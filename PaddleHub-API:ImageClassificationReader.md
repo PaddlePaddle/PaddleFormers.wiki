@@ -1,6 +1,8 @@
 ## CVReader
 
-### `class paddlehub.dataset.cv_reader.ImageClassificationReader(image_width, image_height, dataset, channel_order="RGB", images_mean=None, images_std=None, data_augmentation=False)`
+### `paddlehub.dataset.cv_reader.ImageClassificationReader`
+
+Class `ImageClassificationReader`
 
 ### 参数
 > * image_width: 预期经过reader处理后的图像宽度
