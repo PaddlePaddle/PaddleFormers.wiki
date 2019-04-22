@@ -82,7 +82,7 @@ for e in ds.get_train_examples():
 * `max_seq_len`: ERNIE模型的最大序列长度，若序列长度不足，会通过padding方式补到`max_seq_len`, 若序列长度大于该值，则会以截断方式让序列长度为`max_seq_len`;
 
 
-### 创建迁移学习网络
+### 创建迁移学习任务
 
 ```python
 task = hub.create_text_cls_task(feature=pooled_output, num_classes=ds.num_labels)
@@ -91,3 +91,6 @@ task = hub.create_text_cls_task(feature=pooled_output, num_classes=ds.num_labels
 ### 配置优化策略
 
 适用于ERNIE模型的优化策略为`AdamWeightDecayStrategy`
+```python
+strategy=hub.AdamWeightDecayStrategy()
+```
