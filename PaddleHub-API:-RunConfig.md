@@ -29,6 +29,7 @@ hub.RunConfig(
 * `strategy`: finetune的策略。默认为None，此时会使用DefaultFinetuneStrategy策略
 
 **返回**
+
 `RunConfig`
 
 **示例**
