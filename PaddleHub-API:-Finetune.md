@@ -26,7 +26,7 @@
 >     image_width=resnet_module.get_excepted_image_width(),
 >     image_height=resnet_module.get_excepted_image_height(),
 >     dataset=dataset)
-
+>
 > img = input_dict["image"]
 > 
 > feature_map = output_dict["feature_map"]
