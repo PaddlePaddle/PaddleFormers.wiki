@@ -90,7 +90,13 @@ task = hub.create_text_cls_task(feature=pooled_output, num_classes=ds.num_labels
 
 ### 配置优化策略
 
-适用于ERNIE模型的优化策略为`AdamWeightDecayStrategy`
+适用于ERNIE/BERT这类Transformer模型的迁移优化策略为`AdamWeightDecayStrategy`
 ```python
-strategy=hub.AdamWeightDecayStrategy()
+strategy=hub.AdamWeightDecayStrategy(
+    learning_rate=1e-4,
+    lr_scheduler="linear_decay",
+    warmup_proportion=0.0,
+    weight_decay=0.01
+)
 ```
+
