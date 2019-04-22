@@ -105,4 +105,41 @@ strategy=hub.AdamWeightDecayStrategy(
 
 ![学习率衰减策略](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/decay_strategy.png)
 
+### 设置运行配置
+
+关于运行配置的详细信息可以查看[RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
+
+```python
+config = hub.RunConfig(
+    use_cuda=True, 
+    num_epoch=3, 
+    batch_size=32, 
+    strategy=strategy)
+```
+请根据实际情况选择`use_cuda`和`batch_size`，若出现显存不足的情况，请调低`batch_size`
+
+### feed_list
+```python
+feed_list = [
+    inputs["input_ids"].name, inputs["position_ids"].name,
+    inputs["segment_ids"].name, inputs["input_mask"].name,
+    task.variable("label").name
+]
+```
+`feed_list`的配置需要与ClassifyReader的Tensor输出顺序保持一致。请注意，此处的tensor name顺序不可以改变，因为`ClassifyReader`就是按照这一顺序返回ERNIE所需的输入tensor。
+
+### 启动Fine-tuning
+
+当配置好迁移任务、数据预处理、feedlist和RunConfig后，就可以启动finetune_and_eval任务了。
+```python
+hub.finetune_and_eval(
+    task=cls_task, 
+    data_reader=reader, 
+    feed_list=feed_list, 
+    config=config)
+```
+
+`finetune_and_eval`接口会自动完成验证集评估，并保存最优模型，并自动完成Visual DL可视化，如下图所示，在`/path/to/ckpt/vdllog`中会保存Visual DL的打点信息，如下图所示启动Visual DL后即可看到Fine-tuning的变化过程, 包括Loss变化，训练集和验证集的准确率情况等。
+![VisualDL可视化](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/finetune_vdl.png)
+
 
