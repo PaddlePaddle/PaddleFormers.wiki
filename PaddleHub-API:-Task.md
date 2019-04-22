@@ -4,7 +4,12 @@
 
 ### Class `hub.finetune.task.Task`
 ```python
-
+hub.Task(
+    task_type,
+    graph_var_dict,
+    main_program,
+    startup_program,
+    inference_program=None)
 ```
 
 **参数**
