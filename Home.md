@@ -8,7 +8,8 @@ PaddleHub主要包括两个功能：
 ## 命令行工具：
 
 借鉴了Anaconda和PIP等软件包管理的理念，开发了PaddleHub命令行工具。可以方便快捷的完成模型的搜索、下载、安装、升级、预测等功能。
-
+更加详细的使用说明可以参考
+[PaddleHub命令行工具](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7)
 
 ## Fine-tune API:
 
