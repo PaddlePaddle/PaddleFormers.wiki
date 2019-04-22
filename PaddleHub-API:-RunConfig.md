@@ -16,7 +16,8 @@ hub.RunConfig(
     enable_memory_optim=True, 
     strategy=None)`
 ```
-### 参数
+**参数:**
+
 * `log_interval`: 打印训练日志的周期。默认为10
 * `eval_interval`: 进行评估的周期。默认为100
 * `save_ckpt_interval`: 保存checkpoint的周期。默认为None
