@@ -22,11 +22,8 @@
 > # 根据模型名字创建Module
 > resnet = hub.Module(name = "resnet_v2_50_imagenet")
 > input_dict, output_dict, program = resnet.context(trainable=True)
-> with fluid.program_guard(program):
->     label = fluid.layers.data(name="label", dtype="int64", shape=[1])
->     feature_map = output_dict["feature_map"]
->     task = hub.create_img_cls_task(
->         feature=feature_map, label=label, num_classes=2)
+> feature_map = output_dict["feature_map"]
+> task = hub.create_img_cls_task(feature=feature_map, num_classes=2)
 > ```
 
 ## `variable(var_name)`
@@ -40,7 +37,7 @@
 > import paddlehub as hub
 > ...
 > task = hub.create_img_cls_task(
->     feature=feature_map, label=label, num_classes=2)
+>     feature=feature_map, num_classes=2)
 > task.variable("loss")
 > ```
 
@@ -115,13 +112,9 @@
 >
 > module = hub.Module(name="resnet_v2_50_imagenet")
 > inputs, outputs, program = module.context(trainable=True)
->
-> with fluid.program_guard(program):
->     label = fluid.layers.data(name="label", shape=[1], dtype='int64')
->     feature_map = outputs['feature_map']
->
->     cls_task = hub.create_img_cls_task(
->         feature=feature_map, label=label, num_classes=2, hidden_units = [20, 10])
+> feature_map = outputs['feature_map']
+> cls_task = hub.create_img_cls_task(
+>         feature=feature_map, num_classes=2, hidden_units = [20, 10])
 > ```
 
 
@@ -147,14 +140,11 @@
 > module = hub.Module(name="ernie")
 > inputs, outputs, program = module.context(
 >     trainable=True, max_seq_len=max_seq_len)
->
-> with fluid.program_guard(program):
->     sequence_output = outputs["sequence_output"]
->
->     seq_label_task = hub.create_seq_label_task(
->          feature=sequence_output,
->          seq_len=seq_len,
->          num_classes=dataset.num_labels)
+> sequence_output = outputs["sequence_output"]
+> seq_label_task = hub.create_seq_label_task(
+>     feature=sequence_output,
+>     seq_len=seq_len,
+>     num_classes=dataset.num_labels)
 > ```
 
 
