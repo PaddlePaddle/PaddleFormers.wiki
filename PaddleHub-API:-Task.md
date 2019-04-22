@@ -170,13 +170,9 @@
 > module = hub.Module(name="ernie")
 > inputs, outputs, program = module.context(
 >     trainable=True, max_seq_len=max_seq_len)
->
-> with fluid.program_guard(program):
->     label = fluid.layers.data(name="label", shape=[1], dtype='int64')
->     pooled_output = outputs["pooled_output"]
->
->     cls_task = hub.create_text_cls_task(
->         feature=pooled_output, num_classes=2, hidden_units = [20, 10])
+> pooled_output = outputs["pooled_output"]
+> cls_task = hub.create_text_cls_task(
+>     feature=pooled_output, num_classes=2, hidden_units = [20, 10])
 > ```
 
 
