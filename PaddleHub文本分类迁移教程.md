@@ -103,6 +103,6 @@ strategy=hub.AdamWeightDecayStrategy(
 * `warmup_proprotion`: 训练预热的比例，若设置为0.1, 则会在前10%的训练step中学习率逐步提升到`learning_rate`
 * `weight_decay`: 权重衰减，类似模型正则项策略，避免模型overfitting
 
-![学习率衰减策略](https://bj.bcebos.com/v1/paddlehub/resources/decay_strategy.png)
+![学习率衰减策略](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/decay_strategy.png)
 
 
