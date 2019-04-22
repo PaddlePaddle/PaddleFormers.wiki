@@ -1,8 +1,8 @@
 # 如何使用PaddleHub进行图像分类迁移
 
-Fine-tune是[迁移学习](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/transfer_learning_turtorial.md)中使用得最多的技巧。
+Fine-tune是[迁移学习](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/transfer_learning_turtorial.md)中使用得最多的技巧之一。
 
-其主要理念在于，通过对预训练模型进行结构和参数的`微调`来实现模型迁移，从而达到迁移学习的目的。
+其主要思想是通过对预训练模型进行结构和参数的`微调`来实现模型迁移，从而达到迁移学习的目的。
 
 本文以Kaggle的猫狗分类数据集为例子，详细了介绍如何在PaddleHub中进行CV方向的finetune
 
