@@ -22,7 +22,9 @@ PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介
 > `--output_path`：用于指定存放下载文件的目录，默认为当前目录
 >
 > `--uncompress`：是否对下载的压缩包进行解压，默认不解压
-
+>
+> `--type`：指定下载的资源类型，当指定Model时，download只会下载Model的资源。默认为All，此时会优先搜索Module资源，如果没有相关的Module资源，则搜索Model
+>
 ## `search`
 
 通过关键字在服务端检索匹配的Module/Model，当想要查找某个特定模型的Module/Model时，使用search命令可以快速得到结果，例如`hub search ssd`命令，会查找所有包含了ssd字样的Module/Model，命令支持正则表达式，例如`hub search ^s.*`搜索所有以s开头的资源。
