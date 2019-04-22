@@ -38,7 +38,7 @@ PaddleHub的数据预处理模块Reader对常见的NLP和CV任务进行了抽象
 
 ## CVReader
 
-### `hub.reader.cv_reader.ImageClassificationReader`
+### hub.reader.cv_reader.ImageClassificationReader
 
 #### Class `ImageClassificationReader`
 适用于图像分类数据的预处理器。会修改输入图像的尺寸、进行标准化处理、图像增广处理等操作。
