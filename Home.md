@@ -9,10 +9,22 @@ PaddleHub主要包括两个功能：
 
 借鉴了Anaconda和PIP等软件包管理的理念，开发了PaddleHub命令行工具。可以方便快捷的完成模型的搜索、下载、安装、升级、预测等功能。
 更加详细的使用说明可以参考
-[PaddleHub命令行工具](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7)
+[PaddleHub命令行工具](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7)。
+
+目前的预训练模型覆盖了图像分类、目标检测、词法分析、Transformer、情感分析五大类。
+未来会持续开放更多类型的深度学习模型供开发者更便捷的使用PaddlePaddle生态下的预训练模型。
+
 
 ## Fine-tune API:
 
-方便开发者基于大规模预训练模型完成Fine-tuning的功能，让预训练模型能更好服务于用户特定场景的应用。通过大规模预训练模型结合Fine-tuning，可以在更短的时间完成模型的收敛。
+方便开发者基于大规模预训练模型完成Fine-tuning的功能，让预训练模型能更好服务于用户特定场景的应用。通过大规模预训练模型结合Fine-tuning，可以在更短的时间完成模型的收敛，同时具备更好的泛化能力。
 
 ![PaddleHub-Finetune](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/paddlehub_finetune.jpg)
+
+更多关于Fine-tune API的详细信息和应用案例可以参考：
+
+* [PaddleHub Fine-tune API](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-Finetune-API)
+
+* [PaddleHub文本分类迁移教程](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB%E8%BF%81%E7%A7%BB%E6%95%99%E7%A8%8B)
+
+* [PaddleHub图像分类迁移教程](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub%E5%9B%BE%E5%83%8F%E5%88%86%E7%B1%BB%E8%BF%81%E7%A7%BB%E6%95%99%E7%A8%8B)
