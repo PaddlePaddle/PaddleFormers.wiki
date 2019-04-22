@@ -1,26 +1,25 @@
 # 如何使用PaddleHub进行图像分类迁移
 
-Fine-tune是[迁移学习](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/transfer_learning_turtorial.md)中使用得最多的技巧之一。
+Fine-tune是迁移学习中使用得最多的方式之一。
 
-其主要思想是通过对预训练模型进行结构和参数的`微调`来实现模型迁移，从而达到迁移学习的目的。
+其主要思想是通过对预训练模型进行结构和参数的`微调`来实现模型迁移，从而达到模型适应新领域(Domain)数据的目的。
 
 本文以Kaggle的猫狗分类数据集为例子，详细了介绍如何在PaddleHub中进行CV方向的finetune
 
 ## 一、准备工作
 
-在开始进行finetune前，我们需要完成以下几个工作准备
-
+在开始进行fine-tune前，我们需要完成以下几个工作准备
 
 ### 1. 安装PaddlePaddle
 
-PaddleHub是基于PaddlePaddle的预训练模型管理框架，使用PaddleHub前需要先安装PaddlePaddle，如果您本地已经安装了cpu或者gpu版本的PaddlePaddle，那么可以跳过以下安装步骤。
+PaddleHub是基于PaddlePaddle的预训练模型管理框架，使用PaddleHub前需要先安装PaddlePaddle，如果您本地已经安装了CPU或者GPU版本的PaddlePaddle，那么可以跳过以下安装步骤。
 
 ```shell
 # 安装cpu版本的PaddlePaddle
 $ pip install paddlepaddle
 ```
 
-我们推荐您使用大于1.3.0版本的PaddlePaddle，如果您本地版本较低，使用如下命令进行升级
+我们推荐您使用大于1.4.0版本的PaddlePaddle，如果您本地版本较低，使用如下命令进行升级
 ```shell
 $ pip install --upgrade paddlepaddle
 ```
