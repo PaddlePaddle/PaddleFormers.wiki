@@ -100,6 +100,8 @@ strategy=hub.AdamWeightDecayStrategy(
 )
 ```
 * `lr_scheduler`: 有`linear_decay`和`noam_decay`两种衰减策略可选。
+
 ![学习率衰减策略](https://bj.bcebos.com/v1/paddlehub/resources/decay_strategy.png)
+
 * 
 
