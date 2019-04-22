@@ -52,6 +52,9 @@ PaddleHub的数据预处理模块Reader对常见的NLP和CV任务进行了抽象
 > * images_std: 进行标准化处理时所除标准差。默认为None
 > * data_augmentation: 是否使用图像增广，当开启这个选项时，会对输入数据进行随机变换，包括左右对换，上下倒置，旋转一定的角度，对比度调整等
 
+**返回**
+ImageClassificationReader
+
 **示例**
 ```python
 import paddlehub as hub
