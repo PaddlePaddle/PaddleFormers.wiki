@@ -4,6 +4,15 @@
 
 ### Class `hub.finetune.strategy.AdamWeightDecayStrategy`
 
+```python
+hub.AdamWeightDecayStrategy(
+    learning_rate=1e-4,
+    lr_scheduler="linear_decay",
+    warmup_proportion=0.0,
+    weight_decay=0.01,
+    optimizer_name="adam")
+```
+
 基于Adam优化器的学习率衰减策略
 **参数**
 > * learning_rate: 全局学习率。默认为1e-4
@@ -31,6 +40,13 @@ config = hub.RunConfig(
 ```
 
 ### Class `hub.finetune.strategy.DefaultFinetuneStrategy`
+
+```python
+hub.DefaultFinetuneStrategy(
+    learning_rate=1e-4,
+    optimizer_name="adam",
+    regularization_coeff=1e-3)
+```
 
 默认的Finetune策略，该策略会对预训练参数增加L2正则作为惩罚因子
 
