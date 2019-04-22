@@ -1,4 +1,4 @@
-# finetune_and_eval
+# paddlehub.finetune
 ----
 
 ### hub.finetune_and_eval
