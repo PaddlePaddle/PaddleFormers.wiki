@@ -28,10 +28,10 @@ hub.RunConfig(
 * `enable_memory_optim`: 是否进行内存优化。默认为True
 * `strategy`: finetune的策略。默认为None，此时会使用DefaultFinetuneStrategy策略
 
-### 返回
+**返回**
 `RunConfig`
 
-### 示例
+**示例**
 
 > ```python
 > import paddlehub as hub
@@ -46,7 +46,7 @@ hub.RunConfig(
 
 获取RunConfig设置的log_interval属性
 
-> ### 示例
+**示例**
 >
 > ```python
 > import paddlehub as hub
@@ -59,7 +59,7 @@ hub.RunConfig(
 
 获取RunConfig设置的eval_interval属性
 
-> ### 示例
+**示例**
 >
 > ```python
 > import paddlehub as hub
@@ -72,7 +72,7 @@ hub.RunConfig(
 
 获取RunConfig设置的save_ckpt_interval属性
 
-> ### 示例
+**示例**
 >
 > ```python
 > import paddlehub as hub
@@ -85,7 +85,7 @@ hub.RunConfig(
 
 获取RunConfig设置的use_cuda属性
 
-> ### 示例
+**示例**
 >
 > ```python
 > import paddlehub as hub
@@ -98,7 +98,7 @@ hub.RunConfig(
 
 获取RunConfig设置的checkpoint_dir属性
 
-> ### 示例
+**示例**
 >
 > ```python
 > import paddlehub as hub
@@ -111,7 +111,7 @@ hub.RunConfig(
 
 获取RunConfig设置的num_epoch属性
 
-> ### 示例
+**示例**
 >
 > ```python
 > import paddlehub as hub
@@ -124,7 +124,7 @@ hub.RunConfig(
 
 获取RunConfig设置的batch_size属性
 
-> ### 示例
+**示例**
 >
 > ```python
 > import paddlehub as hub
@@ -137,7 +137,7 @@ hub.RunConfig(
 
 获取RunConfig设置的strategy属性
 
-> ### 示例
+**示例**
 >
 > ```python
 > import paddlehub as hub
@@ -150,7 +150,7 @@ hub.RunConfig(
 
 获取RunConfig设置的enable_memory_optim属性
 
-> ### 示例
+**示例**
 >
 > ```python
 > import paddlehub as hub
