@@ -98,89 +98,84 @@ metric_variable_names = task.metric_variable_names()
 ```
 
 
-## `method paddlehub.finetune.task.create_img_cls_task(feature, num_classes, hidden_units=None):`
+### `hub.create_img_cls_task`
 
 基于输入的特征，添加一个或多个全连接层来创建一个[图像分类](https://github.com/PaddlePaddle/PaddleHub/tree/develop/demo/image-classification)任务用于finetune
-> ### 参数
+
+### 参数
 > * feature: 输入的特征
->
 > * labels: 标签Variable
->
 > * num_classes: 最后一层全连接层的神经元个数
->
 > * hidden_units: 隐藏单元的设置，预期值为一个python list，list中的每个元素说明了一个隐藏层的神经元个数
->
-> ### 返回
-> paddle.finetune.task.Task
->
-> ### 示例
->
-> ```python
-> import paddlehub as hub
->
-> module = hub.Module(name="resnet_v2_50_imagenet")
-> inputs, outputs, program = module.context(trainable=True)
-> feature_map = outputs['feature_map']
-> cls_task = hub.create_img_cls_task(
->         feature=feature_map, num_classes=2, hidden_units = [20, 10])
-> ```
 
+### 返回
 
-## `method paddlehub.finetune.task.create_seq_label_task(feature, seq_len, num_classes)`
+`hub.finetune.task.Task`
+
+### 示例
+
+```python
+import paddlehub as hub
+
+module = hub.Module(name="resnet_v2_50_imagenet")
+inputs, outputs, program = module.context(trainable=True)
+feature_map = outputs['feature_map']
+cls_task = hub.create_img_cls_task(
+        feature=feature_map, num_classes=2, hidden_units = [20, 10])
+```
+
+### hub.create_seq_label_task
 
 基于输入的特征，添加一个全连接层来创建一个[序列标注](https://github.com/PaddlePaddle/PaddleHub/tree/develop/demo/sequence-labeling)任务用于finetune
-> ### 参数
+
+### 参数
 > * feature: 输入的特征
->
 > * seq_len: 序列长度Variable
->
 > * num_classes: 全连接层的神经元个数
->
-> ### 返回
-> paddle.finetune.task.Task
->
-> ### 示例
->
-> ```python
-> import paddlehub as hub
->
-> max_seq_len = 20
-> module = hub.Module(name="ernie")
-> inputs, outputs, program = module.context(
->     trainable=True, max_seq_len=max_seq_len)
-> sequence_output = outputs["sequence_output"]
-> seq_label_task = hub.create_seq_label_task(
->     feature=sequence_output,
->     seq_len=seq_len,
->     num_classes=dataset.num_labels)
-> ```
 
+### 返回
 
-## `method paddlehub.finetune.task.create_text_cls_task(feature, num_classes, hidden_units=None):`
+`hub.finetune.task.Task`
+
+### 示例
+```python
+import paddlehub as hub
+
+max_seq_len = 20
+module = hub.Module(name="ernie")
+inputs, outputs, program = module.context(
+    trainable=True, max_seq_len=max_seq_len)
+sequence_output = outputs["sequence_output"]
+seq_label_task = hub.create_seq_label_task(
+    feature=sequence_output,
+    seq_len=seq_len,
+    num_classes=dataset.num_labels)
+```
+
+###  hub.create_text_cls_task
 
 基于输入的特征，添加一个或多个全连接层来创建一个[文本分类](https://github.com/PaddlePaddle/PaddleHub/tree/develop/demo/text-classification)任务用于finetune
-> ### 参数
+
+### 参数
 > * feature: 输入的特征
->
 > * num_classes: 最后一层全连接层的神经元个数
->
 > * hidden_units: 隐藏单元的设置，预期值为一个python list，list中的每个元素说明了一个隐藏层的神经元个数
->
-> ### 返回
-> paddle.finetune.task.Task
->
-> ### 示例
->
-> ```python
-> import paddlehub as hub
->
-> max_seq_len = 20
-> module = hub.Module(name="ernie")
-> inputs, outputs, program = module.context(
->     trainable=True, max_seq_len=max_seq_len)
-> pooled_output = outputs["pooled_output"]
-> cls_task = hub.create_text_cls_task(
->     feature=pooled_output, num_classes=2, hidden_units = [20, 10])
-> ```
+
+### 返回
+
+`hub.finetune.task.Task`
+
+### 示例
+```python
+import paddlehub as hub
+
+max_seq_len = 20
+module = hub.Module(name="ernie")
+inputs, outputs, program = module.context(
+    trainable=True, max_seq_len=max_seq_len)
+pooled_output = outputs["pooled_output"]
+cls_task = hub.create_text_cls_task(
+    feature=pooled_output, num_classes=2, hidden_units = [20, 10])
+```
 
 
