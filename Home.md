@@ -12,7 +12,7 @@ PaddleHub主要包括两个功能：
 [PaddleHub命令行工具](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7)。
 
 目前的预训练模型覆盖了图像分类、目标检测、词法分析、Transformer、情感分析五大类。
-未来会持续开放更多类型的深度学习模型供开发者更便捷的使用PaddlePaddle生态下的预训练模型。
+未来会持续开放更多类型的深度学习模型，如语言模型、视频分类、图像生成等供开发者更便捷的使用PaddlePaddle生态下的预训练模型。
 
 
 ## Fine-tune API:
