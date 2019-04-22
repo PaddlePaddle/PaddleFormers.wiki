@@ -37,7 +37,7 @@ $ pip install paddlehub
 
 如果在安装过程中遇到问题，您可以查看下[FAQ](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/FAQ.md)来查找问题解决方案，如果无法解决，请在issue中反馈问题，我们会尽快分析解决
 
-## 二、挑选合适的模型
+## 二、选择合适的模型
 
 首先导入必要的python包
 
