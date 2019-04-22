@@ -1,1 +1,2 @@
 欢迎使用PaddleHub！
+PaddleHub是PaddlePaddle生态下的预训练模型管理工具。
