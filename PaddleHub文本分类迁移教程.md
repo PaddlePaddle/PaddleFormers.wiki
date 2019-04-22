@@ -75,8 +75,7 @@ for e in ds.get_train_examples():
 
 `ClassifyReader`是专门ERNIE/BERT模型的数据预处理器，会根据模型词典，进行字粒度的切词，其中英文以词粒度进行分割，而中文和其他字符采用unicode为单位的字粒度切词。因此与传统的中文分词器有所区别，详细代码可以参考 [tokenization.py](https://github.com/PaddlePaddle/PaddleHub/blob/develop/paddlehub/reader/tokenization.py)
 
-`ClassifyReader`的参数有三个：
-
+`ClassifyReader`的参数有以下三个：
 * `dataset`: 传入PaddleHub Dataset;
 * `vocab_path`: 传入ERNIE/BERT模型对应的词表文件路径;
 * `max_seq_len`: ERNIE模型的最大序列长度，若序列长度不足，会通过padding方式补到`max_seq_len`, 若序列长度大于该值，则会以截断方式让序列长度为`max_seq_len`;
@@ -99,9 +98,11 @@ strategy=hub.AdamWeightDecayStrategy(
     weight_decay=0.01
 )
 ```
-* `lr_scheduler`: 有`linear_decay`和`noam_decay`两种衰减策略可选。
+* `learning_rate`: 最大学习率
+* `lr_scheduler`: 有`linear_decay`和`noam_decay`两种衰减策略可选, 如下图所示：
+* `warmup_proprotion`: 训练预热的比例，若设置为0.1, 则会在前10%的训练step中学习率逐步提升到`learning_rate`
+* `weight_decay`: 权重衰减，类似模型正则项策略，避免模型overfitting
 
 ![学习率衰减策略](https://bj.bcebos.com/v1/paddlehub/resources/decay_strategy.png)
 
-* 
 
