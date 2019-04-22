@@ -7,5 +7,5 @@
 * 运行配置 [RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
 * 优化策略 [Strategy](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Strategy)
 * 预训练模型 [Module](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Module)
-* 数据预处理 [DataReader](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-DataReader)
+* 数据预处理 [Reader](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Reader)
 * 数据集 [Dataset](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Dataset)
