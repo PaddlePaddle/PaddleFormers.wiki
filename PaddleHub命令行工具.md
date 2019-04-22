@@ -79,11 +79,11 @@ $ hub run lac --input_file test.txt
 
 ```shell
 # 单张照片预测
-$ hub run ssd_mobilenet_pascal --input_path test.jpg
+$ hub run ssd_mobilenet_v1_pascal --input_path test.jpg
 ```
 ```shell
 # 多张照片预测
-$ hub run ssd_mobilenet_pascal --input_file test.txt
+$ hub run ssd_mobilenet_v1_pascal --input_file test.txt
 ```
 其中test.txt的格式为
 ```
