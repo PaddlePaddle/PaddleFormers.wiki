@@ -35,9 +35,11 @@ task = hub.create_img_cls_task(feature=feature_map, num_classes=2)
 
 #### `variable`
 获取Task中的相关变量
+
 **参数**
 > * var_name: 变量名
 >
+
 **示例**
 ```python
 import paddlehub as hub
@@ -49,6 +51,7 @@ task.variable("loss")
 
 #### `main_program`
 获取Task对应的main_program
+
 **示例**
 ```python
 import paddlehub as hub
@@ -60,6 +63,7 @@ main_program = task.main_program()
 
 #### `startup_program`
 获取Task对应的startup_program
+
 **示例**
 ```python
 import paddlehub as hub
@@ -71,6 +75,7 @@ startup_program = task.startup_program()
 
 #### `inference_program`
 获取Task对应的inference_program
+
 **示例**
 ```python
 import paddlehub as hub
@@ -82,6 +87,7 @@ inference_program = task.inference_program()
 
 #### `metric_variable_names`
 获取Task对应的所有相关的变量，包括loss、度量指标等
+
 **示例**
 ```python
 import paddlehub as hub
