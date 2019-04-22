@@ -29,7 +29,7 @@ hub.RunConfig(
 * `strategy`: finetune的策略。默认为None，此时会使用DefaultFinetuneStrategy策略
 
 ### 返回
-RunConfig
+`RunConfig`
 
 ### 示例
 
@@ -42,7 +42,7 @@ RunConfig
 >     batch_size=32)
 > ```
 
-## `log_interval`
+#### `log_interval`
 
 获取RunConfig设置的log_interval属性
 
@@ -55,7 +55,7 @@ RunConfig
 > log_interval = config.log_interval()
 > ```
 
-## `eval_interval`
+#### `eval_interval`
 
 获取RunConfig设置的eval_interval属性
 
@@ -68,7 +68,7 @@ RunConfig
 > eval_interval = config.eval_interval()
 > ```
 
-## `save_ckpt_interval`
+#### `save_ckpt_interval`
 
 获取RunConfig设置的save_ckpt_interval属性
 
@@ -94,7 +94,7 @@ RunConfig
 > use_cuda = config.use_cuda()
 > ```
 
-## `checkpoint_dir`
+#### `checkpoint_dir`
 
 获取RunConfig设置的checkpoint_dir属性
 
@@ -107,7 +107,7 @@ RunConfig
 > checkpoint_dir = config.checkpoint_dir()
 > ```
 
-## `num_epoch`
+#### `num_epoch`
 
 获取RunConfig设置的num_epoch属性
 
@@ -120,7 +120,7 @@ RunConfig
 > num_epoch = config.num_epoch()
 > ```
 
-## `batch_size`
+#### `batch_size`
 
 获取RunConfig设置的batch_size属性
 
@@ -133,7 +133,7 @@ RunConfig
 > batch_size = config.batch_size()
 > ```
 
-## `strategy`
+#### `strategy`
 
 获取RunConfig设置的strategy属性
 
@@ -146,7 +146,7 @@ RunConfig
 > strategy = config.strategy()
 > ```
 
-## `enable_memory_optim`
+#### `enable_memory_optim`
 
 获取RunConfig设置的enable_memory_optim属性
 
