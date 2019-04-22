@@ -81,7 +81,7 @@ hub.RunConfig(
 > save_ckpt_interval = config.save_ckpt_interval()
 > ```
 
-## `use_cuda`
+#### `use_cuda`
 
 获取RunConfig设置的use_cuda属性
 
