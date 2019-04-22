@@ -4,7 +4,7 @@ PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介
 
 ## `install`
 
-用于将Module安装到本地，默认安装在`${USER_HOME}/.paddlehub/module`目录下，当一个Module安装到本地后，用户可以通过其他命令操作该Module（例如，使用该Module进行预测），也可以使用PaddleHub提供的python API，将Module应用到自己的任务中，实现迁移学习
+用于将Module安装到本地，默认安装在`${HOME}/.paddlehub/module`目录下，当一个Module安装到本地后，用户可以通过其他命令操作该Module（例如，使用该Module进行预测），也可以使用PaddleHub提供的python API，将Module应用到自己的任务中，实现迁移学习
 
 ## `uninstall`
 
@@ -48,7 +48,7 @@ PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介
 
 ## `clear`
 
-PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认存放在${USER_HOME}/.paddlehub/cache目录下，用户可以通过clear命令来清空缓存
+PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认存放在${HOME}/.paddlehub/cache目录下，用户可以通过clear命令来清空缓存
 
 # 关于预测
 PaddleHub尽量简化了用户在使用命令行预测时的理解成本，一般来讲，我们将预测分为NLP和CV两大类
