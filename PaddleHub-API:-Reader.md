@@ -64,7 +64,8 @@ hub.ImageClassificationReader(
 > * data_augmentation: 是否使用图像增广，当开启这个选项时，会对输入数据进行随机变换，包括左右对换，上下倒置，旋转一定的角度，对比度调整等
 
 **返回**
-ImageClassificationReader
+
+`ImageClassificationReader`
 
 **示例**
 ```python
