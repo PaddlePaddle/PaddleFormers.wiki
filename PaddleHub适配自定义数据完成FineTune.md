@@ -19,7 +19,7 @@ $ hub download ernie
 标签： 9566	挺无聊的一本书。内容很贴近生活，可能是因为太贴近生活了，反而没什么可看的了。	None	0
 
 # 自定义数据预处理
-在源码paddlehub/dataset下自定义dataset.py，便于数据预处理。
+在源码paddlehub/dataset下自定义demodataset.py，便于数据预处理。
 
 **示例**
 ```python
