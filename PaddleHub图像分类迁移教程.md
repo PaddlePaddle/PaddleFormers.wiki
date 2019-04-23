@@ -141,13 +141,13 @@ feed_list = [img.name, task.variable("label").name]
 
 在进行Finetune前，我们可以设置一些运行时的配置，例如如下代码中的配置，表示：
 
-`epoch`：要求Finetune的任务只遍历10次训练集
+`epoch`：要求Finetune的任务只遍历1次训练集
 
 `batch_size`：每次训练的时候，给模型输入的每批数据大小为32，模型训练时能够并行处理批数据，因此batch_size越大，训练的效率越高，但是同时带来了内存的负荷，过大的batch_size可能导致内存不足而无法训练，因此选择一个合适的batch_size是很重要的一步。
 
 `log_interval`：每隔10 step打印一次训练日志
 
-`eval_interval`：每隔50 step在验证集上进行一次性能评估。
+`eval_interval`：每隔200 step在验证集上进行一次性能评估。
 
 `checkpoint_dir`：将训练的参数和数据保存到cv_finetune_turtorial_demo目录中
 
@@ -155,11 +155,11 @@ feed_list = [img.name, task.variable("label").name]
 
 ```python
 config = hub.RunConfig(
-    num_epoch=10,
+    num_epoch=1,
     checkpoint_dir="cv_finetune_turtorial_demo",
     batch_size=32,
     log_interval=10,
-    eval_interval=50)
+    eval_interval=200)
 ```
 
 ## 六、开始Finetune
@@ -228,6 +228,8 @@ data_reader = hub.reader.ImageClassificationReader(
 predict_reader = data_reader.data_generator(
     phase="predict", batch_size=1, data=data)
 
+label_dict = hub.dataset.DogCat().label_dict()
+
 # Step 3: switch to inference program
 with fluid.program_guard(task.inference_program()):
     # Step 4: load pretrained parameters
@@ -242,6 +244,5 @@ with fluid.program_guard(task.inference_program()):
             feed=feeder.feed(batch), fetch_list=[task.variable('probs')])
         predict_result = np.argsort(result[0])[::-1][0]
         print("input %i is %s, and the predict result is %s" %
-              (index+1, data[index], predict_result))
-
+              (index+1, data[index], label_dict[predict_result]))
 ```
