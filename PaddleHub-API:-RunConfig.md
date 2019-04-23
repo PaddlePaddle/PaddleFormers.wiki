@@ -34,128 +34,128 @@ hub.RunConfig(
 
 **示例**
 
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig(
->     use_cuda=True,
->     num_epoch=10,
->     batch_size=32)
-> ```
+```python
+import paddlehub as hub
+
+config = hub.RunConfig(
+    use_cuda=True,
+    num_epoch=10,
+    batch_size=32)
+```
 
 #### `log_interval`
 
 获取RunConfig设置的log_interval属性
 
 **示例**
->
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig()
-> log_interval = config.log_interval()
-> ```
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+log_interval = config.log_interval()
+```
 
 #### `eval_interval`
 
 获取RunConfig设置的eval_interval属性
 
 **示例**
->
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig()
-> eval_interval = config.eval_interval()
-> ```
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+eval_interval = config.eval_interval()
+```
 
 #### `save_ckpt_interval`
 
 获取RunConfig设置的save_ckpt_interval属性
 
 **示例**
->
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig()
-> save_ckpt_interval = config.save_ckpt_interval()
-> ```
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+save_ckpt_interval = config.save_ckpt_interval()
+```
 
 #### `use_cuda`
 
 获取RunConfig设置的use_cuda属性
 
 **示例**
->
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig()
-> use_cuda = config.use_cuda()
-> ```
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+use_cuda = config.use_cuda()
+```
 
 #### `checkpoint_dir`
 
 获取RunConfig设置的checkpoint_dir属性
 
 **示例**
->
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig()
-> checkpoint_dir = config.checkpoint_dir()
-> ```
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+checkpoint_dir = config.checkpoint_dir()
+```
 
 #### `num_epoch`
 
 获取RunConfig设置的num_epoch属性
 
 **示例**
->
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig()
-> num_epoch = config.num_epoch()
-> ```
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+num_epoch = config.num_epoch()
+```
 
 #### `batch_size`
 
 获取RunConfig设置的batch_size属性
 
 **示例**
->
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig()
-> batch_size = config.batch_size()
-> ```
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+batch_size = config.batch_size()
+```
 
 #### `strategy`
 
 获取RunConfig设置的strategy属性
 
 **示例**
->
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig()
-> strategy = config.strategy()
-> ```
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+strategy = config.strategy()
+```
 
 #### `enable_memory_optim`
 
 获取RunConfig设置的enable_memory_optim属性
 
 **示例**
->
-> ```python
-> import paddlehub as hub
->
-> config = hub.RunConfig()
-> enable_memory_optim = config.enable_memory_optim()
-> ```
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+enable_memory_optim = config.enable_memory_optim()
+```
