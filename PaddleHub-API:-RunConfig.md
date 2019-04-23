@@ -18,15 +18,15 @@ hub.RunConfig(
 ```
 **参数:**
 
-* `log_interval`: 打印训练日志的周期。默认为10
-* `eval_interval`: 进行评估的周期。默认为100
-* `save_ckpt_interval`: 保存checkpoint的周期。默认为None
-* `use_cuda`: 是否使用GPU训练和评估。默认为False
-* `checkpoint_dir`: checkpoint的保存目录。默认为None，此时会在工作目录下根据时间戳生成一个临时目录
-* `num_epoch`: 运行的epoch次数。默认为10次
-* `batch_size`: batch大小。默认为None
-* `enable_memory_optim`: 是否进行内存优化。默认为True
-* `strategy`: finetune的策略。默认为None，此时会使用DefaultFinetuneStrategy策略
+* `log_interval`: 打印训练日志的周期，默认为10。
+* `eval_interval`: 进行评估的周期，默认为100。
+* `save_ckpt_interval`: 保存checkpoint的周期，默认为None。
+* `use_cuda`: 是否使用GPU训练和评估，默认为False。
+* `checkpoint_dir`: checkpoint的保存目录，默认为None，此时会在工作目录下根据时间戳生成一个临时目录。
+* `num_epoch`: 运行的epoch次数，默认为10。
+* `batch_size`: batch大小，默认为None。
+* `enable_memory_optim`: 是否进行内存优化，默认为True。
+* `strategy`: finetune的策略。默认为None，此时会使用DefaultFinetuneStrategy策略。
 
 **返回**
 
