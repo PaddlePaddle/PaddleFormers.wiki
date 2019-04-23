@@ -8,7 +8,7 @@ Fine-tune是迁移学习中使用得最多的方式之一。
 
 ## 一、准备工作
 
-在开始进行fine-tune前，我们需要完成以下几个工作准备
+在开始进行fine-tune前，我们需要完成以下工作准备：
 
 ### 1. 安装PaddlePaddle
 
@@ -140,9 +140,9 @@ data_reader = hub.reader.ImageClassificationReader(
 
 由于猫狗分类是一个二分类的任务，而我们下载的cv_classifer_module是在ImageNet数据集上训练的千分类模型，所以我们需要对模型进行简单的微调，把模型改造为一个二分类模型：
 
-1. 获取cv_classifer_module的上下文环境，包括输入和输出的变量，以及Paddle Program
-2. 从输出变量中找到特征图提取层feature_map
-3. 在feature_map后面接入一个全连接层，生成Task
+1. 获取cv_classifer_module的上下文环境，包括输入和输出的变量，以及Paddle Program；
+2. 从输出变量中找到特征图提取层feature_map；
+3. 在feature_map后面接入一个全连接层，生成Task；
 
 ```python
 input_dict, output_dict, program = cv_classifer_module.context(trainable=True)
@@ -160,17 +160,17 @@ feed_list = [img.name, task.variable("label").name]
 
 在进行Finetune前，我们可以设置一些运行时的配置，例如如下代码中的配置，表示：
 
-`epoch`：要求Finetune的任务只遍历1次训练集
+`epoch`：要求Finetune的任务只遍历1次训练集；
 
-`batch_size`：每次训练的时候，给模型输入的每批数据大小为32，模型训练时能够并行处理批数据，因此batch_size越大，训练的效率越高，但是同时带来了内存的负荷，过大的batch_size可能导致内存不足而无法训练，因此选择一个合适的batch_size是很重要的一步。
+`batch_size`：每次训练的时候，给模型输入的每批数据大小为32，模型训练时能够并行处理批数据，因此batch_size越大，训练的效率越高，但是同时带来了内存的负荷，过大的batch_size可能导致内存不足而无法训练，因此选择一个合适的batch_size是很重要的一步；
 
-`log_interval`：每隔10 step打印一次训练日志
+`log_interval`：每隔10 step打印一次训练日志；
 
-`eval_interval`：每隔50 step在验证集上进行一次性能评估。
+`eval_interval`：每隔50 step在验证集上进行一次性能评估；
 
-`checkpoint_dir`：将训练的参数和数据保存到cv_finetune_turtorial_demo目录中
+`checkpoint_dir`：将训练的参数和数据保存到cv_finetune_turtorial_demo目录中；
 
-`strategy`：使用DefaultFinetuneStrategy策略进行finetune
+`strategy`：使用DefaultFinetuneStrategy策略进行finetune；
 
 更多运行配置，请查看[RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
 
@@ -195,7 +195,7 @@ hub.finetune_and_eval(
 
 ## 九、查看训练过程的效果
 
-训练过程中的性能数据会被记录到本地，我们可以通过visualdl来可视化这些数据
+训练过程中的性能数据会被记录到本地，我们可以通过visualdl来可视化这些数据。
 
 我们在shell中输入以下命令来启动visualdl，其中`${HOST_IP}`为本机IP，需要用户自行指定
 ```shell
