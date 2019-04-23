@@ -87,7 +87,7 @@ cv_classifer_module = hub.Module(name = module_name)
 分类2名称
 ...
 ```
-使用如下的方式进行加载数据，生成数据集对象
+使用如下的方式进行加载数据，生成数据集对象（需要注意的是，num_labels要填写实际的分类数量，如猫狗分类该字段值为2，food101该字段值为101）
 
 ```python
 # 使用本地数据集
