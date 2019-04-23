@@ -160,22 +160,25 @@ feed_list = [img.name, task.variable("label").name]
 
 在进行Finetune前，我们可以设置一些运行时的配置，例如如下代码中的配置，表示：
 
-`epoch`：要求Finetune的任务只遍历1次训练集；
-
-`batch_size`：每次训练的时候，给模型输入的每批数据大小为32，模型训练时能够并行处理批数据，因此batch_size越大，训练的效率越高，但是同时带来了内存的负荷，过大的batch_size可能导致内存不足而无法训练，因此选择一个合适的batch_size是很重要的一步；
-
-`log_interval`：每隔10 step打印一次训练日志；
-
-`eval_interval`：每隔50 step在验证集上进行一次性能评估；
-
-`checkpoint_dir`：将训练的参数和数据保存到cv_finetune_turtorial_demo目录中；
-
-`strategy`：使用DefaultFinetuneStrategy策略进行finetune；
+> `use_gpu`：设置为False表示使用CPU进行训练。如果您本机支持GPU，且安装的是GPU版本的PaddlePaddle，我们建议您将这个选项设置为True；
+>
+> `epoch`：要求Finetune的任务只遍历1次训练集；
+>
+> `batch_size`：每次训练的时候，给模型输入的每批数据大小为32，模型训练时能够并行处理批数据，因此batch_size越大，训练的效率越高，但是同时带来了内存的负荷，过大的batch_size可能导致内存不足而无法训练，因此选择一个合适的batch_size是很重要的一步；
+>
+> `log_interval`：每隔10 step打印一次训练日志；
+>
+> `eval_interval`：每隔50 step在验证集上进行一次性能评估；
+>
+> `checkpoint_dir`：将训练的参数和数据保存到cv_finetune_turtorial_demo目录中；
+>
+> `strategy`：使用DefaultFinetuneStrategy策略进行finetune；
 
 更多运行配置，请查看[RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
 
 ```python
 config = hub.RunConfig(
+    use_gpu=False,
     num_epoch=1,
     checkpoint_dir="cv_finetune_turtorial_demo",
     batch_size=32,
