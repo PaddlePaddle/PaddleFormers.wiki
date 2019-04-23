@@ -166,7 +166,7 @@ feed_list = [img.name, task.variable("label").name]
 
 `log_interval`：每隔10 step打印一次训练日志
 
-`eval_interval`：每隔200 step在验证集上进行一次性能评估。
+`eval_interval`：每隔50 step在验证集上进行一次性能评估。
 
 `checkpoint_dir`：将训练的参数和数据保存到cv_finetune_turtorial_demo目录中
 
@@ -180,7 +180,7 @@ config = hub.RunConfig(
     checkpoint_dir="cv_finetune_turtorial_demo",
     batch_size=32,
     log_interval=10,
-    eval_interval=200,
+    eval_interval=50,
     strategy=hub.finetune.strategy.DefaultFinetuneStrategy())
 ```
 
