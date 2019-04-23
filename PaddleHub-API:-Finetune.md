@@ -40,3 +40,6 @@ hub.finetune_and_eval(
 > hub.finetune_and_eval(
 >     task=task, feed_list=feed_list, data_reader=data_reader)
 > ```
+
+
+若您想在自定义数据集上完成相应任务，请查看[PaddleHub适配自定义数据完成FineTune](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub%E9%80%82%E9%85%8D%E8%87%AA%E5%AE%9A%E4%B9%89%E6%95%B0%E6%8D%AE%E5%AE%8C%E6%88%90FineTune)
