@@ -15,11 +15,11 @@ hub.AdamWeightDecayStrategy(
 
 基于Adam优化器的学习率衰减策略
 **参数**
-> * learning_rate: 全局学习率。默认为1e-4
-> * lr_scheduler: 学习率调度方法。默认为"linear_decay"
+> * learning_rate: 全局学习率，默认为1e-4
+> * lr_scheduler: 学习率调度方法，默认为"linear_decay"
 > * warmup_proportion: warmup所占比重
 > * weight_decay: 学习率衰减率
-> * optimizer_name: 优化器名称。默认为None，此时会使用Adam
+> * optimizer_name: 优化器名称，默认为None，此时会使用Adam
 
 **返回**
 
