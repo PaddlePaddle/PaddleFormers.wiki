@@ -71,25 +71,32 @@ cv_classifer_module = hub.Module(name = module_name)
 ├─data: 数据目录
   ├─train_list.txt：训练集数据列表
   ├─test_list.txt：测试集数据列表
-  ├─validate_list：验证集数据列表
+  ├─validate_list.txt：验证集数据列表
+  ├─label_list.txt：验证集数据列表
   └─……
 ```
-每个文件的格式如下
+训练/验证/测试集的数据列表文件的格式如下
 ```
 图片1路径 图片1标签
 图片2路径 图片2标签
-……
+...
 ```
-
+标签列表文件的格式如下
+```
+分类1名称
+分类2名称
+...
+```
 使用如下的方式进行加载数据，生成数据集对象
 
 ```python
 # 使用本地数据集
-class mydataset(hub.ImageClassificationDataset):
+class mydataset(hub.dataset.base_cv_dataset.ImageClassificationDataset):
     self.base_path = "data"
     self.train_list_file = "train_list.txt"
     self.test_list_file = "test_list.txt"
     self.validate_list_file = "validate_list.txt"
+    self.label_list_file = "label_list.txt"
     self.num_labels = 2
 
 dataset = mydataset()
@@ -184,7 +191,7 @@ $ visualdl --logdir ./cv_finetune_turtorial_demo --host ${HOST_IP} --port 8989
 ```
 
 启动服务后，我们使用浏览器访问`${HOST_IP}:8989`，可以看到训练以及预测的loss曲线和accuracy曲线
-![img](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/cv_turtorial_vdl_log.JPG)
+![img](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/cv_turtorial_vdl_log.jpg)
 
 ## 八、使用模型进行预测
 
