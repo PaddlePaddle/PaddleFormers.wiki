@@ -1,6 +1,6 @@
 # Module
 ----
-Module代表了一个`可执行`的模型。这里的可执行指的是，Module可以直接通过命令行`hub run ${MODULE_NAME}`执行预测，或者通过context接口获取上下文后进行finetune。在生成一个Module时，支持通过名称、url或者路径创建Module
+Module代表了一个`可执行`的模型。这里的可执行指的是，Module可以直接通过命令行`hub run ${MODULE_NAME}`执行预测，或者通过context接口获取上下文后进行finetune。在生成一个Module时，支持通过名称、url或者路径创建Module。
 
 ### Class `hub.module.Module`
 
@@ -31,7 +31,7 @@ hub.Module(name = "lac")
 ```
 
 #### `context`
-用于获取Module的上下文信息，得到输入、输出以及预训练的Paddle Program副本
+用于获取Module的上下文信息，得到输入、输出以及预训练的Paddle Program副本。
 
 **参数**
 > * for_test: 是否用于测试，如果是用于预测，则设置为True，如果用于finetune，则设置为False。默认情况下，该参数被设置为False
