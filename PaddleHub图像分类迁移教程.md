@@ -34,7 +34,7 @@ $ pip install --upgrade paddlepaddle
 $ pip install paddlehub
 ```
 
-如果在安装过程中遇到问题，您可以查看下[FAQ](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/FAQ.md)来查找问题解决方案，如果无法解决，请在issue中反馈问题，我们会尽快分析解决
+如果在安装过程中遇到问题，您可以查看下[FAQ](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-FAQ)来查找问题解决方案，如果无法解决，请在[Issue](https://github.com/PaddlePaddle/PaddleHub/issues)中反馈问题，我们会尽快分析解决
 
 ## 二、选择合适的模型
 
@@ -151,7 +151,7 @@ feed_list = [img.name, task.variable("label").name]
 
 `checkpoint_dir`：将训练的参数和数据保存到cv_finetune_turtorial_demo目录中
 
-更多运行配置，请查看[RunConfig](https://github.com/PaddlePaddle/PaddleHub/tree/develop/docs/API/RunConfig.md)
+更多运行配置，请查看[RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
 
 ```python
 config = hub.RunConfig(
