@@ -1,12 +1,14 @@
 # 问题一
 
-`现象`
+**现象**
+
 使用`pip install paddlehub`时提示`Could not find a version that satisfies the requirement paddlehub (from versions: )`
 
-`原因`
+**原因**
+
 这可能是因为pip指向了一个pypi的镜像源，该镜像源没有及时同步paddlehub版本导致
 
-`解决方法`
+**解决方法**
 
 使用如下命令来安装
 
@@ -15,15 +17,15 @@ $ pip install -i https://pypi.org/simple/ paddlehub
 ```
 # 问题二
 
-`现象`
+**现象**
 
 使用paddlehub时，提示`ModuleNotFoundError: No module named 'paddle'`
 
-`原因`
+**原因**
 
 这是因为PaddleHub依赖于PaddlePaddle，用户需要自行安装合适的PaddlePaddle版本
 
-`解决方法`
+**解决方法**
 
 如果机器不支持GPU，那么使用如下命令来安装PaddlePaddle的CPU版本
 ```shell
