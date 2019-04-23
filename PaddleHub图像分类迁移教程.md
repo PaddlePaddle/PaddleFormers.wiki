@@ -151,6 +151,8 @@ feed_list = [img.name, task.variable("label").name]
 
 `checkpoint_dir`：将训练的参数和数据保存到cv_finetune_turtorial_demo目录中
 
+`strategy`：使用DefaultFinetuneStrategy策略进行finetune
+
 更多运行配置，请查看[RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
 
 ```python
@@ -159,7 +161,8 @@ config = hub.RunConfig(
     checkpoint_dir="cv_finetune_turtorial_demo",
     batch_size=32,
     log_interval=10,
-    eval_interval=200)
+    eval_interval=200,
+    strategy=hub.finetune.strategy.DefaultFinetuneStrategy())
 ```
 
 ## 六、开始Finetune
@@ -194,8 +197,8 @@ $ visualdl --logdir ./cv_finetune_turtorial_demo --host ${HOST_IP} --port 8989
 
 通过以下命令来获取测试的图片（适用于猫狗分类的数据集）
 ```shell
-$ wget --no-check-certificate https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/test_img_cat.jpg
-$ wget --no-check-certificate https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/test_img_dog.jpg
+$ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img_cat.jpg
+$ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img_dog.jpg
 ```
 `注意`：其他数据集所用的测试图片请自行准备
 
