@@ -2,7 +2,7 @@
 
 Fine-tune是迁移学习中使用得最多的方式之一。
 
-其主要思想是通过对预训练模型进行结构和参数的`微调`来实现模型迁移，从而达到模型适应新领域(Domain)数据的目的。
+其主要思想是通过对预训练模型进行结构和参数的 **微调**  来实现模型迁移，从而达到模型适应新领域(Domain)数据的目的。
 
 本文以Kaggle的猫狗分类数据集为例子，详细了介绍如何在PaddleHub中进行CV方向的finetune
 
@@ -181,7 +181,7 @@ $ visualdl --logdir ./cv_finetune_turtorial_demo --host ${HOST_IP} --port 8989
 ```
 
 启动服务后，我们使用浏览器访问`${HOST_IP}:8989`，可以看到训练以及预测的loss曲线和accuracy曲线
-![img](https://paddlehub.bj.bcebos.com/resources/cv_turtorial_vdl_log.JPG)
+![img](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/cv_turtorial_vdl_log.JPG)
 
 ## 八、使用模型进行预测
 
@@ -192,9 +192,14 @@ $ visualdl --logdir ./cv_finetune_turtorial_demo --host ${HOST_IP} --port 8989
 4. 加载预训练好的参数
 5. 运行Program进行预测
 
-`注意`：预测所用的测试图片请自行准备
+通过以下命令来获取测试的图片（适用于猫狗分类的数据集）
+```shell
+$ wget --no-check-certificate https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/test_img_cat.jpg
+$ wget --no-check-certificate https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/test_img_dog.jpg
+```
+`注意`：其他数据集所用的测试图片请自行准备
 
-完整代码如下：
+完整预测代码如下：
 ```python
 import os
 import numpy as np
