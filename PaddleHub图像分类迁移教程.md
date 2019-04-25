@@ -160,7 +160,7 @@ feed_list = [img.name, task.variable("label").name]
 
 在进行Finetune前，我们可以设置一些运行时的配置，例如如下代码中的配置，表示：
 
-> `use_gpu`：设置为False表示使用CPU进行训练。如果您本机支持GPU，且安装的是GPU版本的PaddlePaddle，我们建议您将这个选项设置为True；
+> `use_cuda`：设置为False表示使用CPU进行训练。如果您本机支持GPU，且安装的是GPU版本的PaddlePaddle，我们建议您将这个选项设置为True；
 >
 > `epoch`：要求Finetune的任务只遍历1次训练集；
 >
@@ -178,7 +178,7 @@ feed_list = [img.name, task.variable("label").name]
 
 ```python
 config = hub.RunConfig(
-    use_gpu=False,
+    use_cuda=False,
     num_epoch=1,
     checkpoint_dir="cv_finetune_turtorial_demo",
     batch_size=32,
