@@ -83,7 +83,7 @@ dataset = hub.dataset.DogCat()
   ├─train_list.txt：训练集数据列表
   ├─test_list.txt：测试集数据列表
   ├─validate_list.txt：验证集数据列表
-  ├─label_list.txt：验证集数据列表
+  ├─label_list.txt：标签列表
   └─……
 ```
 训练/验证/测试集的数据列表文件的格式如下
