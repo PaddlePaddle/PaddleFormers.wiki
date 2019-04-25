@@ -44,6 +44,8 @@ $ pip install paddlehub
 # -*- coding: utf8 -*-
 import paddlehub as hub
 import paddle.fluid as fluid
+import os
+import numpy as np
 ```
 
 接下来我们要在PaddleHub中选择合适的预训练模型来Finetune，由于猫狗分类是一个图像分类任务，因此我们使用经典的resnet50作为预训练模型。PaddleHub提供了丰富的图像分类预训练模型，包括了最新的神经网络架构搜索类的NASNet，我们推荐您尝试不同的预训练模型来获得更好的性能。
@@ -226,9 +228,6 @@ $ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img
 
 完整预测代码如下：
 ```python
-import os
-import numpy as np
-
 # Step 1: build Program
 input_dict, output_dict, program = cv_classifer_module.context(trainable=True)
 img = input_dict["image"]
@@ -253,7 +252,7 @@ data_reader = hub.reader.ImageClassificationReader(
 predict_reader = data_reader.data_generator(
     phase="predict", batch_size=1, data=data)
 
-label_dict = hub.dataset.DogCat().label_dict()
+label_dict = dataset.label_dict()
 
 # Step 3: switch to inference program
 with fluid.program_guard(task.inference_program()):
