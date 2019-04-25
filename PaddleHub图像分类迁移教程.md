@@ -116,6 +116,7 @@ class MyDataSet(hub.dataset.base_cv_dataset.ImageClassificationDataset):
         self.test_list_file = "test_list.txt"
         self.validate_list_file = "validate_list.txt"
         self.label_list_file = "label_list.txt"
+        self.label_list = None
         self.num_labels = 2
 
 dataset = MyDataSet()
