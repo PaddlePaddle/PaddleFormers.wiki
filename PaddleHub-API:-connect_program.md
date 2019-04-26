@@ -24,11 +24,15 @@ connect_program用于串行连接两个Program来生成一个新的Program
 
 ```python
 import paddlehub as hub
-module = hub.Module(name="mobilenet")
+import paddle.fluid as fluid
+
+module = hub.Module(name="mobilenet_v2_imagenet")
 input_dict, output_dict, program = module.context(trainable=True)
 image = input_dict["image"]
 feature_map = output_dict["feature_map"]
+
 main_program = fluid.Program()
+
 with fluid.program_guard(main_program):
     py_reader = fluid.layers.py_reader(
         capacity=16,
