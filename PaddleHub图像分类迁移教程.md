@@ -218,12 +218,12 @@ $ visualdl --logdir ./cv_finetune_turtorial_demo --host ${HOST_IP} --port 8989
 4. 加载预训练好的参数
 5. 运行Program进行预测
 
-通过以下命令来获取测试的图片（适用于猫狗分类的数据集）
+通过以下命令来获取测试的图片
+`注意`：以下示例仍然以猫狗分类为例子，其他数据集所用的测试图片请自行准备
 ```shell
 $ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img_cat.jpg
 $ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img_dog.jpg
 ```
-`注意`：其他数据集所用的测试图片请自行准备
 
 完整预测代码如下：
 ```python
