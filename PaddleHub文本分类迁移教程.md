@@ -70,8 +70,6 @@ for e in ds.get_train_examples():
 	print(e.text_a, e.label)
 ```
 
-*TODO*: dataset一接口介绍，用户如何拓展使用自定义数据集
-
 
 `ClassifyReader`是专门ERNIE/BERT模型的数据预处理器，会根据模型词典，进行字粒度的切词，其中英文以词粒度进行分割，而中文和其他字符采用unicode为单位的字粒度切词。因此与传统的中文分词器有所区别，详细代码可以参考 [tokenization.py](https://github.com/PaddlePaddle/PaddleHub/blob/develop/paddlehub/reader/tokenization.py)
 
