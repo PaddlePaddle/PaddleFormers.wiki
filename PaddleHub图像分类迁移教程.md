@@ -44,8 +44,6 @@ $ pip install paddlehub
 # -*- coding: utf8 -*-
 import paddlehub as hub
 import paddle.fluid as fluid
-import os
-import numpy as np
 ```
 
 接下来我们要在PaddleHub中选择合适的预训练模型来Finetune，由于猫狗分类是一个图像分类任务，因此我们使用经典的ResNet-50作为预训练模型。PaddleHub提供了丰富的图像分类预训练模型，包括了最新的神经网络架构搜索类的PNASNet，我们推荐您尝试不同的预训练模型来获得更好的性能。
