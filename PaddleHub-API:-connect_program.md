@@ -23,7 +23,8 @@ connect_program用于串行连接两个Program来生成一个新的Program
 ### 示例
 
 ```python
-module = hub.Module(name=args.module)
+import paddlehub as hub
+module = hub.Module(name="mobilenet")
 input_dict, output_dict, program = module.context(trainable=True)
 image = input_dict["image"]
 feature_map = output_dict["feature_map"]
