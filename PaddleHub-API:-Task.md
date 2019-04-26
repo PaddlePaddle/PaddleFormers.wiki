@@ -34,7 +34,7 @@ task = hub.create_img_cls_task(feature=feature_map, num_classes=2)
 ```
 
 #### `variable`
-获取Taskd的相关变量，包括loss、label以及task相关的性能指标（如分类任务的指标为accuracy）
+获取Task的相关变量，包括loss、label以及task相关的性能指标（如分类任务的指标为accuracy）
 
 **参数**
 > * var_name: 变量名
