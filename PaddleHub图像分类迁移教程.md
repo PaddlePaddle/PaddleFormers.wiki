@@ -61,7 +61,7 @@ module_map = {
 }
 
 module_name = module_map["resnet50"]
-cv_classifer_module = hub.Module(name = module_name)
+module = hub.Module(name = module_name)
 ```
 
 ## 三、数据准备
@@ -130,10 +130,10 @@ dataset = MyDataSet()
 
 ```python
 data_reader = hub.reader.ImageClassificationReader(
-    image_width=cv_classifer_module.get_expected_image_width(),
-    image_height=cv_classifer_module.get_expected_image_height(),
-    images_mean=cv_classifer_module.get_pretrained_images_mean(),
-    images_std=cv_classifer_module.get_pretrained_images_std(),
+    image_width=module.get_expected_image_width(),
+    image_height=module.get_expected_image_height(),
+    images_mean=module.get_pretrained_images_mean(),
+    images_std=module.get_pretrained_images_std(),
     dataset=dataset)
 ```
 
@@ -141,14 +141,14 @@ data_reader = hub.reader.ImageClassificationReader(
 
 有了合适的预训练模型和准备要迁移的数据集后，我们开始组建一个Task。
 
-由于猫狗分类是一个二分类的任务，而我们下载的cv_classifer_module是在ImageNet数据集上训练的千分类模型，所以我们需要对模型进行简单的微调，把模型改造为一个二分类模型：
+由于猫狗分类是一个二分类的任务，而我们下载的分类module是在ImageNet数据集上训练的千分类模型，所以我们需要对模型进行简单的微调，把模型改造为一个二分类模型：
 
-1. 获取cv_classifer_module的上下文环境，包括输入和输出的变量，以及Paddle Program；
+1. 获取module的上下文环境，包括输入和输出的变量，以及Paddle Program；
 2. 从输出变量中找到特征图提取层feature_map；
 3. 在feature_map后面接入一个全连接层，生成Task；
 
 ```python
-input_dict, output_dict, program = cv_classifer_module.context(trainable=True)
+input_dict, output_dict, program = module.context(trainable=True)
 
 img = input_dict["image"]
 feature_map = output_dict["feature_map"]
@@ -230,7 +230,7 @@ $ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img
 完整预测代码如下：
 ```python
 # Step 1: build Program
-input_dict, output_dict, program = cv_classifer_module.context(trainable=False)
+input_dict, output_dict, program = module.context(trainable=False)
 img = input_dict["image"]
 feature_map = output_dict["feature_map"]
 task = hub.create_img_cls_task(
@@ -244,10 +244,10 @@ data = [
 ]
 
 data_reader = hub.reader.ImageClassificationReader(
-    image_width=cv_classifer_module.get_expected_image_width(),
-    image_height=cv_classifer_module.get_expected_image_height(),
-    images_mean=cv_classifer_module.get_pretrained_images_mean(),
-    images_std=cv_classifer_module.get_pretrained_images_std(),
+    image_width=module.get_expected_image_width(),
+    image_height=module.get_expected_image_height(),
+    images_mean=module.get_pretrained_images_mean(),
+    images_std=module.get_pretrained_images_std(),
     dataset=None)
 
 predict_reader = data_reader.data_generator(
