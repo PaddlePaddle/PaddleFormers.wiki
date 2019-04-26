@@ -203,7 +203,7 @@ hub.finetune_and_eval(
 
 我们在shell中输入以下命令来启动visualdl，其中`${HOST_IP}`为本机IP，需要用户自行指定
 ```shell
-$ visualdl --logdir ./cv_finetune_turtorial_demo --host ${HOST_IP} --port 8989
+$ visualdl --logdir ./cv_finetune_turtorial_demo/vdllog --host ${HOST_IP} --port 8989
 ```
 
 启动服务后，我们使用浏览器访问`${HOST_IP}:8989`，可以看到训练以及预测的loss曲线和accuracy曲线
