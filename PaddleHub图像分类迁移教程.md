@@ -230,7 +230,7 @@ $ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img
 完整预测代码如下：
 ```python
 # Step 1: build Program
-input_dict, output_dict, program = cv_classifer_module.context(trainable=True)
+input_dict, output_dict, program = cv_classifer_module.context(trainable=False)
 img = input_dict["image"]
 feature_map = output_dict["feature_map"]
 task = hub.create_img_cls_task(
