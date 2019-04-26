@@ -27,9 +27,9 @@ import paddlehub as hub
 import paddle.fluid as fluid
 
 module = hub.Module(name="mobilenet_v2_imagenet")
-input_dict, output_dict, program = module.context(trainable=True)
-image = input_dict["image"]
-feature_map = output_dict["feature_map"]
+inputs, outputs, program = module.context(trainable=True)
+image = inputs["image"]
+feature_map = outputs["feature_map"]
 
 main_program = fluid.Program()
 
@@ -44,7 +44,7 @@ with fluid.program_guard(main_program):
     py_image, py_label = fluid.layers.read_file(py_reader)
         
     input_dict = {
-        image.name:py_image
+        image.name: py_image
     }
         
     hub.connect_program(
