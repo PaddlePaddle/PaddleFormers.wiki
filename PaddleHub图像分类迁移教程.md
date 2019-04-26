@@ -227,7 +227,23 @@ $ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img
 
 完整预测代码如下：
 ```python
+import os
+import numpy as np
+import paddle.fluid as fluid
+import paddlehub as hub
+
 # Step 1: build Program
+module_map = {
+    "resnet50": "resnet_v2_50_imagenet",
+    "resnet101": "resnet_v2_101_imagenet",
+    "resnet152": "resnet_v2_152_imagenet",
+    "mobilenet": "mobilenet_v2_imagenet",
+    "nasnet": "nasnet_imagenet",
+    "pnasnet": "pnasnet_imagenet"
+}
+
+module_name = module_map["resnet50"]
+module = hub.Module(name = module_name)
 input_dict, output_dict, program = module.context(trainable=False)
 img = input_dict["image"]
 feature_map = output_dict["feature_map"]
