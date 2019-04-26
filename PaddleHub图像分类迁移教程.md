@@ -247,6 +247,8 @@ module = hub.Module(name = module_name)
 input_dict, output_dict, program = module.context(trainable=False)
 img = input_dict["image"]
 feature_map = output_dict["feature_map"]
+
+dataset = hub.dataset.DogCat()
 task = hub.create_img_cls_task(
     feature=feature_map, num_classes=dataset.num_labels)
 feed_list = [img.name]
