@@ -27,7 +27,7 @@ module = hub.Module(name=args.module)
 input_dict, output_dict, program = module.context(trainable=True)
 image = input_dict["image"]
 feature_map = output_dict["feature_map"]
-
+main_program = fluid.Program()
 with fluid.program_guard(main_program):
     py_reader = fluid.layers.py_reader(
         capacity=16,
