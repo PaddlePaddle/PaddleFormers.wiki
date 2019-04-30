@@ -8,7 +8,7 @@ hub.connect_program(
     input_dict=None,
     inplace=True):
 ```
-connect_program用于串行连接两个Program来生成一个新的Program，例如可用于支持py_reader输入方式的计算图连接等。
+connect_program用于串行连接两个Program来生成一个新的Program，例如可用于支持**py_reader输入方式的**计算图连接等。
 
 ### 参数
 * `pre_program`: 待进行串接的Program，串接后位于首部
