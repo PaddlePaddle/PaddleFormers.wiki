@@ -25,6 +25,8 @@ import paddlehub as hub
 
 ```python
 module = hub.Module(name="ernie") 
+
+
 inputs, outputs, program = module.context(trainable="True", max_seq_len=128)
 ```
 
