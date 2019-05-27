@@ -26,7 +26,6 @@ import paddlehub as hub
 ```python
 module = hub.Module(name="ernie") 
 
-
 inputs, outputs, program = module.context(trainable="True", max_seq_len=128)
 ```
 
@@ -54,6 +53,8 @@ ERNIE的输出的话有两类，分别是
 
 通过以下代码即可获取到对应特征的Tensor，可用于后续的组网工作。
 ```python
+inputs, outputs, program = module.context(trainable="True", max_seq_len=128)
+
 pooled_output = outputs["pooled_output"]
 sequence_output = outputs["sequence_output"]
 ```
