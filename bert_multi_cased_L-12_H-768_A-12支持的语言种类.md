@@ -1,3 +1,5 @@
+以下语言为bert_multi_cased_L 12_H 768_A 12所支持
+
 *   Afrikaans
 *   Albanian
 *   Arabic
