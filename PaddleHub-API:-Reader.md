@@ -82,10 +82,37 @@ reader = hub.reader.LACClassifyReader(
 #### Class `SequenceLabelReader`
 适用于Transformer类模型(ERNIE/BERT)的序列标注预处理器。
 
-**参数:**
-* `TBD`:
-*
+hub.reader.SequenceLabelReader(
+    dataset,
+    vocab_path,
+    max_seq_len,
+    do_lower_case,
+    random_seed
+)
 
+**参数:**
+* `dataset`: hub.dataset中的数据集
+* `vocab_path`: 模型词表路径
+* `max_seq_len`: 最大序列长度
+* `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
+* `random_seed`: 随机种子，默认为None
+
+**返回**
+
+`ClassifyReader`
+
+**示例**
+```python
+import paddlehub as hub
+
+dataset = hub.dataset.ChnSentiCorp()
+
+reader = hub.reader.SequenceLabelReader(
+    dataset=dataset,
+    vocab_path=module.get_vocab_path(),
+    max_seq_len=args.max_seq_len)
+
+```
 ## CVReader
 
 ### hub.reader.cv_reader.ImageClassificationReader
