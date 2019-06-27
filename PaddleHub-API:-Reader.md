@@ -9,12 +9,37 @@ PaddleHub的数据预处理模块Reader对常见的NLP和CV任务进行了抽象
 #### Class `ClassifyReader`
 适用于Transformer预训练模型(ERNIE/BERT)的数据预处理器。
 
+hub.reader.ClassifyReader(
+    dataset,
+    vocab_path,
+    max_seq_len,
+    do_lower_case,
+    random_seed
+)
+
 **参数:**
 * `dataset`: hub.dataset中的数据集
 * `vocab_path`: 模型词表路径
 * `max_seq_len`: 最大序列长度
 * `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
 * `random_seed`: 随机种子，默认为None
+
+**返回**
+
+`ClassifyReader`
+
+**示例**
+```python
+import paddlehub as hub
+
+dataset = hub.dataset.ChnSentiCorp()
+
+reader = hub.reader.ClassifyReader(
+    dataset=dataset,
+    vocab_path=module.get_vocab_path(),
+    max_seq_len=args.max_seq_len)
+
+```
 
 ------
 
@@ -23,9 +48,9 @@ PaddleHub的数据预处理模块Reader对常见的NLP和CV任务进行了抽象
 以LAC模块为切词器的预处理模块，适用于Senta、ELMo等需要以词粒度分词的任务。
 
 ```python
-hub.LACClassificationReader(
+hub.reader.LACClassificationReader(
     dataset,
-    ivocab_path)
+    vocab_path)
 ```
 
 **参数:**
