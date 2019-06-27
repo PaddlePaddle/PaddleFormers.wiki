@@ -20,12 +20,34 @@ PaddleHub的数据预处理模块Reader对常见的NLP和CV任务进行了抽象
 
 ### hub.reader.LACClassifyReader
 #### Class `LACClassifyReader`
-以LAC模块为切词器的预处理模块，适用于Senta等需要以词粒度分词的任务。
+以LAC模块为切词器的预处理模块，适用于Senta、ELMo等需要以词粒度分词的任务。
+
+```python
+hub.LACClassificationReader(
+    dataset,
+    ivocab_path)
+```
 
 **参数:**
-* `TDB`:
-*
+* `dataset`: hub.dataset中的数据集
+* `vocab_path`: 模型词表路径
 
+**返回**
+
+`LACClassificationReader`
+
+**示例**
+```python
+import paddlehub as hub
+
+dataset = hub.dataset.ChnSentiCorp()
+
+reader = hub.reader.LACClassifyReader(
+        dataset=dataset, vocab_path=module.get_vocab_path())
+
+```
+
+`NOTE`:使用LACClassificationReader时，安装的lac module版本应该至少为1.0.1
 ------
 
 ### hub.reader.SequenceLabelReader
