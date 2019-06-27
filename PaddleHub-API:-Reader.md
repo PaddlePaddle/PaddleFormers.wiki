@@ -47,7 +47,10 @@ reader = hub.reader.LACClassifyReader(
 
 ```
 
-**NOTE**:使用LACClassificationReader时，安装的lac module版本应该至少为1.0.1
+  
+***NOTE***: 使用LACClassificationReader时，安装的lac module版本应该至少为1.0.1
+
+
 ------
 
 ### hub.reader.SequenceLabelReader
