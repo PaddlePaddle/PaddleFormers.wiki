@@ -46,7 +46,7 @@ def _add_label(self):
 ```
 
 ##  `_add_metrics`
-添加度量指标的函数，用户需要自定义实现该函数，函数需要返回对应度量指标的Variable列表。
+添加度量指标的函数，用户需要自定义实现该函数，函数需要返回对应度量指标的Variable list
 
 ```python
 # 代码示例
