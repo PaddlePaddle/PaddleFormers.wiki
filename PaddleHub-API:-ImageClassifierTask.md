@@ -1,5 +1,5 @@
 # Class `hub.ImageClassifierTask`
-通用的分类任务Task，继承自[BasicTask]()，该Task基于输入的特征，添加一个或多个全连接层来创建一个分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
+通用的分类任务Task，继承自[BasicTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask)，该Task基于输入的特征，添加一个或多个全连接层来创建一个分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
 
 ```python
 hub.ImageClassifierTask(
@@ -18,7 +18,7 @@ hub.ImageClassifierTask(
 > * feed_list (list): 待feed变量的名字列表
 > * data_reader: 提供数据的Reader
 > * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
-> * config ([RunConfig]()): 运行配置
+> * config ([RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)): 运行配置
 > * hidden_units (list): 所有隐藏单元使用ReLU激活函数
 
 **返回**
@@ -27,4 +27,4 @@ hub.ImageClassifierTask(
 
 **示例**
 
-[图像分类](https://github.com/PaddlePaddle/PaddleHub/blob/develop/demo/image-classification/img_classifier.py)
+[图像分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.0.0/demo/image-classification/img_classifier.py)
