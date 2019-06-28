@@ -13,7 +13,7 @@
 BasicTask定义了一系列的组网事件，当需要构建对应的Fluid Program时，相应的事件会被调用。通过重载实现对应的组网函数，用户可以实现自定义网络
 
 ##  `_build_net`
-进行前向网络组网的函数，用户需要自定义实现该函数，函数需要返回对应预测结果的Variable列表
+进行前向网络组网的函数，用户需要自定义实现该函数，函数需要返回对应预测结果的Variable list
 
 ```python
 # 代码示例
@@ -37,12 +37,12 @@ def _build_net(self):
     return [logits]
 ```
 ##  `_add_label`
-添加label的函数，用户需要自定义实现该函数，函数需要返回对应输入label的Variable
+添加label的函数，用户需要自定义实现该函数，函数需要返回对应输入label的Variable list
 
 ```python
 # 代码示例
 def _add_label(self):
-    return fluid.layers.data(name="label", dtype="int64", shape=[1])
+    return [fluid.layers.data(name="label", dtype="int64", shape=[1])]
 ```
 
 ##  `_add_metrics`
