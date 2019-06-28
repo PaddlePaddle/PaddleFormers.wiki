@@ -25,4 +25,4 @@ hub.SequenceLabelTask(
 
 **示例**
 
-[序列标注](https://github.com/PaddlePaddle/PaddleHub/blob/develop/release/v1.0.0/sequence-labeling/sequence_label.py)
+[序列标注](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.0.0/demo/sequence-labeling/sequence_label.py)
