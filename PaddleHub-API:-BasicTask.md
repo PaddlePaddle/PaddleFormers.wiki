@@ -14,7 +14,7 @@ hub.BasicTask(
 > * data_reader: 提供数据的Reader
 > * main_program (fluid.Program): 存储了模型计算图的Program，如果未提供，则使用fluid.default_main_program()
 > * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
-> * config ([RunConfig]()): 运行配置
+> * config ([RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)): 运行配置
 
 ## 基本概念
 
@@ -37,7 +37,7 @@ Task中的每个执行状态，都有一个对应的执行环境env（[RunEnv]�
 配合使用python的“with”语句来改变task的phase状态，在with块中，task的phase为所指定的新phase，退出with块后，恢复上一个phase
 
 **参数**
-> * phase: 所要切换的phase状态，必须是[有效的phase状态]()
+> * phase: 所要切换的phase状态，必须是[有效的phase状态](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask#phase--%E6%89%A7%E8%A1%8C%E7%8A%B6%E6%80%81)
 >
 
 **示例**
@@ -53,7 +53,7 @@ with task.phase_guard("train"):
 改变task的phase状态
 
 **参数**
-> * phase: 所要切换的phase状态，必须是[有效的phase状态]()
+> * phase: 所要切换的phase状态，必须是[有效的phase状态](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask#phase--%E6%89%A7%E8%A1%8C%E7%8A%B6%E6%80%81)
 >
 
 **示例**
