@@ -8,6 +8,8 @@
 hub.RunConfig(
     log_interval=10,
     eval_interval=100, 
+    use_pyreader=False,
+    use_data_parallel=False,
     save_ckpt_interval=None, 
     use_cuda=False, 
     checkpoint_dir=None, 
@@ -20,6 +22,8 @@ hub.RunConfig(
 
 * `log_interval`: 打印训练日志的周期，默认为10。
 * `eval_interval`: 进行评估的周期，默认为100。
+* `use_pyreader`: 是否使用pyreader，默认False。
+* `use_data_parallel`: 是否使用并行计算，默认False。打开该功能依赖nccl库。
 * `save_ckpt_interval`: 保存checkpoint的周期，默认为None。
 * `use_cuda`: 是否使用GPU训练和评估，默认为False。
 * `checkpoint_dir`: checkpoint的保存目录，默认为None，此时会在工作目录下根据时间戳生成一个临时目录。
@@ -67,6 +71,32 @@ import paddlehub as hub
 
 config = hub.RunConfig()
 eval_interval = config.eval_interval()
+```
+
+#### `use_pyreader`
+
+获取RunConfig设置的use_pyreader属性
+
+**示例**
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+use_pyreader = config.use_pyreader()
+```
+
+#### `use_data_parallel`
+
+获取RunConfig设置的use_data_parallel属性
+
+**示例**
+
+```python
+import paddlehub as hub
+
+config = hub.RunConfig()
+use_data_parallel = config.use_data_parallel()
 ```
 
 #### `save_ckpt_interval`
