@@ -135,29 +135,7 @@ data_reader = hub.reader.ImageClassificationReader(
     dataset=dataset)
 ```
 
-## 六、组建Finetune Task
-
-有了合适的预训练模型和准备要迁移的数据集后，我们开始组建一个Task。
-
-由于猫狗分类是一个二分类的任务，而我们下载的分类module是在ImageNet数据集上训练的千分类模型，所以我们需要对模型进行简单的微调，把模型改造为一个二分类模型：
-
-1. 获取module的上下文环境，包括输入和输出的变量，以及Paddle Program；
-2. 从输出变量中找到特征图提取层feature_map；
-3. 在feature_map后面接入一个全连接层，生成Task；
-
-```python
-input_dict, output_dict, program = module.context(trainable=True)
-
-img = input_dict["image"]
-feature_map = output_dict["feature_map"]
-
-task = hub.create_img_cls_task(
-    feature=feature_map, num_classes=dataset.num_labels)
-
-feed_list = [img.name, task.variable("label").name]
-```
-
-## 七、选择运行时配置
+## 六、选择运行时配置
 
 在进行Finetune前，我们可以设置一些运行时的配置，例如如下代码中的配置，表示：
 
@@ -188,13 +166,38 @@ config = hub.RunConfig(
     strategy=hub.finetune.strategy.DefaultFinetuneStrategy())
 ```
 
+## 七、组建Finetune Task
+
+完成上述准备工作后，我们开始组建一个Task。
+
+由于猫狗分类是一个二分类的任务，而我们下载的分类module是在ImageNet数据集上训练的千分类模型，所以我们需要对模型进行简单的微调，把模型改造为一个二分类模型：
+
+1. 获取module的上下文环境，包括输入和输出的变量，以及Paddle Program；
+2. 从输出变量中找到特征图提取层feature_map；
+3. 在feature_map后面接入一个全连接层，生成Task；
+
+```python
+input_dict, output_dict, program = module.context(trainable=True)
+
+img = input_dict["image"]
+feature_map = output_dict["feature_map"]
+
+feed_list = [img.name]
+
+task = hub.ImageClassifierTask(
+        data_reader=data_reader,
+        feed_list=feed_list,
+        feature=feature_map,
+        num_classes=dataset.num_labels,
+        config=config)
+```
+
 ## 八、开始Finetune
 
 我们选择`finetune_and_eval`接口来进行模型训练，这个接口在finetune的过程中，会周期性的进行模型效果的评估，以便我们了解整个训练过程的性能变化。
 
 ```python
-hub.finetune_and_eval(
-    task, feed_list=feed_list, data_reader=data_reader, config=config)
+task.finetune_and_eval()
 ```
 
 ## 九、查看训练过程的效果
@@ -211,12 +214,7 @@ $ visualdl --logdir ./cv_finetune_turtorial_demo/vdllog --host ${HOST_IP} --port
 
 ## 十、使用模型进行预测
 
-当Finetune完成后，我们使用模型来进行预测，整个预测流程大致可以分为以下几步：
-1. 构建网络
-2. 生成预测数据的Reader
-3. 切换到预测的Program
-4. 加载预训练好的参数
-5. 运行Program进行预测
+当Finetune完成后，我们使用模型来进行预测，整个预测流程可以复用训练流程的大部分代码，唯一需要修改的，就是调用task的predic接口进行预测
 
 通过以下命令来获取测试的图片
 `注意`：以下示例仍然以猫狗分类为例子，其他数据集所用的测试图片请自行准备
@@ -225,65 +223,19 @@ $ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img
 $ wget --no-check-certificate https://paddlehub.bj.bcebos.com/resources/test_img_dog.jpg
 ```
 
-完整预测代码如下：
+预测代码如下：
 ```python
-import os
-import numpy as np
-import paddle.fluid as fluid
-import paddlehub as hub
-
-# Step 1: build Program
-module_map = {
-    "resnet50": "resnet_v2_50_imagenet",
-    "resnet101": "resnet_v2_101_imagenet",
-    "resnet152": "resnet_v2_152_imagenet",
-    "mobilenet": "mobilenet_v2_imagenet",
-    "nasnet": "nasnet_imagenet",
-    "pnasnet": "pnasnet_imagenet"
-}
-
-module_name = module_map["resnet50"]
-module = hub.Module(name = module_name)
-input_dict, output_dict, program = module.context(trainable=False)
-img = input_dict["image"]
-feature_map = output_dict["feature_map"]
-
-dataset = hub.dataset.DogCat()
-task = hub.create_img_cls_task(
-    feature=feature_map, num_classes=dataset.num_labels)
-feed_list = [img.name]
-
-# Step 2: create data reader
-data = [
-    "test_img_dog.jpg",
-    "test_img_cat.jpg"
-]
-
-data_reader = hub.reader.ImageClassificationReader(
-    image_width=module.get_expected_image_width(),
-    image_height=module.get_expected_image_height(),
-    images_mean=module.get_pretrained_images_mean(),
-    images_std=module.get_pretrained_images_std(),
-    dataset=None)
-
-predict_reader = data_reader.data_generator(
-    phase="predict", batch_size=1, data=data)
-
-label_dict = dataset.label_dict()
-
-# Step 3: switch to inference program
-with fluid.program_guard(task.inference_program()):
-    # Step 4: load pretrained parameters
-    place = fluid.CPUPlace()
-    exe = fluid.Executor(place)
-    pretrained_model_dir = os.path.join("cv_finetune_turtorial_demo", "best_model")
-    fluid.io.load_persistables(exe, pretrained_model_dir)
-    feeder = fluid.DataFeeder(feed_list=feed_list, place=place)
-    # Step 5: predict
-    for index, batch in enumerate(predict_reader()):
-        result, = exe.run(
-            feed=feeder.feed(batch), fetch_list=[task.variable('probs')])
-        predict_result = np.argsort(result[0])[::-1][0]
+data = ["./test/test_img_daisy.jpg", "./test/test_img_roses.jpg"]
+label_map = dataset.label_dict()
+index = 0
+# get classification result
+results = task.predict(data=data)
+for batch_result in results:
+    # get predict index
+    batch_result = np.argmax(batch_result, axis=2)[0]
+    for result in batch_result:
+        index += 1
+        result = label_map[result]
         print("input %i is %s, and the predict result is %s" %
-              (index+1, data[index], label_dict[predict_result]))
+              (index, data[index - 1], result))
 ```
