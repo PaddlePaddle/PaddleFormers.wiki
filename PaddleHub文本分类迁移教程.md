@@ -70,7 +70,7 @@ reader = hub.reader.ClassifyReader(dataset=ds, vocab_path=module.get_vocab_path(
 ```python
 ds = hub.dataset.ChnSentiCorp()
 for e in ds.get_train_examples():
-	print(e.text_a, e.label)
+    print(e.text_a, e.label)
 ```
 
 
@@ -80,13 +80,6 @@ for e in ds.get_train_examples():
 * `dataset`: 传入PaddleHub Dataset;
 * `vocab_path`: 传入ERNIE/BERT模型对应的词表文件路径;
 * `max_seq_len`: ERNIE模型的最大序列长度，若序列长度不足，会通过padding方式补到`max_seq_len`, 若序列长度大于该值，则会以截断方式让序列长度为`max_seq_len`;
-
-
-### 创建迁移学习任务
-
-```python
-task = hub.create_text_cls_task(feature=pooled_output, num_classes=ds.num_labels)
-```
 
 ### 配置优化策略
 
@@ -123,22 +116,28 @@ config = hub.RunConfig(
 ```python
 feed_list = [
     inputs["input_ids"].name, inputs["position_ids"].name,
-    inputs["segment_ids"].name, inputs["input_mask"].name,
-    task.variable("label").name
+    inputs["segment_ids"].name, inputs["input_mask"].name
 ]
 ```
 `feed_list`的配置需要与ClassifyReader的Tensor输出顺序保持一致。请注意，此处的tensor name顺序不可以改变，因为`ClassifyReader`就是按照这一顺序返回ERNIE所需的输入tensor。
+
+### 创建迁移学习任务
+
+```python
+cls_task = hub.TextClassifierTask(
+    data_reader=reader,
+    feature=pooled_output,
+    feed_list=feed_list,
+    num_classes=ds.num_labels,
+    config=config)
+```
 
 ### 启动Fine-tuning
 
 当配置好迁移任务、数据预处理、`FeedList`和`RunConfig`后，就可以使用`finetune_and_eval`启动Fine-tuning任务了
 
 ```python
-hub.finetune_and_eval(
-    task=cls_task, 
-    data_reader=reader, 
-    feed_list=feed_list, 
-    config=config)
+cls_task.finetune_and_eval()
 ```
 
 `finetune_and_eval`接口会自动完成验证集评估，并保存最优模型，并自动完成Visual DL可视化，如下图所示，在`/path/to/ckpt/vdllog`中会保存Visual DL的打点信息，如下图所示启动Visual DL后即可看到Fine-tuning的变化过程, 包括Loss变化，训练集和验证集的准确率情况等。
