@@ -4,7 +4,7 @@ PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介
 
 ## `install`
 
-用于将Module安装到本地，默认安装在`${HOME}/.paddlehub/module`目录下，当一个Module安装到本地后，用户可以通过其他命令操作该Module（例如，使用该Module进行预测），也可以使用PaddleHub提供的python API，将Module应用到自己的任务中，实现迁移学习
+用于将Module安装到本地，默认安装在`${HOME}/.paddlehub/modules`目录下，当一个Module安装到本地后，用户可以通过其他命令操作该Module（例如，使用该Module进行预测），也可以使用PaddleHub提供的python API，将Module应用到自己的任务中，实现迁移学习
 
 ## `uninstall`
 
