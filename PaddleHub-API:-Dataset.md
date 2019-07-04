@@ -44,6 +44,20 @@ MSRA-NER(SIGHAN 2006) 数据集由微软亚研院发布，其目标是命名实�
 >dataset = hub.dataset.MSRA-NER()
 > ```
 
+
+### Class `hub.dataset.Toxic`
+Toxic 是英文多标签分类数据集，其目标是将一段话打上6个标签，toxic(恶意),severetoxic(穷凶极恶),obscene(猥琐),threat(恐吓),insult(侮辱),identityhate(种族歧视)，这些标签并不是互斥的。即这段话可以打上多个标签。
+如
+
+**示例**
+>
+> ```python
+> import paddlehub as hub
+>
+>dataset = hub.dataset.Toxic()
+> ```
+
+
 ### Class `hub.dataset.DogCatDataset`
 DOGCAT 是由Kaggle提供的数据集，用于图像二分类，其目标是判断一张图片是猫或是狗。
 
