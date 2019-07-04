@@ -105,21 +105,18 @@ hub.reader.SequenceLabelReader(
 ```python
 import paddlehub as hub
 
-dataset = hub.dataset.ChnSentiCorp()
+dataset = hub.dataset.MSRA_NER()
 
-reader = hub.reader.ClassifyReader(
+reader = hub.reader.SequenceLabelReader(
     dataset=dataset,
     vocab_path=module.get_vocab_path(),
     max_seq_len=args.max_seq_len)
 
-**参数:**
-* `dataset`: hub.dataset中的数据集
-* `vocab_path`: 模型词表路径
-* `max_seq_len`: 最大序列长度
-
-**返回**
-
 ```
+
+### hub.reader.MultiLabelClassifyReader
+#### Class `MultiLabelClassifyReader`
+适用于Transformer类模型(ERNIE/BERT)的多标签分类预处理器。
 
 `MultiLabelClassifyReader`
 
