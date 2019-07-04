@@ -99,7 +99,7 @@ hub.reader.SequenceLabelReader(
 
 **返回**
 
-`ClassifyReader`
+`SequenceLabelReader`
 
 **示例**
 ```python
@@ -113,12 +113,31 @@ reader = hub.reader.SequenceLabelReader(
     max_seq_len=args.max_seq_len)
 
 ```
+-------
 
 ### hub.reader.MultiLabelClassifyReader
 #### Class `MultiLabelClassifyReader`
 适用于Transformer类模型(ERNIE/BERT)的多标签分类预处理器。
 
+hub.reader.MultiLabelClassifyReader(
+    dataset,
+    vocab_path,
+    max_seq_len,
+    do_lower_case,
+    random_seed
+)
+
+**参数:**
+* `dataset`: hub.dataset中的数据集
+* `vocab_path`: 模型词表路径
+* `max_seq_len`: 最大序列长度
+* `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
+* `random_seed`: 随机种子，默认为None
+
+**返回**
+
 `MultiLabelClassifyReader`
+
 
 **示例**
 ```python
@@ -130,11 +149,6 @@ reader = hub.reader.MultiLabelClassifyReader(
     dataset=dataset,
     vocab_path=module.get_vocab_path(),
     max_seq_len=args.max_seq_len)
-
-**参数:**
-* `dataset`: hub.dataset中的数据集
-* `vocab_path`: 模型词表路径
-* `max_seq_len`: 最大序列长度
 
 ```
 ## CVReader
