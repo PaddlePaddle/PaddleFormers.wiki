@@ -73,7 +73,7 @@ reader = hub.reader.LACClassifyReader(
 ```
 
   
-***NOTE***: 使用LACClassificationReader时，安装的lac module版本应该至少为1.0.1
+***NOTE***: 使用LACClassifyReader时，安装的lac module版本应该至少为1.0.1
 
 
 ------
@@ -107,10 +107,37 @@ import paddlehub as hub
 
 dataset = hub.dataset.ChnSentiCorp()
 
-reader = hub.reader.SequenceLabelReader(
+reader = hub.reader.ClassifyReader(
     dataset=dataset,
     vocab_path=module.get_vocab_path(),
     max_seq_len=args.max_seq_len)
+
+**参数:**
+* `dataset`: hub.dataset中的数据集
+* `vocab_path`: 模型词表路径
+* `max_seq_len`: 最大序列长度
+
+**返回**
+
+```
+
+`MultiLabelClassifyReader`
+
+**示例**
+```python
+import paddlehub as hub
+
+dataset = hub.dataset.Toxic()
+
+reader = hub.reader.MultiLabelClassifyReader(
+    dataset=dataset,
+    vocab_path=module.get_vocab_path(),
+    max_seq_len=args.max_seq_len)
+
+**参数:**
+* `dataset`: hub.dataset中的数据集
+* `vocab_path`: 模型词表路径
+* `max_seq_len`: 最大序列长度
 
 ```
 ## CVReader
