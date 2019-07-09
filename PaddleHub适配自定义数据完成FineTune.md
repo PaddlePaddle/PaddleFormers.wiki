@@ -130,7 +130,7 @@ class DemoDataset(HubDataset):
 3. 训练/验证/测试集的数据列表文件中的图片路径需要相对于base_path的相对路径，例如图片的实际位置为`/test/data/dog/dog1.jpg`，base_path为`/test/data`，则文件中填写的路径应该为`dog/dog1.jpg`	
 
  ```python	
-## 使用本地数据集	
+# 使用本地数据集	
 class MyDataSet(hub.dataset.base_cv_dataset.ImageClassificationDataset):	
     def __init__(self):	
         self.base_path = "/test/data"	
