@@ -70,57 +70,7 @@ module = hub.Module(name = module_name)
 # 直接用PaddleHub提供的数据集
 dataset = hub.dataset.DogCat()
 ```
-
-## 四、自定义数据
-
-本节说明如何组装自定义的数据，如果想使用猫狗数据集进行体验，可以直接跳过本节。
-
-使用自定义数据时，我们需要自己切分数据集，将数据集且分为训练集、验证集和测试集。
-
-同时使用三个文本文件来记录对应的图片路径和标签，此外还需要一个标签文件用于记录标签的名称。
-```
-├─data: 数据目录
-  ├─train_list.txt：训练集数据列表
-  ├─test_list.txt：测试集数据列表
-  ├─validate_list.txt：验证集数据列表
-  ├─label_list.txt：标签列表
-  └─……
-```
-训练/验证/测试集的数据列表文件的格式如下
-```
-图片1路径 图片1标签
-图片2路径 图片2标签
-...
-```
-标签列表文件的格式如下
-```
-分类1名称
-分类2名称
-...
-```
-使用如下的方式进行加载数据，生成数据集对象
-
-`注意事项`：
-1. num_labels要填写实际的分类数量，如猫狗分类该字段值为2，food101该字段值为101，下文以`2`为例子
-2. base_path为数据集实际路径，需要填写全路径，下文以`/test/data`为例子
-3. 训练/验证/测试集的数据列表文件中的图片路径需要相对于base_path的相对路径，例如图片的实际位置为`/test/data/dog/dog1.jpg`，base_path为`/test/data`，则文件中填写的路径应该为`dog/dog1.jpg`
-
-```python
-# 使用本地数据集
-class MyDataSet(hub.dataset.base_cv_dataset.ImageClassificationDataset):
-    def __init__(self):
-        self.base_path = "/test/data"
-        self.train_list_file = "train_list.txt"
-        self.test_list_file = "test_list.txt"
-        self.validate_list_file = "validate_list.txt"
-        self.label_list_file = "label_list.txt"
-        self.label_list = None
-        self.num_labels = 2
-
-dataset = MyDataSet()
-```
-
-## 五、生成Reader
+## 四、生成Reader
 
 接着生成一个图像分类的reader，reader负责将dataset的数据进行预处理，接着以特定格式组织并输入给模型进行训练。
 
@@ -135,7 +85,7 @@ data_reader = hub.reader.ImageClassificationReader(
     dataset=dataset)
 ```
 
-## 六、选择运行时配置
+## 五、选择运行时配置
 
 在进行Finetune前，我们可以设置一些运行时的配置，例如如下代码中的配置，表示：
 
@@ -166,7 +116,7 @@ config = hub.RunConfig(
     strategy=hub.finetune.strategy.DefaultFinetuneStrategy())
 ```
 
-## 七、组建Finetune Task
+## 六、组建Finetune Task
 
 完成上述准备工作后，我们开始组建一个Task。
 
@@ -192,7 +142,7 @@ task = hub.ImageClassifierTask(
         config=config)
 ```
 
-## 八、开始Finetune
+## 七、开始Finetune
 
 我们选择`finetune_and_eval`接口来进行模型训练，这个接口在finetune的过程中，会周期性的进行模型效果的评估，以便我们了解整个训练过程的性能变化。
 
@@ -212,7 +162,7 @@ $ visualdl --logdir ./cv_finetune_turtorial_demo/vdllog --host ${HOST_IP} --port
 启动服务后，我们使用浏览器访问`${HOST_IP}:8989`，可以看到训练以及预测的loss曲线和accuracy曲线
 ![img](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/cv_turtorial_vdl_log.jpg)
 
-## 十、使用模型进行预测
+## 八、使用模型进行预测
 
 当Finetune完成后，我们使用模型来进行预测，整个预测流程可以复用训练流程的大部分代码，唯一需要修改的，就是调用task的predic接口进行预测
 
