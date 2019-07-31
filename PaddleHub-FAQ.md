@@ -36,3 +36,32 @@ $ pip install paddlepaddle
 ```shell
 $ pip install paddlepaddle-gpu
 ```
+
+# 问题三
+
+**现象**
+
+利用PaddleHub ernie/bert进行Finetune时，提示`paddle.fluid.core_avx.EnforceNotMet: Input ShapeTensor cannot be found in Op reshape2`等信息
+
+**原因**
+
+这是因为ernie/bert module的创建时和此时运行环境中PaddlePaddle版本不对应。
+
+**解决方法**
+
+首先将PaddlePaddle和PaddleHub升级至最新版本，同时将ernie卸载。
+
+如果机器不支持GPU，那么使用如下命令来安装PaddlePaddle的CPU版本
+```shell
+$ pip install --upgrade paddlepaddle
+$ pip install --upgrade paddlehub
+$ hub uninstall ernie
+```
+
+如果机器支持GPU，则使用如下命令来安装PaddlePaddle的GPU版本
+```shell
+$ pip install --upgrade paddlepaddle-gpu
+$ pip install --upgrade paddlehub
+$ hub uninstall ernie
+```
+
