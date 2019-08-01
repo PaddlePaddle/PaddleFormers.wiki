@@ -65,3 +65,25 @@ $ pip install --upgrade paddlehub
 $ hub uninstall ernie
 ```
 
+# 问题四
+
+**现象**
+
+使用paddlehub时，无法下载预置数据集、module的等现象
+
+**原因**
+
+PaddleHub中的预训练模型和预置数据集都需要通过服务端进行下载，因此Paddle Hub默认用户访问外网权限。
+可以通过以下命令确认是否可以访问外网。
+
+```python
+import requests
+
+res = requests.get('http://paddlepaddle.org.cn/paddlehub/search', {'word': 'ernie', 'type': 'Module'})
+print(res)
+
+# the common result is like this:
+# <Response [200]>
+、、、
+
+
