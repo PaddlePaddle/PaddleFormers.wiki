@@ -84,6 +84,5 @@ print(res)
 
 # the common result is like this:
 # <Response [200]>
-、、、
-
+```
 
