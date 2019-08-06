@@ -86,3 +86,16 @@ print(res)
 # <Response [200]>
 ```
 
+# 问题五
+
+**问题**
+
+LAC Module是否支持多线程，如何加快LAC分词。
+
+**回复**
+
+LAC Module不支持多线程，可以通过使用GPU、加大batch_size等措施加速LAC分词。
+
+```python
+results = lac.lexical_analysis(data=inputs, use_gpu=True, batch_size=10)
+```
