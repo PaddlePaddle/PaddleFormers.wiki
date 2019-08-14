@@ -90,12 +90,14 @@ print(res)
 
 **问题**
 
-LAC Module是否支持多线程，如何加快LAC分词。
+PaddleHub Module是否支持多线程，如何加快Module训练或预测的速度。
 
 **回复**
 
-LAC Module不支持多线程，可以通过使用GPU、加大batch_size等措施加速LAC分词。
+PaddleHub Module不支持多线程，可以通过使用GPU、加大batch_size等措施加速训练或者预测。
+以下示例为加速LAC Module分词的方法：
 
 ```python
 results = lac.lexical_analysis(data=inputs, use_gpu=True, batch_size=10)
 ```
+
