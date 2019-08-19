@@ -133,7 +133,7 @@ if __name__ == '__main__':
     inputs, outputs, program = module.context(
         trainable=True, max_seq_len=args.max_seq_len)
 
-    # Step2: Download dataset and use ClassifyReader to read dataset
+    # Step2: download dataset and use ClassifyReader to read dataset
     dataset = hub.dataset.MSRA_NER()
     reader = hub.reader.SequenceLabelReader(
         dataset=dataset,
@@ -146,7 +146,6 @@ if __name__ == '__main__':
         seq_len = fluid.layers.data(
             name="seq_len", shape=[1], dtype='int64')
 
-        # Use "pooled_output" for classification tasks on an entire sentence.
         # Use "sequence_output" for token-level output.
         pooled_output = outputs["pooled_output"]
         place = fluid.CUDAPlace(0)
