@@ -101,3 +101,73 @@ PaddleHub Module不支持多线程，可以通过使用GPU、加大batch_size等
 results = lac.lexical_analysis(data=inputs, use_gpu=True, batch_size=10)
 ```
 
+# 问题六
+
+**问题**
+
+如何获取输入句子经过ERNIE编码后的句子表示Embedding？
+
+**回复**
+
+参考以下示例代码：
+
+
+
+```python
+import os
+import argparse
+import paddle.fluid as fluid
+import paddlehub as hub
+
+# yapf: disable
+parser = argparse.ArgumentParser(__doc__)
+parser.add_argument("--max_seq_len", type=int, default=512, help="Number of words of the longest seqence.")
+parser.add_argument("--model_path", type=str, default=None, help="pretrained model")
+args = parser.parse_args()
+# yapf: enable.
+
+if __name__ == '__main__':
+    # Step1: load Paddlehub ERNIE pretrained model
+    module = hub.Module(name="ernie")
+    
+    inputs, outputs, program = module.context(
+        trainable=True, max_seq_len=args.max_seq_len)
+
+    # Step2: Download dataset and use ClassifyReader to read dataset
+    dataset = hub.dataset.MSRA_NER()
+    reader = hub.reader.SequenceLabelReader(
+        dataset=dataset,
+        vocab_path=module.get_vocab_path(),
+        max_seq_len=args.max_seq_len)
+
+    # Step3: fetch the sentence embeddings
+    with fluid.program_guard(program):
+        label = fluid.layers.data(name="label", shape=[1], dtype='int64')
+        seq_len = fluid.layers.data(
+            name="seq_len", shape=[1], dtype='int64')
+
+        # Use "pooled_output" for classification tasks on an entire sentence.
+        # Use "sequence_output" for token-level output.
+        pooled_output = outputs["pooled_output"]
+        place = fluid.CUDAPlace(0)
+        exe = fluid.Executor(place=place)
+        def if_exist(var):
+            path = os.path.join(args.model_path, var.name)
+            return os.path.exists(path)
+
+        fluid.io.load_vars(exe, args.model_path, fluid.default_main_program(),
+                predicate=if_exist)
+
+        # Setup feed list for data feeder
+        # Must feed all the tensor of ERNIE's module need
+        feed_list = [
+            inputs["input_ids"].name, inputs["position_ids"].name,
+            inputs["segment_ids"].name, inputs["input_mask"].name, label.name, seq_len.name
+        ]
+
+        data_feeder = fluid.DataFeeder(feed_list = feed_list, place = place)
+        for data in reader.data_generator(phase='train', batch_size=1)():
+            result = exe.run(feed=data_feeder.feed(data), fetch_list = [pooled_output])
+            print(result)
+```
+
