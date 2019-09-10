@@ -54,7 +54,7 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 ## `autofinetune`
 
-用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub Auto Fine-tune使用教程]（）
+用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub Auto Fine-tune使用教程]()
 
 # 关于预测
 PaddleHub尽量简化了用户在使用命令行预测时的理解成本，一般来讲，我们将预测分为NLP和CV两大类
