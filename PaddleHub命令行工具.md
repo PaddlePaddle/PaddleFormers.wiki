@@ -20,11 +20,11 @@ PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介
 
 `选项`
 > `--output_path`：用于指定存放下载文件的目录，默认为当前目录
->
+
 > `--uncompress`：是否对下载的压缩包进行解压，默认不解压
->
+
 > `--type`：指定下载的资源类型，当指定Model时，download只会下载Model的资源。默认为All，此时会优先搜索Module资源，如果没有相关的Module资源，则搜索Model
->
+
 ## `search`
 
 通过关键字在服务端检索匹配的Module，当想要查找某个特定模型的Module时，使用search命令可以快速得到结果，例如`hub search ssd`命令，会查找所有包含了ssd字样的Module，命令支持正则表达式，例如`hub search ^s.*`搜索所有以s开头的资源。
@@ -55,6 +55,40 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 ## `autofinetune`
 
 用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub Auto Fine-tune使用教程]()
+
+`选项`
+> `--cuda`: 设置运行程序的可用GPU卡号，默认为‘0’
+
+> `--popsize`: 设置程序运行每轮产生的超参组合数，默认为5
+
+> `--round`: 设置程序运行的轮数，默认是10
+
+> `--output_dir`: 设置程序运行输出结果存放目录
+
+> `--evaluate_choice`: 设置自动搜索超参的评价效果方式，可选fulltrail和modelbased
+
+> `--strategy`: 设置自动搜索超参策略，可选hazero和pshe2
+
+> `--server`: 设置当前server地址
+
+> `--log`: 设置日志级别
+
+
+## `config`
+用于查看和设置paddlehub相关设置，包括对server地址、日志级别的设置
+
+`示例`
+> `hub config`: 显示当前paddlehub的设置
+
+> `hub config reset`: 恢复当前paddlehub的设置为默认设置
+
+> `hub config server`: 显示当前server地址
+
+> `hub config server [address]`: 设置当前server地址为[address]
+
+> `hub config log`: 显示当前日志级别
+
+> `hub config log [level]`: 设置当前日志级别为[level]， 可选值为critical, fatal, error, warn, warning, info, debug, noset
 
 # 关于预测
 PaddleHub尽量简化了用户在使用命令行预测时的理解成本，一般来讲，我们将预测分为NLP和CV两大类
