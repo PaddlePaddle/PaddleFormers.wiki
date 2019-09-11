@@ -14,7 +14,8 @@ hub.reader.ClassifyReader(
     vocab_path,
     max_seq_len,
     do_lower_case,
-    random_seed
+    random_seed,
+    use_task_id,
 )
 
 **参数:**
@@ -23,6 +24,8 @@ hub.reader.ClassifyReader(
 * `max_seq_len`: 最大序列长度
 * `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
 * `random_seed`: 随机种子，默认为None
+* `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
+  （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
 
 **返回**
 
@@ -87,7 +90,8 @@ hub.reader.SequenceLabelReader(
     vocab_path,
     max_seq_len,
     do_lower_case,
-    random_seed
+    random_seed,
+    use_task_id,
 )
 
 **参数:**
@@ -96,6 +100,8 @@ hub.reader.SequenceLabelReader(
 * `max_seq_len`: 最大序列长度
 * `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
 * `random_seed`: 随机种子，默认为None
+* `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
+  （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
 
 **返回**
 
@@ -151,6 +157,45 @@ reader = hub.reader.MultiLabelClassifyReader(
     max_seq_len=args.max_seq_len)
 
 ```
+-------
+### hub.reader.ReadingComprehensionReader
+#### Class `ReadingComprehensionReader`
+适用于Transformer类模型(ERNIE/BERT)的多标签分类预处理器。
+
+hub.reader.ReadingComprehensionReader(
+    dataset,
+    vocab_path,
+    max_seq_len,
+    do_lower_case,
+    random_seed
+)
+
+**参数:**
+* `dataset`: hub.dataset中的数据集
+* `vocab_path`: 模型词表路径
+* `max_seq_len`: 最大序列长度
+* `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
+* `random_seed`: 随机种子，默认为None
+
+**返回**
+
+`ReadingComprehensionReader`
+
+
+**示例**
+```python
+import paddlehub as hub
+
+dataset = hub.dataset.SQUAD()
+
+reader = hub.reader.ReadingComprehensionReader(
+    dataset=dataset,
+    vocab_path=module.get_vocab_path(),
+    max_seq_len=args.max_seq_len)
+
+```
+
+
 ## CVReader
 
 ### hub.reader.cv_reader.ImageClassificationReader
