@@ -57,6 +57,17 @@ Toxic 是英文多标签分类数据集，其目标是将一段话打上6个标�
 >dataset = hub.dataset.Toxic()
 > ```
 
+### Class `hub.dataset.SQUAD`
+SQUAD 是英文阅读理解数据集，给定一个段落文本以及一个问题，其目标是在该段落中找到问题的答案位置。
+
+**示例**
+>
+> ```python
+> import paddlehub as hub
+>
+>dataset = hub.dataset.SQUAD()
+> ```
+
 
 ### Class `hub.dataset.DogCatDataset`
 DOGCAT 是由Kaggle提供的数据集，用于图像二分类，其目标是判断一张图片是猫或是狗。
