@@ -80,13 +80,9 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 > `hub config reset`: 恢复当前paddlehub的设置为默认设置
 
-> `hub config server`: 显示当前server地址
+> `hub config server==[address]`: 设置当前server地址为[address]
 
-> `hub config server [address]`: 设置当前server地址为[address]
-
-> `hub config log`: 显示当前日志级别
-
-> `hub config log [level]`: 设置当前日志级别为[level]， 可选值为critical, fatal, error, warn, warning, info, debug, noset
+> `hub config log==[level]`: 设置当前日志级别为[level]， 可选值为critical, error, warning, info, debug, nolog, 从走到右优先级从高到低，nolog表示不显示日志信息
 
 # 关于预测
 PaddleHub尽量简化了用户在使用命令行预测时的理解成本，一般来讲，我们将预测分为NLP和CV两大类
