@@ -57,21 +57,19 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub Auto Fine-tune使用教程]()
 
 `选项`
-> `--cuda`: 设置运行程序的可用GPU卡号，默认为‘0’
+> `--param_file`: 需要搜索的超参数信息yaml文件
+
+> `--cuda`: 设置运行程序的可用GPU卡号，中间以逗号隔开，不能有空格，默认为[‘0’]
 
 > `--popsize`: 设置程序运行每轮产生的超参组合数，默认为5
 
 > `--round`: 设置程序运行的轮数，默认是10
 
-> `--output_dir`: 设置程序运行输出结果存放目录
+> `--output_dir`: 设置程序运行输出结果存放目录，可选，不指定该选项参数时，在当前运行路径下生成存放程序运行输出信息的文件夹
 
-> `--evaluate_choice`: 设置自动搜索超参的评价效果方式，可选fulltrail和modelbased
+> `--evaluate_choice`: 设置自动搜索超参的评价效果方式，可选fulltrail和modelbased, 默认为fulltrail
 
-> `--strategy`: 设置自动搜索超参策略，可选hazero和pshe2
-
-> `--server`: 设置当前server地址
-
-> `--log`: 设置日志级别
+> `--strategy`: 设置自动搜索超参策略，可选hazero和pshe2，默认为hazero
 
 
 ## `config`
