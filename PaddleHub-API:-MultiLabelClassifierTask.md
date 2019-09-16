@@ -19,7 +19,7 @@ hub.MultiLabelClassifierTask(
 > * data_reader: 提供数据的Reader
 > * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
 > * config ([RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)): 运行配置
-> * metrics_choices("default" or list $\subset$ ["precision","recall","f1"]): 任务训练过程中需要计算的评估指标，默认为“default”，此时等效于["f1", "precision", "recall"]。metrics_choices支持训练过程中同时评估多个指标，其中指定的第一个指标将被作为主指标用于判断当前得分是否为最佳分值，例如["f1", "precision"]，"f1"将作为主指标，参与最佳模型的判断中；"precision"只计算并输出，不参与最佳模型的判断。
+> * metrics_choices("default" or list ⊂ ["precision","recall","f1"]): 任务训练过程中需要计算的评估指标，默认为“default”，此时等效于["f1", "precision", "recall"]。metrics_choices支持训练过程中同时评估多个指标，其中指定的第一个指标将被作为主指标用于判断当前得分是否为最佳分值，例如["f1", "precision"]，"f1"将作为主指标，参与最佳模型的判断中；"precision"只计算并输出，不参与最佳模型的判断。
 
 **返回**
 
