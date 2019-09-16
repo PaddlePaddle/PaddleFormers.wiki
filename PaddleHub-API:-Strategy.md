@@ -178,43 +178,42 @@ Paddlehub中的基类策略，上文的所有策略都基于该策略，通过�
 > - scheduler: 学习率调度方法，默认为None，此时不改变任何默认学习率调度方法参数，不采取任何学习率调度方法，即：
 >
 > ```python
-> scheduler = {
-> "warmup": 0.0,
-> "linear_decay": {
->  "start_point": 1.0,
->  "end_learning_rate": 0.0,
-> 	},
-> "noam_decay": False,
-> "discriminative": {
->  "blocks": 0,
->  "factor": 2.6
-> },
-> "gradual_unfreeze": 0,
-> "slanted_triangle": {
->  "cut_fraction": 0.0,
->  "ratio": 32
-> 	}
-> }
+>   scheduler = {
+>     "warmup": 0.0,
+>     "linear_decay": {
+>       "start_point": 1.0,
+>       "end_learning_rate": 0.0,
+>     },
+>     "noam_decay": False,
+>     "discriminative": {
+>       "blocks": 0,
+>       "factor": 2.6
+>     },
+>     "gradual_unfreeze": 0,
+>     "slanted_triangle": {
+>       "cut_fraction": 0.0,
+>       "ratio": 32
+>     }
+>   }
 > ```
 >
 > - regularization: 正则方法，默认为None，此时不改变任何默认正则方法参数，不采取任何正则方法，即：
 >
-> - ```python
+> ```python
 >   regularization = {
->    "L2": 0.0,
->    "L2SP": 0.0,
->    "weight_decay": 0.0,
+>     "L2": 0.0,
+>     "L2SP": 0.0,
+>     "weight_decay": 0.0,
 >   }
 >   ```
 >
-> ```
 > - clip: 梯度裁剪方法，默认为None，此时不改变任何默认正则方法参数，不采取任何梯度裁剪方法，即：
-> 
-> - ```python
-> clip = {
->  "GlobalNorm": 0.0,
->  "Norm": 0.0
-> }
+>
+> ```python
+>   clip = {
+>     "GlobalNorm": 0.0,
+>     "Norm": 0.0
+>   }
 > ```
 
 **返回**
