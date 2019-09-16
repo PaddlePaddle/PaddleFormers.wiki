@@ -159,7 +159,7 @@ task.finetune_and_eval()
 ```python
 import paddlehub as hub
 ...
-task.eval()
+task.eval(load_best_model = False)
 ```
 
 ## Func `predict`
