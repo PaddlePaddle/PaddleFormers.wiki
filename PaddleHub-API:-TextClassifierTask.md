@@ -13,7 +13,7 @@ hub.TextClassifierTask(
 ```
 
 **参数**
-> * feature (fluid.Variable): 
+> * feature (fluid.Variable): 输入的特征矩阵。
 > * num_classes (int): 分类任务的类别数量
 > * feed_list (list): 待feed变量的名字列表
 > * data_reader: 提供数据的Reader
@@ -28,4 +28,4 @@ hub.TextClassifierTask(
 
 **示例**
 
-[文本分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2.0/demo/text-classification/text_classifier.py)
+[文本分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.1.0/demo/text-classification/text_classifier.py)
