@@ -13,7 +13,7 @@ hub.MultiLabelClassifierTask(
 ```
 
 **参数**
-> * feature (fluid.Variable): 
+> * feature (fluid.Variable): 输入的特征矩阵。
 > * num_classes (int): 分类任务的类别数量
 > * feed_list (list): 待feed变量的名字列表
 > * data_reader: 提供数据的Reader
