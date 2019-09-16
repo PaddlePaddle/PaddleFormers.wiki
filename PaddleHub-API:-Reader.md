@@ -7,6 +7,7 @@ PaddleHub的数据预处理模块Reader对常见的NLP和CV任务进行了抽象
 ### hub.reader.ClassifyReader
 
 #### Class `ClassifyReader`
+
 适用于Transformer预训练模型(ERNIE/BERT)的数据预处理器。
 
 hub.reader.ClassifyReader(
@@ -19,12 +20,13 @@ hub.reader.ClassifyReader(
 )
 
 **参数:**
-* `dataset`: hub.dataset中的数据集
-* `vocab_path`: 模型词表路径
-* `max_seq_len`: 最大序列长度
-* `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
-* `random_seed`: 随机种子，默认为None
-* `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
+
+- `dataset`: hub.dataset中的数据集
+- `vocab_path`: 模型词表路径
+- `max_seq_len`: 最大序列长度
+- `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
+- `random_seed`: 随机种子，默认为None
+- `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
   （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
 
 **返回**
@@ -32,6 +34,7 @@ hub.reader.ClassifyReader(
 `ClassifyReader`
 
 **示例**
+
 ```python
 import paddlehub as hub
 
@@ -47,7 +50,9 @@ reader = hub.reader.ClassifyReader(
 ------
 
 ### hub.reader.LACClassifyReader
+
 #### Class `LACClassifyReader`
+
 以LAC模块为切词器的预处理模块，适用于Senta、ELMo等需要以词粒度分词的任务。
 
 ```python
@@ -57,14 +62,16 @@ hub.reader.LACClassificationReader(
 ```
 
 **参数:**
-* `dataset`: hub.dataset中的数据集
-* `vocab_path`: 模型词表路径
+
+- `dataset`: hub.dataset中的数据集
+- `vocab_path`: 模型词表路径
 
 **返回**
 
 `LACClassificationReader`
 
 **示例**
+
 ```python
 import paddlehub as hub
 
@@ -75,14 +82,14 @@ reader = hub.reader.LACClassifyReader(
 
 ```
 
-  
 ***NOTE***: 使用LACClassifyReader时，安装的lac module版本应该至少为1.0.1
-
 
 ------
 
 ### hub.reader.SequenceLabelReader
+
 #### Class `SequenceLabelReader`
+
 适用于Transformer类模型(ERNIE/BERT)的序列标注预处理器。
 
 hub.reader.SequenceLabelReader(
@@ -95,12 +102,13 @@ hub.reader.SequenceLabelReader(
 )
 
 **参数:**
-* `dataset`: hub.dataset中的数据集
-* `vocab_path`: 模型词表路径
-* `max_seq_len`: 最大序列长度
-* `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
-* `random_seed`: 随机种子，默认为None
-* `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
+
+- `dataset`: hub.dataset中的数据集
+- `vocab_path`: 模型词表路径
+- `max_seq_len`: 最大序列长度
+- `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
+- `random_seed`: 随机种子，默认为None
+- `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
   （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
 
 **返回**
@@ -108,6 +116,7 @@ hub.reader.SequenceLabelReader(
 `SequenceLabelReader`
 
 **示例**
+
 ```python
 import paddlehub as hub
 
@@ -119,10 +128,13 @@ reader = hub.reader.SequenceLabelReader(
     max_seq_len=args.max_seq_len)
 
 ```
--------
+
+------
 
 ### hub.reader.MultiLabelClassifyReader
+
 #### Class `MultiLabelClassifyReader`
+
 适用于Transformer类模型(ERNIE/BERT)的多标签分类预处理器。
 
 hub.reader.MultiLabelClassifyReader(
@@ -134,18 +146,19 @@ hub.reader.MultiLabelClassifyReader(
 )
 
 **参数:**
-* `dataset`: hub.dataset中的数据集
-* `vocab_path`: 模型词表路径
-* `max_seq_len`: 最大序列长度
-* `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
-* `random_seed`: 随机种子，默认为None
+
+- `dataset`: hub.dataset中的数据集
+- `vocab_path`: 模型词表路径
+- `max_seq_len`: 最大序列长度
+- `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
+- `random_seed`: 随机种子，默认为None
 
 **返回**
 
 `MultiLabelClassifyReader`
 
-
 **示例**
+
 ```python
 import paddlehub as hub
 
@@ -157,9 +170,13 @@ reader = hub.reader.MultiLabelClassifyReader(
     max_seq_len=args.max_seq_len)
 
 ```
--------
+
+------
+
 ### hub.reader.ReadingComprehensionReader
+
 #### Class `ReadingComprehensionReader`
+
 适用于Transformer类模型(ERNIE/BERT)的多标签分类预处理器。
 
 hub.reader.ReadingComprehensionReader(
@@ -171,18 +188,19 @@ hub.reader.ReadingComprehensionReader(
 )
 
 **参数:**
-* `dataset`: hub.dataset中的数据集
-* `vocab_path`: 模型词表路径
-* `max_seq_len`: 最大序列长度
-* `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
-* `random_seed`: 随机种子，默认为None
+
+- `dataset`: hub.dataset中的数据集
+- `vocab_path`: 模型词表路径
+- `max_seq_len`: 最大序列长度
+- `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
+- `random_seed`: 随机种子，默认为None
 
 **返回**
 
 `ReadingComprehensionReader`
 
-
 **示例**
+
 ```python
 import paddlehub as hub
 
@@ -195,12 +213,55 @@ reader = hub.reader.ReadingComprehensionReader(
 
 ```
 
+### hub.reader.RegressionReader
+
+#### Class `RegressionReader`
+
+适用于Transformer预训练模型(ERNIE/BERT)的数据预处理器。
+
+hub.reader.RegressionReader(
+    dataset,
+    vocab_path,
+    max_seq_len,
+    do_lower_case,
+    random_seed,
+    use_task_id,
+)
+
+**参数:**
+
+- `dataset`: hub.dataset中的数据集
+- `vocab_path`: 模型词表路径
+- `max_seq_len`: 最大序列长度
+- `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
+- `random_seed`: 随机种子，默认为None
+- `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
+  （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
+
+**返回**
+
+`RegressionReader`
+
+**示例**
+
+```python
+import paddlehub as hub
+
+dataset = hub.dataset.GLUE(sub_dataset = "STS-B")
+
+reader = hub.reader.RegressionReader(
+    dataset=dataset,
+    vocab_path=module.get_vocab_path(),
+    max_seq_len=args.max_seq_len)
+
+```
 
 ## CVReader
 
 ### hub.reader.cv_reader.ImageClassificationReader
 
 #### Class `ImageClassificationReader`
+
 ```python
 hub.ImageClassificationReader(
     image_width,
@@ -215,19 +276,21 @@ hub.ImageClassificationReader(
 适用于图像分类数据的预处理器。会修改输入图像的尺寸、进行标准化处理、图像增广处理等操作。
 
 **参数**
-> * image_width: 预期经过reader处理后的图像宽度
-> * image_height: 预期经过reader处理后的图像高度
-> * dataset: 数据集
-> * channel_order: 预期经过reader处理后的图像通道顺序。默认为RGB
-> * images_mean: 进行标准化处理时所减均值。默认为None
-> * images_std: 进行标准化处理时所除标准差。默认为None
-> * data_augmentation: 是否使用图像增广，当开启这个选项时，会对输入数据进行随机变换，包括左右对换，上下倒置，旋转一定的角度，对比度调整等
+
+> - image_width: 预期经过reader处理后的图像宽度
+> - image_height: 预期经过reader处理后的图像高度
+> - dataset: 数据集
+> - channel_order: 预期经过reader处理后的图像通道顺序。默认为RGB
+> - images_mean: 进行标准化处理时所减均值。默认为None
+> - images_std: 进行标准化处理时所除标准差。默认为None
+> - data_augmentation: 是否使用图像增广，当开启这个选项时，会对输入数据进行随机变换，包括左右对换，上下倒置，旋转一定的角度，对比度调整等
 
 **返回**
 
 `ImageClassificationReader`
 
 **示例**
+
 ```python
 import paddlehub as hub
 
@@ -242,15 +305,18 @@ data_reader = hub.reader.ImageClassificationReader(
 ```
 
 #### `data_generator`
+
 为数据集或者指定的数据生成对应的batch reader。
 
 **参数**
-> * batch_size: 所返回的batch reader的batch大小
-> * phase: 生成什么类型的数据集，phase只能是{train/test/val/dev/predict}中的一个，其中train表示训练集，test表示测试集，val或dev表示验证集，predict表示预测数据。默认为"train"
-> * shuffle: 是否打乱数据。默认为False
-> * data: 待预测数据，当phase为"predict"时，需要提供将预测数据填入这个字段
+
+> - batch_size: 所返回的batch reader的batch大小
+> - phase: 生成什么类型的数据集，phase只能是{train/test/val/dev/predict}中的一个，其中train表示训练集，test表示测试集，val或dev表示验证集，predict表示预测数据。默认为"train"
+> - shuffle: 是否打乱数据。默认为False
+> - data: 待预测数据，当phase为"predict"时，需要提供将预测数据填入这个字段
 
 **示例**
+
 ```python
 ...
 data_reader = hub.reader.ImageClassificationReader(
