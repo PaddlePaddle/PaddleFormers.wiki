@@ -18,6 +18,10 @@ PaddleHub预置了常见任务的Task，每种Task都有自己特有的应用场
 [SequenceLabelTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-SequenceLabelTask)
 * 多标签分类任务
 [MultiLabelClassifierTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-MultiLabelClassifierTask)
+* 回归任务
+[RegressionTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RegressionTask)
+* 阅读理解任务
+[ReadingComprehensionTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API-:-ReadingComprehensionTask)
 
 ## 自定义Task
 
