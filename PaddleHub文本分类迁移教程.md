@@ -146,6 +146,4 @@ $ tensorboard --logdir ./cv_finetune_turtorial_demo/visualization --host ${HOST_
 ```
 
 启动服务后，我们使用浏览器访问`${HOST_IP}:${PORT}`，可以看到Fine-tuning的变化过程, 包括Loss变化，训练集和验证集的准确率情况等。
-<div align=center><img src="https://github.com/PaddlePaddle/PaddleHub/wiki/images/textcls.png" width="85%" height="85%"></div>
-
-
+<div align=center><img src="https://github.com/PaddlePaddle/PaddleHub/wiki/images/textcls.png" width="100%" height="100%"></div>
