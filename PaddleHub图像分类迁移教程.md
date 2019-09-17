@@ -160,7 +160,7 @@ $ tensorboard --logdir ./cv_finetune_turtorial_demo/visualization --host ${HOST_
 ```
 
 启动服务后，我们使用浏览器访问`${HOST_IP}:${PORT}`，可以看到训练以及预测的loss曲线和accuracy曲线
-<div align=center><img src="https://github.com/PaddlePaddle/PaddleHub/wiki/images/imgcls.png" width="75%" height="75%"></div>
+<div align=center><img src="https://github.com/PaddlePaddle/PaddleHub/wiki/images/imgcls.png" width="100%" height="100%"></div>
 
 ## 八、使用模型进行预测
 
