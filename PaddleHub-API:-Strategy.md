@@ -127,7 +127,8 @@ hub.ULMFiTStrategy(
 
 该策略实现了[ULMFiT](https://arxiv.org/abs/1801.06146)论文中提出的三种策略：Slanted triangular learning rates, Discriminative fine-tuning, Gradual unfreezing。
 
-- Slanted triangular learning rates是一种学习率先上升再下降的策略。
+- Slanted triangular learning rates是一种学习率先上升再下降的策略,如下图所示：
+<div align=center><img src="https://github.com/PaddlePaddle/PaddleHub/wiki/images/slanted.png" width="50%" height="50%"></div>
 - Discriminative fine-tuning是一种学习率逐层递减的策略，通过该策略可以减缓底层的更新速度。
 - Gradual unfreezing是一种逐层解冻的策略，通过该策略可以优先更新上层，再慢慢解冻下层参与更新。
 
