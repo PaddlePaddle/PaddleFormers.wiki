@@ -140,7 +140,12 @@ cls_task = hub.TextClassifierTask(
 cls_task.finetune_and_eval()
 ```
 
-`finetune_and_eval`接口会自动完成验证集评估，并保存最优模型，并自动完成Visual DL可视化，如下图所示，在`/path/to/ckpt/vdllog`中会保存Visual DL的打点信息，如下图所示启动Visual DL后即可看到Fine-tuning的变化过程, 包括Loss变化，训练集和验证集的准确率情况等。
+`finetune_and_eval`接口会自动完成验证集评估，并保存最优模型，并自动完成tb-paddle可视化。tb-paddle的信息保存在`/path/to/ckpt/visualization`中，我们在shell中输入以下命令启动tb-paddle，其中`${HOST_IP}`为本机IP，需要用户自行指定，单机运行时可以指定为“0.0.0.0”。${PORT}为tb-paddle启动端口,单机运行时，指定为6***(例如6969)； 在服务器上运行时，指定为8***（例如8989）。
+```shell
+$ tb-paddle --logdir ./cv_finetune_turtorial_demo/visualization --host ${HOST_IP} --port ${PORT}
+```
+
+启动服务后，我们使用浏览器访问`${HOST_IP}:${PORT}`，可以看到Fine-tuning的变化过程, 包括Loss变化，训练集和验证集的准确率情况等。
 ![VisualDL可视化](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/finetune_vdl.png)
 
 
