@@ -1,10 +1,10 @@
 # PaddleHub命令行工具
 
-PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介绍）的管理和使用提供了命令行工具，目前命令行支持以下10个命令：
+PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介绍）的管理和使用提供了命令行工具。PaddleHub支持修改预训练模型存放路径，如已设置${HUB_HOME}环境变量，则预训练模型、配置等文件都存放在$HUB_HOME指示的路径下；如无${HUB_HOME}环境变量，则存放在$HOME指示的路径下。目前命令行支持以下10个命令：
 
 ## `install`
 
-用于将Module安装到本地，默认安装在`${HOME}/.paddlehub/modules`目录下，当一个Module安装到本地后，用户可以通过其他命令操作该Module（例如，使用该Module进行预测），也可以使用PaddleHub提供的python API，将Module应用到自己的任务中，实现迁移学习
+用于将Module安装到本地，默认安装在`${HUB_HOME}/.paddlehub/modules`目录下，当一个Module安装到本地后，用户可以通过其他命令操作该Module（例如，使用该Module进行预测），也可以使用PaddleHub提供的python API，将Module应用到自己的任务中，实现迁移学习
 
 ## `uninstall`
 
@@ -50,7 +50,7 @@ PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介
 
 ## `clear`
 
-PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认存放在${HOME}/.paddlehub/cache目录下，用户可以通过clear命令来清空缓存
+PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认存放在${HUB_HOME}/.paddlehub/cache目录下，用户可以通过clear命令来清空缓存
 
 ## `autofinetune`
 
