@@ -152,14 +152,14 @@ task.finetune_and_eval()
 
 ## 九、查看训练过程的效果
 
-训练过程中的性能数据会被记录到本地，我们可以通过visualdl来可视化这些数据。
+训练过程中的性能数据会被记录到本地，我们可以通过[tb-paddle](https://github.com/linshuliang/tb-paddle)来可视化这些数据。
 
-我们在shell中输入以下命令来启动visualdl，其中`${HOST_IP}`为本机IP，需要用户自行指定
+我们在shell中输入以下命令来启动tb-paddle，其中`${HOST_IP}`为本机IP，需要用户自行指定，单机运行时可以指定为“0.0.0.0”。${PORT}为tb-paddle启动端口,单机运行时，指定为6***(例如6969)； 在服务器上运行时，指定为8***（例如8989）。
 ```shell
-$ visualdl --logdir ./cv_finetune_turtorial_demo/vdllog --host ${HOST_IP} --port 8989
+$ tb-paddle --logdir ./cv_finetune_turtorial_demo/visualization --host ${HOST_IP} --port ${PORT}
 ```
 
-启动服务后，我们使用浏览器访问`${HOST_IP}:8989`，可以看到训练以及预测的loss曲线和accuracy曲线
+启动服务后，我们使用浏览器访问`${HOST_IP}:${PORT}`，可以看到训练以及预测的loss曲线和accuracy曲线
 ![img](https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/cv_turtorial_vdl_log.jpg)
 
 ## 八、使用模型进行预测
