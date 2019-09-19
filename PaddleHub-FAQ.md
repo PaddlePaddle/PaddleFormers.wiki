@@ -170,3 +170,12 @@ if __name__ == '__main__':
             print(result)
 ```
 
+# 问题七
+
+**问题**
+
+在虚拟机Python2环境中使用hub命令报错“Illegal instruction” 
+
+**回复**
+
+请先排除numpy的版本问题：使用pip show numpy检查numpy的版本，如果是1.16.0~1.16.3会出现[numpy错误](https://github.com/numpy/numpy/issues/9532)，请pip uinstall numpy后再用pip install numpy\\<1.17.0安装新版本的numpy。
