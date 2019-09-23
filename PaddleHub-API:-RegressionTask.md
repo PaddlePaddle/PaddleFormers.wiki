@@ -29,4 +29,4 @@ hub.RegressionTask(
 
 **示例**
 
-[文本回归](https://github.com/PaddlePaddle/PaddleHub/blob/develop/demo/regression/regression.py)
+[文本回归](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/demo/regression/regression.py)

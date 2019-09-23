@@ -2,7 +2,7 @@
 
 PaddleHub是PaddlePaddle生态下的预训练模型的管理工具，旨在让PaddlePaddle生态下的开发者更便捷享受到大规模预训练模型的价值。通过PaddleHub，用户可以便捷地获取PaddlePaddle生态下的预训练模型，完成模型的管理和一键预测。此外，利用PaddleHub Fine-tune API，用户可以基于大规模预训练模型快速实现迁移学习，让预训练模型能更好服务于用户特定场景的应用。
 
-![PaddleHub](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/paddlehub_figure.jpg)
+![PaddleHub](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/release/v1.2/docs/imgs/paddlehub_figure.jpg)
 
 PaddleHub主要包括两个功能：
 ## 命令行工具：
@@ -19,7 +19,7 @@ PaddleHub主要包括两个功能：
 
 通过PaddleHub Fine-tune API，开发者可以更便捷地让预训练模型能更好服务于特定场景的应用。大规模预训练模型结合Fine-tuning，可以在更短的时间完成模型的训练，同时模型具备更好的泛化能力。
 
-![PaddleHub-Finetune](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/paddlehub_finetune.jpg)
+![PaddleHub-Finetune](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/release/v1.2/docs/imgs/paddlehub_finetune.jpg)
 
 更多关于Fine-tune API的详细信息和应用案例可以参考：
 

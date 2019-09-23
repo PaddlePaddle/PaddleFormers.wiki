@@ -22,4 +22,4 @@ hub.ReadingComprehensionTask(
 
 **示例**
 
-[阅读理解](https://github.com/PaddlePaddle/PaddleHub/tree/develop/demo/reading-comprehension)
+[阅读理解](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.2/demo/reading-comprehension)

@@ -1,6 +1,6 @@
 # PaddleHub Fine-tune API 全景图
 
-![Fine-tune API 全景图](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/release/v1.0.0/docs/imgs/paddlehub_framework.PNG)
+![Fine-tune API 全景图](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/release/v1.2/docs/imgs/paddlehub_framework.PNG)
 
 * 迁移任务 [Task](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Task)
 * 运行配置 [RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)

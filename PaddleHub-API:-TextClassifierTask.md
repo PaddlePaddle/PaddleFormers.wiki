@@ -28,4 +28,4 @@ hub.TextClassifierTask(
 
 **示例**
 
-[文本分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.1.0/demo/text-classification/text_classifier.py)
+[文本分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/demo/text-classification/text_classifier.py)

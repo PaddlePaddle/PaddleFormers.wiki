@@ -27,4 +27,4 @@ hub.MultiLabelClassifierTask(
 
 **示例**
 
-[多标签分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.1.0/demo/multi-label-classification/multi_label_classifier.py)
+[多标签分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/demo/multi-label-classification/multi_label_classifier.py)

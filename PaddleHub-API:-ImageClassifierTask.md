@@ -30,4 +30,4 @@ hub.ImageClassifierTask(
 
 **示例**
 
-[图像分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.1.0/demo/image-classification/img_classifier.py)
+[图像分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/demo/image-classification/img_classifier.py)

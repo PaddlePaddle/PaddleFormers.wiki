@@ -10,7 +10,7 @@
 
 ## ERNIE介绍
 
-ERNIE是百度开放的基于Transformer知识增强的语义表示模型（**E**nhanced **R**epresentation from k**N**owledge **I**nt**E**gration）ERNIE预训练模型结合Fine-tuning，可以在中文情感分析任务上可以得到非常不错的效果。更多的介绍可以参考[ERNIE](https://github.com/PaddlePaddle/LARK/tree/develop/ERNIE)
+ERNIE是百度开放的基于Transformer知识增强的语义表示模型（**E**nhanced **R**epresentation from k**N**owledge **I**nt**E**gration）ERNIE预训练模型结合Fine-tuning，可以在中文情感分析任务上可以得到非常不错的效果。更多的介绍可以参考[ERNIE](https://github.com/PaddlePaddle/LARK/tree/release/v1.2/ERNIE)
 
 ## 快速开始
 
@@ -36,7 +36,7 @@ inputs, outputs, program = module.context(trainable="True", max_seq_len=128)
 #### ERNIE的输入输出结构
 
 ERNIE模型与BERT在结构上类似，如下图所示：
-![ERNIE结构图](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/ERNIE_input_output.png)
+![ERNIE结构图](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/release/v1.2/docs/imgs/ERNIE_input_output.png)
 
 ERNIE的在PaddleHub中的的输入有4个Tensor，分别是：
 * `input_ids`: 文本序列后切词的ID；
@@ -74,7 +74,7 @@ for e in ds.get_train_examples():
 ```
 
 
-`ClassifyReader`是专门ERNIE/BERT模型的数据预处理器，会根据模型词典，进行字粒度的切词，其中英文以词粒度进行分割，而中文和其他字符采用unicode为单位的字粒度切词。因此与传统的中文分词器有所区别，详细代码可以参考 [tokenization.py](https://github.com/PaddlePaddle/PaddleHub/blob/develop/paddlehub/reader/tokenization.py)
+`ClassifyReader`是专门ERNIE/BERT模型的数据预处理器，会根据模型词典，进行字粒度的切词，其中英文以词粒度进行分割，而中文和其他字符采用unicode为单位的字粒度切词。因此与传统的中文分词器有所区别，详细代码可以参考 [tokenization.py](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/paddlehub/reader/tokenization.py)
 
 `ClassifyReader`的参数有以下三个：
 * `dataset`: 传入PaddleHub Dataset;
@@ -97,7 +97,7 @@ strategy=hub.AdamWeightDecayStrategy(
 * `warmup_proprotion`: 训练预热的比例，若设置为0.1, 则会在前10%的训练step中学习率逐步提升到`learning_rate`
 * `weight_decay`: 权重衰减，类似模型正则项策略，避免模型overfitting
 
-![学习率衰减策略](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/develop/docs/imgs/decay_strategy.png)
+![学习率衰减策略](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/release/v1.2/docs/imgs/decay_strategy.png)
 
 ### 设置运行配置
 
