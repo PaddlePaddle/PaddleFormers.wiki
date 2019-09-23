@@ -95,7 +95,8 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 # 什么是Module
 
 在PaddleHub中，Module表示一个`可执行的神经网络模型`，一个Module可以支持直接命令行预测，也可以配合PaddleHub Finetune API，通过少量代码实现迁移学习。
-需要注意的是，不是所有的Module都支持命令行预测; (例如BERT/ERNIE Transformer类模型，一般需要搭配任务进行finetune)
+
+需要注意的是，不是所有的Module都支持命令行预测 (例如BERT/ERNIE Transformer类模型，一般需要搭配任务进行finetune)，
 也不是所有的Module都可用于finetune（例如LAC词法分析模型，我们不建议用户用于finetune）。
 
 <br/>
