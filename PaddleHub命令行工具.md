@@ -1,6 +1,12 @@
 # PaddleHub命令行工具
 
-PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介绍）的管理和使用提供了命令行工具。PaddleHub支持修改预训练模型存放路径，如已设置${HUB_HOME}环境变量，则预训练模型、配置等文件都存放在$HUB_HOME指示的路径下；如无${HUB_HOME}环境变量，则存放在$HOME指示的路径下。目前命令行支持以下10个命令：
+PaddleHub为[***Module***](#什么是Module)的管理和使用提供了命令行工具。
+
+PaddleHub支持修改预训练模型存放路径：
+* 如已设置`${HUB_HOME}`环境变量，则预训练模型、配置等文件都存放在`${HUB_HOME}`指示的路径下
+* 如未设置`${HUB_HOME}`环境变量，则存放在`$HOME`指示的路径下
+
+目前命令行支持以下12个命令：
 
 ## `install`
 
@@ -12,11 +18,11 @@ PaddleHub为Module/Model（关于Model和Module的区别，请查看下方的介
 
 ## `show`
 
-用于查看本地已安装Module的属性或者指定目录下确定的Model或者Module的属性，包括其名字、版本、描述、作者等信息
+用于查看本地已安装Module的属性或者指定目录下确定的Module的属性，包括其名字、版本、描述、作者等信息
 
 ## `download`
 
-用于下载百度提供的Module/Model
+用于下载百度提供的Module
 
 `选项`
 > `--output_path`：用于指定存放下载文件的目录，默认为当前目录
@@ -84,6 +90,16 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 > `hub config log==[level]`: 设置当前日志级别为[level]， 可选值为critical, error, warning, info, debug, nolog, 从走到右优先级从高到低，nolog表示不显示日志信息
 
+<br/>
+
+# 什么是Module
+
+在PaddleHub中，Module表示一个`可执行的神经网络模型`，一个Module可以支持直接命令行预测，也可以配合PaddleHub Finetune API，通过少量代码实现迁移学习。
+需要注意的是，不是所有的Module都支持命令行预测; (例如BERT/ERNIE Transformer类模型，一般需要搭配任务进行finetune)
+也不是所有的Module都可用于finetune（例如LAC词法分析模型，我们不建议用户用于finetune）。
+
+<br/>
+
 # 关于预测
 PaddleHub尽量简化了用户在使用命令行预测时的理解成本，一般来讲，我们将预测分为NLP和CV两大类
 
@@ -126,19 +142,3 @@ dog.jpg
 person.jpg
 ……更多行……
 ```
-
-# 关于Model和Module
-
-在PaddleHub中，我们明确区分开Module/Model两个概念
-
-## Model
-
-Model表示预训练好的参数和模型，当需要使用Model进行预测时，需要模型配套的代码，进行模型的加载，数据的预处理等操作后，才能进行预测。
-
-PaddleHub为PaddlePaddle生态的预训练模型提供了统一的管理机制，用户可以使用`hub download`命令的获取到最新的Model，以便进行实验或者其他操作。
-
-## Module
-
-Module是Model的超集，是一个`可执行模块`，一个Module可以支持直接命令行预测，也可以配合PaddleHub Finetune API，通过少量代码实现迁移学习。
-需要注意的是，不是所有的Module都支持命令行预测; (例如BERT/ERNIE Transformer类模型，一般需要搭配任务进行finetune)
-也不是所有的Module都可用于finetune（例如LAC词法分析模型，我们不建议用户用于finetune）。
