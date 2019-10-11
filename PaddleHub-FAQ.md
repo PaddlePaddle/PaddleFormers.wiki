@@ -60,7 +60,6 @@ $ hub uninstall ernie
 
 如果机器支持GPU，则使用如下命令来安装PaddlePaddle的GPU版本
 ```shell
-$ pip install --upgrade paddlepaddle-gpu
 $ pip install --upgrade paddlehub
 $ hub uninstall ernie
 ```
