@@ -60,7 +60,7 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 ## `autofinetune`
 
-用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub Auto Fine-tune使用教程]()
+用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub AutoDL Finetuner使用教程]()
 
 `选项`
 > `--param_file`: 需要搜索的超参数信息yaml文件
