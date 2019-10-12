@@ -73,7 +73,7 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 > `--output_dir`: 设置程序运行输出结果存放目录，可选，不指定该选项参数时，在当前运行路径下生成存放程序运行输出信息的文件夹
 
-> `--evaluate_choice`: 设置自动搜索超参的评价效果方式，可选fulltrail和modelbased, 默认为fulltrail
+> `--evaluate_choice`: 设置自动搜索超参的评价效果方式，可选fulltrail和populationbased, 默认为populationbased
 
 > `--strategy`: 设置自动搜索超参策略，可选hazero和pshe2，默认为hazero
 
