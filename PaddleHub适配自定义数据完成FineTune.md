@@ -11,7 +11,7 @@
 > * dev.tsv 验证集
 > * test.tsv 测试集
 
-相应的数据格式为第一列是文本类别（label），第二列为文本内容（text_a)列与列之间以Tab键分隔。
+相应的数据格式为第一列是文本类别（label），第二列为文本内容（text_a)，列与列之间以Tab键分隔。
 
 ```
 label text_a
