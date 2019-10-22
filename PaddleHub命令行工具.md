@@ -75,7 +75,7 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 > `--evaluate_choice`: 设置自动搜索超参的评价效果方式，可选fulltrail和populationbased, 默认为populationbased
 
-> `--strategy`: 设置自动搜索超参策略，可选hazero和pshe2，默认为hazero
+> `--strategy`: 设置自动搜索超参算法，可选hazero和pshe2，默认为hazero
 
 
 ## `config`
