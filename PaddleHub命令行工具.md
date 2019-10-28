@@ -60,12 +60,12 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 ## `autofinetune`
 
-用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub AutoDL Finetuner使用教程]()
+用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub AutoDL Finetuner使用教程](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/tutorial/autofinetune.md)
 
 `选项`
 > `--param_file`: 需要搜索的超参数信息yaml文件
 
-> `--cuda`: 设置运行程序的可用GPU卡号，中间以逗号隔开，不能有空格，默认为[‘0’]
+> `--gpu`: 设置运行程序的可用GPU卡号，中间以逗号隔开，不能有空格
 
 > `--popsize`: 设置程序运行每轮产生的超参组合数，默认为5
 
@@ -73,7 +73,7 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 > `--output_dir`: 设置程序运行输出结果存放目录，可选，不指定该选项参数时，在当前运行路径下生成存放程序运行输出信息的文件夹
 
-> `--evaluate_choice`: 设置自动搜索超参的评价效果方式，可选fulltrail和populationbased, 默认为populationbased
+> `--evaluator`: 设置自动搜索超参的评价效果方式，可选fulltrail和populationbased, 默认为populationbased
 
 > `--strategy`: 设置自动搜索超参算法，可选hazero和pshe2，默认为hazero
 
