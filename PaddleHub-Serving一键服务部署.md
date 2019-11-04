@@ -25,12 +25,11 @@ $ hub serving start --config config.yaml
 
 |参数|用途|备注|
 |-|-|-|
-|--start|启动Hub-Serving|必选|
-|--modules/-m|Hub-Serving预安装模型，以多个Module==Version键值对的形式列出，Version可以忽略，默认下载、安装该Module的最新版本，至少列出一个Module||
-|--port/-p|Hub-Serving对外提供预测服务的端口，默认为8866||
-|--use_gpu|是否采用GPU进行预测，默认非不启用GPU预测。添加--use_gpu选项表示用GPU进行预测，必须安装paddlepaddle-gpu||
-|--config/-c|||
+|--modules/-m|Hub-Serving预安装模型，以多个Module==Version键值对的形式列出，当不指定Version时，默认选择最新版本，至少列出一个Module||
+|--port/-p|服务端口，默认为8866||
+|--use_gpu|使用GPU进行预测，必须安装paddlepaddle-gpu||
 |--use_multiprocess|是否启用并发方式，默认为单进程方式||
+|--config/-c|指定配置文件，文件中列出了相关配置信息||
 
 <br/>
 
