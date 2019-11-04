@@ -29,7 +29,7 @@ $ hub serving start --modules [Module1==Version1, Module2==Version2, ...] \
 **示例**
 
 ```shell
-hub serving --modules lac senta==1.0.0 --port 8866
+$ hub serving start --modules lac senta==1.0.0
 ```
 
 <br/>
@@ -37,7 +37,7 @@ hub serving --modules lac senta==1.0.0 --port 8866
 ### 启动方式二
 
 ```shell
-$ hub serving start --config config.yaml
+$ hub serving start --config CONFIG_FILE
 ```
 
 **参数**：
@@ -49,7 +49,7 @@ $ hub serving start --config config.yaml
 **示例**
 
 ```shell
-hub serving --config config.yaml
+$ hub serving start --config config.yaml
 ```
 
 `config.yaml`格式如下：  
