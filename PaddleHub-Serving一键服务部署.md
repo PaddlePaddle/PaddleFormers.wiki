@@ -75,3 +75,4 @@ $ hub serving start --config config.yaml
   "use_multiprocess": false
 }
 ```
+其中batch_size表示预测时的样本批次，queue_size表示队列长度
