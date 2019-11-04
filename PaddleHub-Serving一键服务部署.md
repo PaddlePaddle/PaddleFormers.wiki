@@ -21,7 +21,7 @@ $ hub serving start --modules [Module1==Version1, Module2==Version2, ...] \
 
 |参数|用途|
 |-|-|
-|--modules/-m|Hub-Serving预安装模型，以多个Module==Version键值对的形式列出，当不指定Version时，默认选择最新版本，至少列出一个Module|
+|--modules/-m|Hub-Serving预安装模型，以多个Module==Version键值对的形式列出，至少需要列出一个Module<br/>*`当不指定Version时，默认选择最新版本`*|
 |--port/-p|服务端口，默认为8866|
 |--use_gpu|使用GPU进行预测，必须安装paddlepaddle-gpu|
 |--use_multiprocess|是否启用并发方式，默认为单进程方式|
