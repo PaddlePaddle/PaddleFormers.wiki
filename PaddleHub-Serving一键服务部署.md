@@ -29,7 +29,7 @@ $ hub serving start --modules [Module1==Version1, Module2==Version2, ...] \
 **示例**
 
 ```shell
-hub serving --modules lac==1.0.0,senta==1.0.0 --port 8866
+hub serving --modules lac senta==1.0.0 --port 8866
 ```
 
 <br/>
