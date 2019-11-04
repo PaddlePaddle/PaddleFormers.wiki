@@ -10,11 +10,15 @@ Hub-Serving为Module提供一键部署功能，通过命令行方式一键启动
 
 ```shell
 $ hub serving --start \
-              --config config.yaml \
               --modules [Module1==Version1, Module2==Version2, ...] \
               --port XXXX \
               --use_gpu \
-              --use_multiprocess 
+              --use_multiprocess
+
+# or
+
+$ hub serving --start \
+              --config config.yaml
 ```
 
 |参数|用途|备注|
@@ -23,6 +27,7 @@ $ hub serving --start \
 |--modules/-m|Hub-Serving预安装模型，以多个Module==Version键值对的形式列出，Version可以忽略，默认下载、安装该Module的最新版本，至少列出一个Module||
 |--port/-p|Hub-Serving对外提供预测服务的端口，默认为8866||
 |--use_gpu|是否采用GPU进行预测，默认非不启用GPU预测。添加--use_gpu选项表示用GPU进行预测，必须安装paddlepaddle-gpu||
+|--config/-c|||
 |--use_multiprocess|是否启用并发方式，默认为单进程方式||
 
 <br/>
