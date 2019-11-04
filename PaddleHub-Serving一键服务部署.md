@@ -6,9 +6,7 @@ Hub-Serving为Module提供一键部署功能，通过命令行方式一键启动
 
 <br/>
 
-## 使用介绍
-
-`启动命令`
+## 命令
 
 ```shell
 $ hub serving --start \
@@ -19,8 +17,6 @@ $ hub serving --start \
               --use_multiprocess 
 ```
 
-`命令参数`
-
 |参数|用途|备注|
 |-|-|-|
 |--start|启动Hub-Serving|必选|
@@ -29,7 +25,7 @@ $ hub serving --start \
 |--use_gpu|是否采用GPU进行预测，默认非不启用GPU预测。添加--use_gpu选项表示用GPU进行预测，必须安装paddlepaddle-gpu||
 |--use_multiprocess|是否启用并发方式，默认为单进程方式||
 
-`配置文件`
+## 配置文件
 
 配置文件为json文件，格式如下：  
 
