@@ -75,7 +75,7 @@ hub serving --start --modules lac==1.0.0
 Running on http://0.0.0.0:8866/ (Press CTRL+C to quit)
 ```  
 
-### 2 利用python脚本进行验证
+### Step2. 利用python脚本进行验证
 ```python
 # coding: utf8
 import requests
@@ -86,5 +86,5 @@ if __name__ == "__main__":
     url = "http://0.0.0.0:8866/predict/text/lac"
     r = requests.post(url=url, data=text)
 ```
-### 3 利用curl命令进行验证
+### Step3. 利用curl命令进行验证
 curl -X POST -d "input_text=今天天气很好" -d "input_text=你好" http://0.0.0.0:8866/predict/text/lac
