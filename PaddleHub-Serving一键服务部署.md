@@ -75,7 +75,9 @@ $ hub serving --start \
 hub serving --start --modules lac==1.0.0 
 ```
 启动之后等待命令行显示： 
-> Running on http://0.0.0.0:8888/ (Press CTRL+C to quit)  
+```text
+Running on http://0.0.0.0:8888/ (Press CTRL+C to quit)
+```  
 此时Hub-Serving服务就启动了
 
 ### 2 利用python脚本进行验证
