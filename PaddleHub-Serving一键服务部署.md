@@ -8,18 +8,20 @@ Hub-Serving为Module提供一键部署功能，通过命令行方式一键启动
 
 ## 命令
 
+**启动方式一**：
 ```shell
-$ hub serving --start \
-              --modules [Module1==Version1, Module2==Version2, ...] \
-              --port XXXX \
-              --use_gpu \
-              --use_multiprocess
-
-# or
-
-$ hub serving --start \
-              --config config.yaml
+$ hub serving start --modules [Module1==Version1, Module2==Version2, ...] \
+                    --port XXXX \
+                    --use_gpu \
+                    --use_multiprocess
 ```
+
+**启动方式二**：
+```shell
+$ hub serving start --config config.yaml
+```
+
+**参数**：
 
 |参数|用途|备注|
 |-|-|-|
@@ -53,18 +55,10 @@ $ hub serving --start \
     }
   ],  
   "use_gpu": false,  
-  "port": 8866  
+  "port": 8866,
+  "use_multiprocess": false
 }
 ```
-
-其中各参数含义分别如下：  
-
-> modules_info：Module信息列表。每个列表项为一个Module，包括名字(module)、版本(version)、批处理大小(batch_size)、工作队列长度(queue_size)。其中，batch_size为Module每次预测使用的数据数量，queue_size为此Module最多能同时处理的数据数量，如 
- {"module":"yolov3_coco2017","version":"1.0.0","batch_size":1,"queue_size":10}  表示使用版本为1.0.0的yolov3_coco2017进行预测，每次预测使用一张图片，最多有10张图片等待处理
->
-> use_gpu:是否使用gpu进行预测。use_gpu为true时，指定使用gpu进行预测，需要安装paddlepaddle-gpu；use_gpu为false时，指定不使用gpu进行预测
->  
-> port:Hub-Serving对外提供预测服务的端口  
 
 <br/>
 
