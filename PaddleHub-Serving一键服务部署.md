@@ -32,30 +32,26 @@ $ hub serving --start --modules [Module1==Version1, Module2==Version2, ...] --po
 
 配置文件为json文件，格式如下：  
 
-> {  
->  "modules_info": [  
->  {  
->    "module": "lac",  
->    "version": "1.0.0",  
->    "batch_size": 200,  
->    "queue_size": 200  
->  },  
->  {  
->    "module": "senta_lstm",  
->    "version": "1.0.0",  
->    "batch_size": 1,  
->    "queue_size": 200  
->  },  
->  {  
->    "module": "yolov3_coco2017",  
->    "version": "1.0.0",  
->    "batch_size": 1,  
->    "queue_size": 10  
->  }  
-> ],  
->  "use_gpu": false,  
->  "port": 8888  
-> }  
+```json
+{  
+  "modules_info": [  
+    {  
+       "module": "lac",  
+       "version": "1.0.0",  
+       "batch_size": 200,  
+       "queue_size": 200  
+    },  
+    {  
+       "module": "senta_lstm",  
+       "version": "1.0.0",  
+       "batch_size": 1,  
+       "queue_size": 200  
+    }
+  ],  
+  "use_gpu": false,  
+  "port": 8888  
+}
+```
 
 其中各参数含义分别如下：  
 
