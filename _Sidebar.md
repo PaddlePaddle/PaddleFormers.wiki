@@ -20,7 +20,7 @@
 
     [BasicTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask)
 
-    [ReadingComprehensionTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-ReadingComprehensionTask)
+    [ReadingComprehensionTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API-:-ReadingComprehensionTask)
 
     [ImageClassifierTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-ImageClassifierTask)
 
