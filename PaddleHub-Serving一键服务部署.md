@@ -25,6 +25,8 @@ $ hub serving --start \
 |--use_gpu|是否采用GPU进行预测，默认非不启用GPU预测。添加--use_gpu选项表示用GPU进行预测，必须安装paddlepaddle-gpu||
 |--use_multiprocess|是否启用并发方式，默认为单进程方式||
 
+<br/>
+
 ## 配置文件
 
 配置文件为json文件，格式如下：  
