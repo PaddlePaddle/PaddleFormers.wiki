@@ -80,14 +80,16 @@ Hub-Serving为Module的在线预测提供一键部署功能，可基于PaddleHub
 > Running on http://0.0.0.0:8888/ (Press CTRL+C to quit)  
 此时Hub-Serving服务就启动了。 
 #### 3 利用python脚本进行验证
-`# coding: utf8`  
-`import requests`  
+```python
+# coding: utf8
+import requests
   
-`if __name__ == "__main__":`  
-    `text_list = ["今天天气不错", "今天是个好日子"]`  
-    `text = {"input_text": text_list}`  
-    `url = "http://0.0.0.0:8888/predict/text/lac"`  
-    `r = requests.post(url=url, data=text)`  
+if __name__ == "__main__":
+    text_list = ["今天天气不错", "今天是个好日子"]
+    text = {"input_text": text_list}
+    url = "http://0.0.0.0:8888/predict/text/lac"
+    r = requests.post(url=url, data=text)
+```
 #### 4 利用curl命令进行验证
 curl -X POST -d "input_text=今天天气很好" -d "input_text=你好" http://0.0.0.0:8888/predict/text/lac
 #### 5 退出Hub-Serving
