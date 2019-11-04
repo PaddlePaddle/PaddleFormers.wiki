@@ -8,17 +8,13 @@ Hub-Serving为Module提供一键部署功能，通过命令行方式一键启动
 
 ## 命令
 
-**启动方式一**：
+### 启动方式一
+
 ```shell
 $ hub serving start --modules [Module1==Version1, Module2==Version2, ...] \
                     --port XXXX \
                     --use_gpu \
                     --use_multiprocess
-```
-
-**启动方式二**：
-```shell
-$ hub serving start --config config.yaml
 ```
 
 **参数**：
@@ -29,13 +25,34 @@ $ hub serving start --config config.yaml
 |--port/-p|服务端口，默认为8866|
 |--use_gpu|使用GPU进行预测，必须安装paddlepaddle-gpu|
 |--use_multiprocess|是否启用并发方式，默认为单进程方式|
-|--config/-c|指定配置文件，文件中列出了相关配置信息|
+
+**示例**
+
+```shell
+hub serving --modules lac==1.0.0,senta==1.0.0 --port 8866
+```
 
 <br/>
 
-## 配置文件
+### 启动方式二
 
-配置文件为json文件，格式如下：  
+```shell
+$ hub serving start --config config.yaml
+```
+
+**参数**：
+
+|参数|用途|
+|-|-|
+|--config/-c|指定配置文件，文件中列出了相关配置信息|
+
+**示例**
+
+```shell
+hub serving --config config.yaml
+```
+
+`config.yaml`格式如下：  
 
 ```json
 {  
@@ -58,33 +75,3 @@ $ hub serving start --config config.yaml
   "use_multiprocess": false
 }
 ```
-
-<br/>
-
-## 使用示例
-
-以部署lac在线服务为例，采用Hub-Serving部署在线预测服务的流程如下：
-
-### Step1. 启动Hub-Serving
-
-```shell
-hub serving --start --modules lac==1.0.0 
-```
-启动之后等待命令行显示，表明服务启动成功： 
-```text
-Running on http://0.0.0.0:8866/ (Press CTRL+C to quit)
-```  
-
-### Step2. 利用python脚本进行验证
-```python
-# coding: utf8
-import requests
-  
-if __name__ == "__main__":
-    text_list = ["今天天气不错", "今天是个好日子"]
-    text = {"input_text": text_list}
-    url = "http://0.0.0.0:8866/predict/text/lac"
-    r = requests.post(url=url, data=text)
-```
-### Step3. 利用curl命令进行验证
-curl -X POST -d "input_text=今天天气很好" -d "input_text=你好" http://0.0.0.0:8866/predict/text/lac
