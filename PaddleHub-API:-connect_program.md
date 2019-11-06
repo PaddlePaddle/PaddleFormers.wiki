@@ -1,4 +1,4 @@
-# paddlehub.connect_program
+# hub.connect_program
 
 ### hub.connect_program
 ```python
