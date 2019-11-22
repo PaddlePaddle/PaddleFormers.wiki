@@ -15,7 +15,7 @@ hub.RunConfig(
     checkpoint_dir=None, 
     num_epoch=10, 
     batch_size=None, 
-    enable_memory_optim=True, 
+    enable_memory_optim=False, 
     strategy=None)`
 ```
 **参数:**
@@ -29,7 +29,7 @@ hub.RunConfig(
 * `checkpoint_dir`: checkpoint的保存目录，默认为None，此时会在工作目录下根据时间戳生成一个临时目录。
 * `num_epoch`: 运行的epoch次数，默认为10。
 * `batch_size`: batch大小，默认为None。
-* `enable_memory_optim`: 是否进行内存优化，默认为True。
+* `enable_memory_optim`: 是否进行内存优化，默认为False。
 * `strategy`: finetune的策略。默认为None，此时会使用DefaultFinetuneStrategy策略。
 
 **返回**
