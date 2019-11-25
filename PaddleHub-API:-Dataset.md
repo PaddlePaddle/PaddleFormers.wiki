@@ -139,6 +139,90 @@ XNLI是一个跨语言自然语言推理数据集，其目标是给定前提与�
 > dataset = hub.dataset.XNLI(language='zh')
 > ```
 
+### Class `hub.dataset.TNews`
+
+TNews是今日头条中文新闻（短文本）分类数据集，其目标是为短新闻进行分类。
+
+**示例**
+
+> ```python
+> import paddlehub as hub
+> 
+> dataset = hub.dataset.TNews()
+> ```
+
+### Class `hub.dataset.INews`
+
+INews是一个互联网情感分析任务，其目标是判断文本的情感倾向。
+
+**示例**
+
+> ```python
+> import paddlehub as hub
+> 
+> dataset = hub.dataset.INews()
+> ```
+
+### Class `hub.dataset.DRCD`
+
+DRCD是台达阅读理解数据集，属于通用领域繁体中文机器阅读理解数据集。
+
+**示例**
+
+> ```python
+> import paddlehub as hub
+> 
+> dataset = hub.dataset.DRCD()
+> ```
+
+### Class `hub.dataset.CMRC2018`
+
+CMRC2018聚焦基于篇章片段抽取的阅读理解，给定篇章、问题，其目标是从篇章中抽取出连续片段作为答案。
+
+**示例**
+
+> ```python
+> import paddlehub as hub
+> 
+> dataset = hub.dataset.CMRC2018()
+> ```
+
+### Class `hub.dataset.BQ`
+
+BQ是一个智能客服问句匹配数据集，该数据集是自动问答系统语料，共有120,000对句子对，并标注了句子对相似度值，取值为0或1（0表示不相似，1表示相似）。数据中存在错别字、语法不规范等问题，但更加贴近工业场景。
+
+**示例**
+
+> ```python
+> import paddlehub as hub
+> 
+> dataset = hub.dataset.BQ()
+> ```
+
+### Class `hub.dataset.IFLYTEK`
+
+IFLYTEK是一个长文本分类数据集，该数据集共有1.7万多条关于app应用描述的长文本标注数据，包含和日常生活相关的各类应用主题，共119个类别："打车":0,"地图导航":1,"免费WIFI":2,"租车":3,….,"女性":115,"经营":116,"收款":117,"其他":118(分别用0-118表示)。
+
+**示例**
+
+> ```python
+> import paddlehub as hub
+> 
+> dataset = hub.dataset.IFLYTEK()
+> ```
+
+### Class `hub.dataset.THUCNEWS`
+
+THUCNEWS是一个长文本分类数据集，该数据集共有4万多条中文新闻长文本标注数据，共14个类别: "体育":0, "娱乐":1, "家居":2, "彩票":3, "房产":4, "教育":5, "时尚":6, "时政":7, "星座":8, "游戏":9, "社会":10, "科技":11, "股票":12, "财经":13。
+
+**示例**
+
+> ```python
+> import paddlehub as hub
+> 
+> dataset = hub.dataset.THUCNEWS()
+> ```
+
 ### Class `hub.dataset.DogCatDataset`
 
 DOGCAT 是由Kaggle提供的数据集，用于图像二分类，其目标是判断一张图片是猫或是狗。
