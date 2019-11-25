@@ -17,6 +17,9 @@ hub.reader.ClassifyReader(
     do_lower_case,
     random_seed,
     use_task_id,
+    sp_model_path,
+    word_dict_path,
+    in_tokens,
 )
 
 **参数:**
@@ -28,6 +31,9 @@ hub.reader.ClassifyReader(
 - `random_seed`: 随机种子，默认为None
 - `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
   （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
+- `sp_model_path`: 子词切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_spm_path()
+- `word_dict_path`: 词语切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_word_dict_path()
+- `in_tokens`: 是否采用in_tokens模式来计算batch_siz数量, 如果in_tokens为false, 则batch_size等于真实设置的batch_size大小, 如果in_tokens为true, 则batch_size=batch_size*max_seq_len，即按照token计数
 
 **返回**
 
@@ -99,6 +105,9 @@ hub.reader.SequenceLabelReader(
     do_lower_case,
     random_seed,
     use_task_id,
+    sp_model_path,
+    word_dict_path,
+    in_tokens,
 )
 
 **参数:**
@@ -110,6 +119,10 @@ hub.reader.SequenceLabelReader(
 - `random_seed`: 随机种子，默认为None
 - `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
   （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
+- `sp_model_path`: 子词切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_spm_path()
+- `word_dict_path`: 词语切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_word_dict_path()
+- `in_tokens`: 是否采用in_tokens模式来计算batch_siz数量, 如果in_tokens为false, 则batch_size等于真实设置的batch_size大小, 如果in_tokens为true, 则batch_size=batch_size*max_seq_len，即按照token计数
+
 
 **返回**
 
@@ -142,7 +155,11 @@ hub.reader.MultiLabelClassifyReader(
     vocab_path,
     max_seq_len,
     do_lower_case,
-    random_seed
+    random_seed,
+    use_task_id,
+    sp_model_path,
+    word_dict_path,
+    in_tokens,
 )
 
 **参数:**
@@ -152,6 +169,11 @@ hub.reader.MultiLabelClassifyReader(
 - `max_seq_len`: 最大序列长度
 - `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
 - `random_seed`: 随机种子，默认为None
+- `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
+  （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
+- `sp_model_path`: 子词切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_spm_path()
+- `word_dict_path`: 词语切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_word_dict_path()
+- `in_tokens`: 是否采用in_tokens模式来计算batch_siz数量, 如果in_tokens为false, 则batch_size等于真实设置的batch_size大小, 如果in_tokens为true, 则batch_size=batch_size*max_seq_len，即按照token计数
 
 **返回**
 
@@ -184,7 +206,11 @@ hub.reader.ReadingComprehensionReader(
     vocab_path,
     max_seq_len,
     do_lower_case,
-    random_seed
+    random_seed,
+    use_task_id,
+    sp_model_path,
+    word_dict_path,
+    in_tokens,
 )
 
 **参数:**
@@ -194,6 +220,11 @@ hub.reader.ReadingComprehensionReader(
 - `max_seq_len`: 最大序列长度
 - `do_lower_case`: 是否讲所有字符中的大写字符转为小写字符
 - `random_seed`: 随机种子，默认为None
+- `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
+  （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
+- `sp_model_path`: 子词切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_spm_path()
+- `word_dict_path`: 词语切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_word_dict_path()
+- `in_tokens`: 是否采用in_tokens模式来计算batch_siz数量, 如果in_tokens为false, 则batch_size等于真实设置的batch_size大小, 如果in_tokens为true, 则batch_size=batch_size*max_seq_len，即按照token计数
 
 **返回**
 
@@ -226,6 +257,9 @@ hub.reader.RegressionReader(
     do_lower_case,
     random_seed,
     use_task_id,
+    sp_model_path,
+    word_dict_path,
+    in_tokens,
 )
 
 **参数:**
@@ -237,6 +271,9 @@ hub.reader.RegressionReader(
 - `random_seed`: 随机种子，默认为None
 - `use_task_id`: 是否使用task_id, task_id是ERNIE 2.0专有属性
   （即module是ernie_v2_eng_base或者ernie_v2_eng_large, 则use_task_id=True，否则use_task_id=False）
+- `sp_model_path`: 子词切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_spm_path()
+- `word_dict_path`: 词语切分模型路径，默认为None，如果module是ernie_tiny则应传入module.get_word_dict_path()
+- `in_tokens`: 是否采用in_tokens模式来计算batch_siz数量, 如果in_tokens为false, 则batch_size等于真实设置的batch_size大小, 如果in_tokens为true, 则batch_size=batch_size*max_seq_len，即按照token计数
 
 **返回**
 
