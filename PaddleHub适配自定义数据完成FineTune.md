@@ -94,7 +94,7 @@ class DemoDataset(HubDataset):
 ```
 ***
 
-之后，您就可以通过hub.dataset.DemoDataset()获取自定义数据集了。进而配合ClassifyReader以及预训练模型如ERNIE完成文本分类任务。
+之后，您就可以通过DemoDataset()获取自定义数据集了。进而配合ClassifyReader以及预训练模型如ERNIE完成文本分类任务。
 
 
 # 二、CV类任务如何自定义数据		
