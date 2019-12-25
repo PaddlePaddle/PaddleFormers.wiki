@@ -133,6 +133,7 @@ class DemoDataset(HubDataset):
 # 使用本地数据集	
 class MyDataSet(hub.dataset.base_cv_dataset.ImageClassificationDataset):	
     def __init__(self):	
+        super(MyDataSet, self).__init__()
         self.base_path = "/test/data"	
         self.train_list_file = "train_list.txt"	
         self.test_list_file = "test_list.txt"	
