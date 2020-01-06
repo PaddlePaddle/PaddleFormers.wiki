@@ -27,7 +27,7 @@ PaddleHub是飞桨预训练模型管理和迁移学习工具，通过PaddleHub�
 
 迁移学习(Transfer Learning)通俗来讲，就是运用已有的知识来学习新的知识，核心是找到已有知识和新知识之间的相似性。PaddleHub提供了Fine-tune API，只需要少量代码即可完成深度学习模型在自然语言处理和计算机视觉场景下的迁移学习，可以在更短的时间完成模型的训练，同时模型具备更好的泛化能力。
 
-![PaddleHub-Finetune](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/release/v1.2/docs/imgs/paddlehub_finetune.jpg)
+![PaddleHub-Finetune](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/release/v1.4/docs/imgs/paddlehub_finetune.jpg)
 
 * 示例合集
 
