@@ -60,7 +60,7 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 ## `autofinetune`
 
-用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub AutoDL Finetuner使用教程](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/tutorial/autofinetune.md)
+用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub AutoDL Finetuner使用教程](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.4/tutorial/autofinetune.md)
 
 `选项`
 * `--param_file`: 需要搜索的超参数信息yaml文件
@@ -92,7 +92,7 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 
 ## `serving`
 
-用于一键部署Module预测服务，详细用法见[PaddleHub Serving一键服务部署](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-Serving%E4%B8%80%E9%94%AE%E6%9C%8D%E5%8A%A1%E9%83%A8%E7%BD%B2)
+用于一键部署Module预测服务，详细用法见[PaddleHub Serving一键服务部署](https://github.com/PaddlePaddle/PaddleHub/blob/develop/tutorial/serving.md)
 
 <br/>
 
