@@ -25,11 +25,11 @@ PaddleHub支持修改预训练模型存放路径：
 用于下载百度提供的Module
 
 `选项`
-> `--output_path`：用于指定存放下载文件的目录，默认为当前目录
+* `--output_path`：用于指定存放下载文件的目录，默认为当前目录
 
-> `--uncompress`：是否对下载的压缩包进行解压，默认不解压
+* `--uncompress`：是否对下载的压缩包进行解压，默认不解压
 
-> `--type`：指定下载的资源类型，当指定Model时，download只会下载Model的资源。默认为All，此时会优先搜索Module资源，如果没有相关的Module资源，则搜索Model
+* `--type`：指定下载的资源类型，当指定Model时，download只会下载Model的资源。默认为All，此时会优先搜索Module资源，如果没有相关的Module资源，则搜索Model
 
 ## `search`
 
@@ -63,35 +63,36 @@ PaddleHub在使用过程中会产生一些缓存数据，这部分数据默认�
 用于自动调整Fine-tune任务的超参数，具体使用详情参考[PaddleHub AutoDL Finetuner使用教程](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/tutorial/autofinetune.md)
 
 `选项`
-> `--param_file`: 需要搜索的超参数信息yaml文件
+* `--param_file`: 需要搜索的超参数信息yaml文件
 
-> `--gpu`: 设置运行程序的可用GPU卡号，中间以逗号隔开，不能有空格
+* `--gpu`: 设置运行程序的可用GPU卡号，中间以逗号隔开，不能有空格
 
-> `--popsize`: 设置程序运行每轮产生的超参组合数，默认为5
+* `--popsize`: 设置程序运行每轮产生的超参组合数，默认为5
 
-> `--round`: 设置程序运行的轮数，默认是10
+* `--round`: 设置程序运行的轮数，默认是10
 
-> `--output_dir`: 设置程序运行输出结果存放目录，可选，不指定该选项参数时，在当前运行路径下生成存放程序运行输出信息的文件夹
+* `--output_dir`: 设置程序运行输出结果存放目录，可选，不指定该选项参数时，在当前运行路径下生成存放程序运行输出信息的文件夹
 
-> `--evaluator`: 设置自动搜索超参的评价效果方式，可选fulltrail和populationbased, 默认为populationbased
+* `--evaluator`: 设置自动搜索超参的评价效果方式，可选fulltrail和populationbased, 默认为populationbased
 
-> `--strategy`: 设置自动搜索超参算法，可选hazero和pshe2，默认为hazero
+* `--strategy`: 设置自动搜索超参算法，可选hazero和pshe2，默认为hazero
 
 
 ## `config`
 用于查看和设置paddlehub相关设置，包括对server地址、日志级别的设置
 
 `示例`
-> `hub config`: 显示当前paddlehub的设置
+* `hub config`: 显示当前paddlehub的设置
 
-> `hub config reset`: 恢复当前paddlehub的设置为默认设置
+* `hub config reset`: 恢复当前paddlehub的设置为默认设置
 
-> `hub config server==[address]`: 设置当前server地址为[address]
+* `hub config server==[address]`: 设置当前server地址为[address]
 
-> `hub config log==[level]`: 设置当前日志级别为[level]， 可选值为critical, error, warning, info, debug, nolog, 从走到右优先级从高到低，nolog表示不显示日志信息
+* `hub config log==[level]`: 设置当前日志级别为[level]， 可选值为critical, error, warning, info, debug, nolog, 从走到右优先级从高到低，nolog表示不显示日志信息
 
 ## `serving`
-用于一键部署Module预测服务，详细用法见[PaddleHub-Serving一键服务部署](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-Serving%E4%B8%80%E9%94%AE%E6%9C%8D%E5%8A%A1%E9%83%A8%E7%BD%B2)
+
+用于一键部署Module预测服务，详细用法见[PaddleHub Serving一键服务部署](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-Serving%E4%B8%80%E9%94%AE%E6%9C%8D%E5%8A%A1%E9%83%A8%E7%BD%B2)
 
 <br/>
 
