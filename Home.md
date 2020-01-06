@@ -67,7 +67,7 @@ PaddleHub是飞桨预训练模型管理和迁移学习工具，通过PaddleHub�
 PaddleHub Serving是基于PaddleHub的一键模型服务部署工具，能够通过简单的Hub命令行工具轻松启动一个模型预测在线服务。
 其主要包括利用Bert Service实现embedding服务化，以及利用预测模型实现预训练模型预测服务化两大功能。未来还将支持开发者使用PaddleHub Fine-tune API的模型服务化。
 
-关于服务化部署详细信息参见[PaddleHub Serving教程](https://github.com/PaddlePaddle/PaddleHub/blob/develop/tutorial/serving.md)。
+关于服务化部署详细信息参见[PaddleHub Serving一键服务部署](https://github.com/PaddlePaddle/PaddleHub/blob/develop/tutorial/serving.md)。
 
 ## 超参优化AutoDL Finetuner
 
