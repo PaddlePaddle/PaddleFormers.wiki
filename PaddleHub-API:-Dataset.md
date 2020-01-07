@@ -395,7 +395,7 @@ dataset = hub.dataset.Indoor67()
 
 ### Class `hub.dataset.Flowers`
 
-Flowers数据集是是公开花卉数据集，数据集有5种类型，包括“roses”，“tulips”，“daisy”，“sunflowers”，“dandelion”。
+Flowers数据集是是公开花卉数据集，数据集有5种类型，包括"roses"，"tulips"，"daisy"，"sunflowers"，"dandelion"。
 
 **示例**
 
