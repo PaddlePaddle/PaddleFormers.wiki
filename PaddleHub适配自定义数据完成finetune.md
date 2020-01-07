@@ -27,8 +27,17 @@ text_a    label
 如果您有两个输入文本text_a、text_b，则第一列为第一个输入文本text_a, 第二列应为第二个输入文本text_b，第三列文本类别label。列与列之间以Tab键分隔。数据集第一行为`text_a    text_b    label`（中间以Tab键分隔）。
 
 
+
+
 ## 自定义数据加载
 加载文本类自定义数据集，用户仅需要继承基类BaseNLPDatast，修改数据集存放地址以及类别即可。具体使用如下：
+
+**NOTE:** 
+* 数据集文件编码格式建议为utf8格式。
+* 如果相应的数据集文件没有上述的列说明，如train.tsv文件没有第一行的`text_a    label`，则train_file_with_header=False。
+* 如果您还有预测数据（没有文本类别），可以将预测数据存放在predict.tsv文件，文件格式和train.tsv类似。去掉label一列即可。
+
+
 
 ```python
 from paddlehub.dataset.base_nlp_dataset import BaseNLPDataset
@@ -55,10 +64,6 @@ dataset = DemoDataset()
 ```
 
 之后，您就可以通过DemoDataset()获取自定义数据集了。进而配合ClassifyReader以及预训练模型如ERNIE完成文本分类任务。
-
-**NOTE:** 
-* 如果相应的数据集文件没有上述的列说明，如train.tsv文件没有第一行的`text_a    label`，则train_file_with_header=False。
-* 如果您还有预测数据（没有文本类别），可以将预测数据存放在predict.tsv文件，文件格式和train.tsv类似。去掉label一列即可
 
 # 二、CV类任务如何自定义数据		
 
@@ -93,8 +98,11 @@ label_list.txt的格式如下
 加载图像类自定义数据集，用户仅需要继承基类BaseCVDatast，修改数据集存放地址即可。具体使用如下：
 
 **NOTE:** 
-* dataset_dir为数据集实际路径，需要填写全路径，以下示例以`/test/data`为例
-* 训练/验证/测试集的数据列表文件中的图片路径需要相对于dataset_dir的相对路径，例如图片的实际位置为`/test/data/dog/dog1.jpg`，base_path为`/test/data`，则文件中填写的路径应该为`dog/dog1.jpg`
+* 数据集文件编码格式建议为utf8格式。
+* dataset_dir为数据集实际路径，需要填写全路径，以下示例以`/test/data`为例。
+* 训练/验证/测试集的数据列表文件中的图片路径需要相对于dataset_dir的相对路径，例如图片的实际位置为`/test/data/dog/dog1.jpg`。base_path为`/test/data`，则文件中填写的路径应该为`dog/dog1.jpg`。
+* 如果您还有预测数据（没有文本类别），可以将预测数据存放在predict_list.txt文件，文件格式和train_list.txt类似。去掉label一列即可
+* 如果您的数据集类别较少，可以不用定义label_list.txt，可以选择定义label_list=["数据集所有类别"]。
 
  ```python
 from paddlehub.dataset.base_cv_dataset import BaseCVDataset
@@ -108,7 +116,9 @@ class DemoDataset(BaseCVDataset):
             train_list_file="train_list.txt",
             validate_list_file="validate_list.txt",
             test_list_file="test_list.txt",
-            label_list_file="label_list.txt")
+            predict_file="predict_list.txt",
+            label_list_file="label_list.txt",
+            # label_list=["数据集所有类别"])
 dataset = DemoDataset()
 ```	
 
