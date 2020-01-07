@@ -27,7 +27,6 @@ text_a    label
 ## 自定义数据预处理
 加载文本类自定义数据集，用户仅需要继承基类BaseNLPDatast，修改数据集存放地址以及类别即可。具体使用如下：
 
-**示例**
 ```python
 from paddlehub.dataset.base_nlp_dataset import BaseNLPDatast
 
@@ -48,7 +47,6 @@ class DemoDataset(BaseNLPDatast):
             label_list=["0", "1"])
 dataset = DemoDataSet()
 ```
-***
 
 之后，您就可以通过DemoDataset()获取自定义数据集了。进而配合ClassifyReader以及预训练模型如ERNIE完成文本分类任务。
 
