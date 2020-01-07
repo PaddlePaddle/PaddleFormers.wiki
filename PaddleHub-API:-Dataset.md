@@ -322,7 +322,7 @@ dataset = hub.dataset.IFLYTEK()
 ```text
 70_!_随意发SendAnywherePro是一款文件分享工具，你可以快速的将分享手机中的照片、视频、联系人、应用、文件、文件夹等任何文件分享给其他人，可以在手机之前发送或接收，也可以通过官网www.sendweb.com不许要注册账号，只需输入一次key即可接收。
 ```
-每个字段以tab键分隔，第1列表示类别ID。第2列表示文本数据。
+每个字段以“\_!\_”键分隔，第1列表示类别ID。第2列表示文本数据。
 
 ### Class `hub.dataset.THUCNEWS`
 
@@ -335,10 +335,17 @@ import paddlehub as hub
  
 dataset = hub.dataset.THUCNEWS()
 ```
+数据集样例：
+
+```text
+0_!_体育_!_97498.txt_!_林书豪拒绝中国篮协邀请 将随中华台北征战亚锦赛　　信息时报讯 (记者 冯爱军) 中国篮协比中华台北篮协抢先一步了。据台湾媒体报道，刚刚成功签...倘若顺利，最快明年东亚区资格赛与亚锦赛就有机会看到林书豪穿上中华台北队球衣。”
+```
+
+每个字段以“\_!\_”键分隔，第1列表示类别ID，第2列表示类别，第3列表示文本数据。
 
 ### Class `hub.dataset.DogCatDataset`
 
-DOGCAT 是由Kaggle提供的数据集，用于图像二分类，其目标是判断一张图片是猫或是狗。
+DOGCAT是由Kaggle提供的数据集，用于图像二分类，其目标是判断一张图片是猫或是狗。
 
 **示例**
 
@@ -347,8 +354,16 @@ import paddlehub as hub
  
 dataset = hub.dataset.DogCatDataset()
 ```
+数据集样例：
+```text
+dog/4122.jpg 1
+dog/6337.jpg 1
+cat/3853.jpg 0
+cat/5831.jpg 0
+```
+每个字段以空格键分隔。第一列表示图片所在路径，第二列表示图片类别，1表示属于，0表示不属于。
 
-### Class `hub.dataset.Food101Dataset`
+### Class `hub.dataset.Food101`
 
 FOOD101 是由Kaggle提供的数据集，含有101种类别，其目标是判断一张图片属于101种类别中的哪一种类别。
 
@@ -357,10 +372,12 @@ FOOD101 是由Kaggle提供的数据集，含有101种类别，其目标是判断
 ```python
 import paddlehub as hub
  
-dataset = hub.dataset.Food101Dataset()
+dataset = hub.dataset.Food101()
 ```
 
-### Class `hub.dataset.Indoor67Dataset`
+关于该数据集详细信息参见[Kaggle Food101](https://www.kaggle.com/dansbecker/food-101)
+
+### Class `hub.dataset.Indoor67`
 
 INDOOR数据集是由麻省理工学院发布，其包含67种室内场景，其目标是识别一张室内图片的场景类别。
 
@@ -369,31 +386,43 @@ INDOOR数据集是由麻省理工学院发布，其包含67种室内场景，其
 ```python
 import paddlehub as hub
  
-dataset = hub.dataset.Indoor67Dataset()
+dataset = hub.dataset.Indoor67()
 ```
 
-### Class `hub.dataset.FlowersDataset`
+关于该数据集详细信息参见[Indoor67](http://web.mit.edu/torralba/www/indoor.html)
 
-FLOWERS数据集是是公开花卉数据集，一共有5种类型，用于做图像分类。
+### Class `hub.dataset.Flowers`
+
+FLOWERS数据集是是公开花卉数据集，数据集有5种类型，包括“roses”，“tulips”，“daisy”，“sunflowers”，“dandelion”。
 
 **示例**
 
 ```python
 import paddlehub as hub
  
-dataset = hub.dataset.FlowersDataset()
+dataset = hub.dataset.Flowers()
 ```
 
-### Class `hub.dataset.StanfordDogsDataset`
+数据集样例：
+```text
+dandelion/7148085703_b9e8bcd6ca_n.jpg 4
+roses/5206847130_ee4bf0e4de_n.jpg 0
+tulips/8454707381_453b4862eb_m.jpg 1
+```
+每个字段以空格键分隔。第一列表示图片所在路径，第二列表示图片类别ID。
 
-STANFORD_DOGS数据集是斯坦福大学发布，其包含120个种类的狗，用于做图像分类。
+### Class `hub.dataset.StanfordDogs`
+
+StanfordDogS数据集是斯坦福大学发布，其包含120个种类的狗，用于做图像分类。
 
 **示例**
 
 ```python
 import paddlehub as hub
 
-dataset = hub.dataset.StanfordDogsDataset() 
+dataset = hub.dataset.StanfordDogs() 
 ```
+
+关于该数据集详细信息参考[StanfordDogs](http://vision.stanford.edu/aditya86/ImageNetDogs/main.html)
 
 若您想在自定义数据集上完成FineTune，请查看[PaddleHub适配自定义数据完成FineTune](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub%E9%80%82%E9%85%8D%E8%87%AA%E5%AE%9A%E4%B9%89%E6%95%B0%E6%8D%AE%E5%AE%8C%E6%88%90FineTune)
