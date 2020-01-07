@@ -1,9 +1,9 @@
-训练一个新任务时，如果从零开始训练时，这将是一个耗时的过程，并且效果可能达不到理想的效果，此时您可以利用PaddleHub提供的预训练模型进行具体任务的FineTune。您只需要对自定义数据进行相应的预处理，随后输入预训练模型中，即可得到相应的结果。
+训练一个新任务时，如果从零开始训练时，这将是一个耗时的过程，并且效果可能达不到理想的效果，此时您可以利用PaddleHub提供的预训练模型进行具体任务的Fine-Tune。您只需要对自定义数据进行相应的预处理，随后输入预训练模型中，即可得到相应的结果。
 
 
 # 一、NLP类任务如何自定义数据
 
-本文以预训练模型ERNIE对文本分类任务进行FineTune为例，说明如何利用PaddleHub适配自定义数据完成FineTune。
+本文以预训练模型ERNIE对文本分类任务进行Fine-Tune为例，说明如何利用PaddleHub适配自定义数据完成Fine-Tune。
 
 ## 数据准备
 
@@ -43,20 +43,22 @@ class DemoDataset(BaseNLPDataset):
             train_file="train.tsv",
             dev_file="dev.tsv",
             test_file="test.tsv",
-            train_file_with_head=True,
-            dev_file_with_head=True,
-            test_file_with_head=True,
+            # 如果还有预测数据（不需要文本类别label），可以放在predict.tsv
+            predict_file="predict.tsv",
+            train_file_with_header=True,
+            dev_file_with_header=True,
+            test_file_with_header=True,
+            predict_file_with_header=True,
             # 数据集类别集合
             label_list=["0", "1"])
-
-
 dataset = DemoDataset()
 ```
 
 之后，您就可以通过DemoDataset()获取自定义数据集了。进而配合ClassifyReader以及预训练模型如ERNIE完成文本分类任务。
 
-**NOTE:** 如果相应的数据集文件没有上述的列说明，如train.tsv文件没有第一行的`text_a    label`，则train_file_with_head=False。
-
+**NOTE:** 
+* 如果相应的数据集文件没有上述的列说明，如train.tsv文件没有第一行的`text_a    label`，则train_file_with_header=False。
+* 如果您还有预测数据（没有文本类别），可以将预测数据存放在predict.tsv文件，文件格式和train.tsv类似。去掉label一列即可
 # 二、CV类任务如何自定义数据		
 
 利用PaddleHub迁移CV类任务使用自定义数据时，用户需要自己切分数据集，将数据集且分为训练集、验证集和测试集。	
@@ -106,8 +108,6 @@ class DemoDataset(BaseCVDataset):
             validate_list_file="validate_list.txt",
             test_list_file="test_list.txt",
             label_list_file="label_list.txt")
-
-
 dataset = DemoDataset()
 ```	
 
