@@ -125,7 +125,7 @@ Why the edits made under my username Hardcore Metallica Fan were reverted? They 
 0002bcb3da6cb337,COCKSUCKER BEFORE YOU PISS AROUND ON MY WORK,1,1,1,0,1,0
 ...
 ```
-每个字段以","分隔。第一列表示样本id，第二列表示样本文本数据，第3-8列表示相应样本是否含有对应的标签（0表示没有对应列的标签，1表示有对应列的标签）。如示例数据中的第三条数据，表示文本"COCKSUCKER BEFORE YOU PISS AROUND ON MY WORK"有标签toxic、severe_toxic、obscene和insult。
+每个字段以","分隔。第一列表示样本ID，第二列表示样本文本数据，第3-8列表示相应样本是否含有对应的标签（0表示没有对应列的标签，1表示有对应列的标签）。如示例数据中的第三条数据，表示文本"COCKSUCKER BEFORE YOU PISS AROUND ON MY WORK"有标签toxic、severe_toxic、obscene和insult。
 
 ### Class `hub.dataset.SQUAD`
 
@@ -221,7 +221,7 @@ premise hypo    label
 
 ### Class `hub.dataset.TNews`
 
-TNews是今日头条中文新闻（短文本）分类数据集，其目标是为短新闻进行分类。
+TNews是今日头条中文新闻（短文本）分类数据集，其目标是为短新闻进行分类。该数据集总共15个类别，包括 "news_story", "news_culture", "news_entertainment", "news_sports", "104": "news_finance", "news_house", "news_car", "news_edu", "news_tech", "news_military", "news_travel", "news_world", "stock", "news_agriculture", "news_game"。
 
 **示例**
 
@@ -230,10 +230,18 @@ import paddlehub as hub
  
 dataset = hub.dataset.TNews()
 ```
+数据集样例：
+```text
+6552277613866385923_!_104_!_news_finance_!_股票中的突破形态_!_股票
+6553229876915077646_!_102_!_news_entertainment_!_他是最帅的古装男神，10国语言六门武术，演技在线却常演配角！_!_三生三世十里桃花,张智尧,杨门女将之女儿当自强,陆
+小凤,印象深刻,陆小凤传奇,杨宗保,花满楼,古剑奇谭
+6553551207028228622_!_102_!_news_entertainment_!_陈伟霆和黄晓明真的有差别，难怪baby会选择黄晓明_!_陈伟霆,黄晓明,粉丝
+```
+每个字段以“\_!\_”进行分隔，第一列表示数据ID，第二列表示类别ID， 第三列表示类别，第四列表示短新闻文本，第五列表示文本关键词。
 
 ### Class `hub.dataset.INews`
 
-INews是一个互联网情感分析任务，其目标是判断中文文本的情感倾向。
+INews是一个互联网情感分析任务，其目标是判断中文长文本的情感倾向，数据集总共分3类（0，1，2）。
 
 **示例**
 
@@ -242,6 +250,14 @@ import paddlehub as hub
  
 dataset = hub.dataset.INews()
 ```
+
+数据集样例：
+```text
+label_!_id_!_title_!_content
+1_!_bbf2e8a4824149bea36e703bbe8b0795_!_问大家一下，g20峰会之后，杭州的外国人是不是一下子多起来了_!_问大家一下，g20峰会之后，杭州的外国人是不是一下子多起来了，尤其是在杭州定居的外国人？
+```
+每个字段以“\_!\_”进行分隔，第一列表示类别，第二列表示数据ID， 第三列表示新闻标题，第四列表示新闻文本。
+
 
 ### Class `hub.dataset.DRCD`
 
@@ -255,6 +271,8 @@ import paddlehub as hub
 dataset = hub.dataset.DRCD()
 ```
 
+数据格式和SQuAD相同，关于该数据集详细信息参见[DRCD](https://github.com/DRCKnowledgeTeam/DRCD)。
+
 ### Class `hub.dataset.CMRC2018`
 
 CMRC2018聚焦基于篇章片段抽取的中文阅读理解，给定篇章、问题，其目标是从篇章中抽取出连续片段作为答案。
@@ -266,6 +284,7 @@ import paddlehub as hub
 
 dataset = hub.dataset.CMRC2018()
 ```
+数据格式和SQuAD相同，关于该数据集详细信息参见[CMRC](https://hfl-rc.github.io/cmrc2018/)
 
 ### Class `hub.dataset.BQ`
 
@@ -278,6 +297,14 @@ import paddlehub as hub
 
 dataset = hub.dataset.BQ()
 ```
+
+数据集样例
+```text
+请问一天是否都是限定只能转入或转出都是五万。    微众多少可以赎回短期理财        0
+微粒咨询电话号码多少    你们的人工客服电话是多少        1
+已经在银行换了新预留号码。      我现在换了电话号码，这个需要更换吗      1
+```
+每个字段以tab键分隔，第1，2列表示两个文本
 
 ### Class `hub.dataset.IFLYTEK`
 
