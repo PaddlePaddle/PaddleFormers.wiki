@@ -84,13 +84,17 @@ label_list.txt的格式如下
 	
 加载图像类自定义数据集，用户仅需要继承基类BaseCVDatast，修改数据集存放地址即可。具体使用如下：
 
+**NOTE:** 
+* dataset_dir为数据集实际路径，需要填写全路径，以下示例以`/test/data`为例
+* 训练/验证/测试集的数据列表文件中的图片路径需要相对于dataset_dir的相对路径，例如图片的实际位置为`/test/data/dog/dog1.jpg`，base_path为`/test/data`，则文件中填写的路径应该为`dog/dog1.jpg`
+
  ```python
 from paddlehub.dataset.base_cv_dataset import BaseCVDatast
 	
 class DemoDataSet(BaseCVDatast):	
     def __init__(self):	
         # 数据集存放位置
-        self.dataset_dir = "path/to/dataset"
+        self.dataset_dir = "/test/data"
         super(DemoDataset, self).__init__(
             base_path=self.dataset_dir,
             train_list_file="train_list.txt",
@@ -98,7 +102,5 @@ class DemoDataSet(BaseCVDatast):
             test_list_file="test_list.txt",
             label_list_file="label_list.txt")
 dataset = DemoDataSet()
-```
-
-**NOTE:** 训练/验证/测试集的数据列表文件中的图片路径需要相对于dataset_dir的相对路径，例如图片的实际位置为`/test/data/dog/dog1.jpg`，base_path为`/test/data`，则文件中填写的路径应该为`dog/dog1.jpg`	
+```	
 
