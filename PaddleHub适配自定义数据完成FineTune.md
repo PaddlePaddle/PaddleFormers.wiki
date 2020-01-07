@@ -14,9 +14,7 @@
   ├─test.tsv 测试集	
   └─……	
 ```
-相应的数据格式为第一列是文本内容text_a，第二列为文本类别label。列与列之间以Tab键分隔。数据集文件第一行为`text_a    label`（中间以Tab键分隔）。
 
-如果您有两个输入文本text_a、text_b，则第一列为第一个输入文本text_a, 第二列应为第二个输入文本text_b，第三列文本类别label。列与列之间以Tab键分隔。数据集第一行为`text_a    text_b    label`（中间以Tab键分隔）。
 ```text
 text_a    label
 15.4寸笔记本的键盘确实爽，基本跟台式机差不多了，蛮喜欢数字小键盘，输数字特方便，样子也很美观，做工也相当不错    1
@@ -24,13 +22,18 @@ text_a    label
 1.接电源没有几分钟,电源适配器热的不行. 2.摄像头用不起来. 3.机盖的钢琴漆，手不能摸，一摸一个印. 4.硬盘分区不好办.    0
 ```
 
-## 自定义数据预处理
+相应的数据格式为第一列是文本内容text_a，第二列为文本类别label。列与列之间以Tab键分隔。数据集文件第一行为`text_a    label`（中间以Tab键分隔）。
+
+如果您有两个输入文本text_a、text_b，则第一列为第一个输入文本text_a, 第二列应为第二个输入文本text_b，第三列文本类别label。列与列之间以Tab键分隔。数据集第一行为`text_a    text_b    label`（中间以Tab键分隔）。
+
+
+## 自定义数据加载
 加载文本类自定义数据集，用户仅需要继承基类BaseNLPDatast，修改数据集存放地址以及类别即可。具体使用如下：
 
 ```python
-from paddlehub.dataset.base_nlp_dataset import BaseNLPDatast
+from paddlehub.dataset.base_nlp_dataset import BaseNLPDataset
 
-class DemoDataset(BaseNLPDatast):
+class DemoDataset(BaseNLPDataset):
     """DemoDataset"""
     def __init__(self):
         # 数据集存放位置
@@ -45,7 +48,9 @@ class DemoDataset(BaseNLPDatast):
             test_file_with_head=True,
             # 数据集类别集合
             label_list=["0", "1"])
-dataset = DemoDataSet()
+
+
+dataset = DemoDataset()
 ```
 
 之后，您就可以通过DemoDataset()获取自定义数据集了。进而配合ClassifyReader以及预训练模型如ERNIE完成文本分类任务。
@@ -80,7 +85,7 @@ label_list.txt的格式如下
 ...	
 ```
 
-## 自定义数据预处理
+## 自定义数据加载
 	
 加载图像类自定义数据集，用户仅需要继承基类BaseCVDatast，修改数据集存放地址即可。具体使用如下：
 
@@ -89,9 +94,9 @@ label_list.txt的格式如下
 * 训练/验证/测试集的数据列表文件中的图片路径需要相对于dataset_dir的相对路径，例如图片的实际位置为`/test/data/dog/dog1.jpg`，base_path为`/test/data`，则文件中填写的路径应该为`dog/dog1.jpg`
 
  ```python
-from paddlehub.dataset.base_cv_dataset import BaseCVDatast
+from paddlehub.dataset.base_cv_dataset import BaseCVDataset
 	
-class DemoDataSet(BaseCVDatast):	
+class DemoDataset(BaseCVDataset):	
     def __init__(self):	
         # 数据集存放位置
         self.dataset_dir = "/test/data"
@@ -101,6 +106,8 @@ class DemoDataSet(BaseCVDatast):
             validate_list_file="validate_list.txt",
             test_list_file="test_list.txt",
             label_list_file="label_list.txt")
-dataset = DemoDataSet()
+
+
+dataset = DemoDataset()
 ```	
 
