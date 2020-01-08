@@ -4,7 +4,7 @@
 
 ## 基本概念
 
-关于Task的基本方法和属性，请参考[BasicTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask)进行了解。
+关于Task的基本方法和属性，请参考[BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask)进行了解。
 
 ## 预置Task
 
