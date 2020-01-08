@@ -1,7 +1,7 @@
-# Class `hub.BasicTask`
+# Class `hub.BaseTask`
 基础的Task类，封装了finetune、eval、finetune_and_eval、predict等基础接口以及事件的回调机制。该类无法直接使用，需要继承实现特定接口
 ```python
-hub.BasicTask(
+hub.BaseTask(
     feed_list,
     data_reader,
     main_program=None,
@@ -10,11 +10,12 @@ hub.BasicTask(
 ```
 
 **参数**
-> * feed_list (list): 待feed变量的名字列表
-> * data_reader: 提供数据的Reader
-> * main_program (fluid.Program): 存储了模型计算图的Program，如果未提供，则使用fluid.default_main_program()
-> * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
-> * config ([RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)): 运行配置
+* feed_list (list): 待feed变量的名字列表
+* data_reader: 提供数据的Reader
+* main_program (fluid.Program): 存储了模型计算图的Program，如果未提供，则使用fluid.default_main_program()
+* startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
+* config ([RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)): 运行配置
+* metric_choices : 任务评估指标，默认为"acc"。metrics_choices支持训练过程中同时评估多个指标，作为最佳模型的判断依据，例如["matthews", "acc"]，"matthews"将作为主指标，为最佳模型的判断依据；
 
 ## 基本概念
 
@@ -37,8 +38,7 @@ Task中的每个执行状态，都有一个对应的执行环境env（[RunEnv]�
 配合使用python的“with”语句来改变task的phase状态，在with块中，task的phase为所指定的新phase，退出with块后，恢复上一个phase
 
 **参数**
-> * phase: 所要切换的phase状态，必须是[有效的phase状态](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask#phase--%E6%89%A7%E8%A1%8C%E7%8A%B6%E6%80%81)
->
+* phase: 所要切换的phase状态，必须是[有效的phase状态](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask#phase--%E6%89%A7%E8%A1%8C%E7%8A%B6%E6%80%81)
 
 **示例**
 ```python
@@ -53,8 +53,7 @@ with task.phase_guard("train"):
 改变task的phase状态
 
 **参数**
-> * phase: 所要切换的phase状态，必须是[有效的phase状态](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask#phase--%E6%89%A7%E8%A1%8C%E7%8A%B6%E6%80%81)
->
+* phase: 所要切换的phase状态，必须是[有效的phase状态](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask#phase--%E6%89%A7%E8%A1%8C%E7%8A%B6%E6%80%81)
 
 **示例**
 ```python
@@ -106,8 +105,7 @@ with task.phase_guard("train"):
 保存参数到指定的目录
 
 **参数**
-> * dirname: 保存参数的目录
->
+* dirname: 保存参数的目录
 
 **示例**
 ```python
@@ -121,8 +119,7 @@ with task.phase_guard("train"):
 从指定的目录中加载参数
 
 **参数**
-> * dirname: 待加载参数所在目录
->
+* dirname: 待加载参数所在目录
 
 **示例**
 ```python
@@ -208,7 +205,7 @@ task.predict()
 ## Property `loss`
 当前env下对应的loss Variable，只在test和train phase有效
 
-## Property `label`
+## Property `labels`
 当前env下对应的label Variable，只在test和train phase有效
 
 ## Property `outputs`
