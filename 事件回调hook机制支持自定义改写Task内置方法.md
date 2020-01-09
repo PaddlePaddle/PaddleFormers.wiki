@@ -70,9 +70,9 @@ def new_log_interval_event(self, run_states):
     scores, avg_loss, run_speed = calculate_metrics(run_states)
     record_value(scores, avg_loss, run_speed)
 
-# 利用Hook改写PaddleHub内置_log_interval_event实现，需要2步
+# 利用Hook改写PaddleHub内置_log_interval_event实现，需要2步(假设task已经创建好)
 # 1.删除PaddleHub内置_log_interval_event实现
-# hook_type：你想要改写的事件方法名字
+# hook_type：你想要改写的事件hook类型
 # name：hook名字，“default”表示PaddleHub内置_log_interval_event实现
 task.delete_hook(hook_type="log_interval_event", name="default")
 
@@ -84,5 +84,11 @@ task.add_hook(hook_type="log_interval_event", name="new_log_interval_event", fun
 
 # 打印hook信息
 task.hook_info()
-
 ```
+
+**NOTE:**
+* 改写的事件方法，参数列表务必与PaddleHub内置的相应方法保持一致。
+* 只支持改写/删除以下事件hook类型：
+ "build_env_start_event"，"build_env_end_event"，"finetune_start_event"，"finetune_end_event"，"predict_start_event"，"predict_end_evnet"，"eval_start_event"，"eval_end_event"，"log_interval_event"，"save_ckpt_interval_event"，"eval_interval_evnet"，"run_step_event"。
+* 如果想要改写组网事件，Hook不支持。改写组网事件参考[自定义Task](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task)。
+* 如何创建Task，参见[PaddleHub迁移学习示例](https://github.com/PaddlePaddle/PaddleHub/tree/develop/demo)
