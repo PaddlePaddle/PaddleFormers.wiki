@@ -18,7 +18,7 @@
 
     [Task概述](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Task)
 
-    [BasicTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask)
+    [BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask)
 
     [ReadingComprehensionTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API-:-ReadingComprehensionTask)
 
