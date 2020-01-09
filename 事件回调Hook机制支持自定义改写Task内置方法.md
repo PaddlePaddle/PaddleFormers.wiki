@@ -1,0 +1,1 @@
+Task内置了许多方法，如创建program运行环境(build_env_start，build_env_end两个方法)，Fine-tune(finetune_start，finetune_end两个方法)，预测(predict_start，predict_end两个方法)，评估(eval_start，eval_end两个方法)。
