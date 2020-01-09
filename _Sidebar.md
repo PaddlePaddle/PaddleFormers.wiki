@@ -33,3 +33,5 @@
     [TextClassifierTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-TextClassifierTask)
 
     [自定义Task](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task)
+    
+    [Task的Hook机制](https://github.com/PaddlePaddle/PaddleHub/wiki/%E4%BA%8B%E4%BB%B6%E5%9B%9E%E8%B0%83hook%E6%9C%BA%E5%88%B6%E6%94%AF%E6%8C%81%E8%87%AA%E5%AE%9A%E4%B9%89%E6%94%B9%E5%86%99Task%E5%86%85%E7%BD%AE%E6%96%B9%E6%B3%95)
