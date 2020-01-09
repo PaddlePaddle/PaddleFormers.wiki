@@ -6,7 +6,8 @@ hub.BaseTask(
     data_reader,
     main_program=None,
     startup_program=None,
-    config=None):
+    config=None,
+    metrics_choice="default"):
 ```
 
 **参数**
@@ -229,3 +230,5 @@ task.predict()
 
 ## Property `fetch_list`
 当前env下对应的fetch_list
+
+同时Task还支持事件回调机制，详情[Hook使用](）
