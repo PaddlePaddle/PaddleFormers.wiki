@@ -77,7 +77,7 @@ def new_log_interval_event(self, run_states):
 task.delete_hook(hook_type="log_interval_event", name="default")
 
 # 2. 增加自定义_log_interval_event实现(new_log_interval_event)
-# hook_type：你想要改写的事件方法名字
+# hook_type：你想要改写的事件hook类型
 # name: hook名字
 # func：自定义改写方法的名字
 task.add_hook(hook_type="log_interval_event", name="new_log_interval_event", func=new_log_interval_event)
