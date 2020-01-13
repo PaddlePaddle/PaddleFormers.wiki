@@ -57,7 +57,6 @@ def calculate_metrics(self, run_states):
     avg_loss = loss_sum / run_examples
     run_speed = run_step / run_time_used
 
-    # The first key will be used as main metrics to update the best model
     scores = OrderedDict()
     f1 = calculate_f1_np(all_infers, all_labels)
     scores["f1"] = f1
