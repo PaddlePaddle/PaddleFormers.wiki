@@ -10,11 +10,11 @@ hub.ReadingComprehensionTask(
 ```
 
 **参数**
-> * feature (fluid.Variable): 输入的特征矩阵。
-> * feed_list (list): 待feed变量的名字列表
-> * data_reader: 提供数据的Reader
-> * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
-> * config ([RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)): 运行配置
+* feature (fluid.Variable): 输入的特征矩阵。
+* feed_list (list): 待feed变量的名字列表
+* data_reader: 提供数据的Reader
+* startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
+* config ([RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)): 运行配置
 
 **返回**
 
