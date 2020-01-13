@@ -104,7 +104,7 @@ task.delete_hook(hook_type="log_interval_event", name="default")
 # func：自定义改写的方法
 task.add_hook(hook_type="log_interval_event", name="new_log_interval_event", func=new_log_interval_event)
 
-# 打印hook信息
+# 输出hook信息
 task.hook_info()
 ```
 
