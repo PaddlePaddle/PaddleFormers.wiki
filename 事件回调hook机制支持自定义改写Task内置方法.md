@@ -67,8 +67,10 @@ def calculate_metrics(self, run_states):
 # 利用自定义可视化工具tb-paddle记录训练过程中的损失值，评估指标等
 from tb_paddle import SummaryWriter
 
+tb_writer = SummaryWriter("PATH/TO/LOG")
+
 def record_value(evaluation_scores, loss, s)
-    self.tb_writer.add_scalar(
+    tb_writer.add_scalar(
         tag="Loss_{}".format(self.phase),
         scalar_value=loss,
         global_step=self._envs['train'].current_step)
@@ -86,7 +88,7 @@ def record_value(evaluation_scores, loss, s)
 # 改写_log_interval_event实现
 def new_log_interval_event(self, run_states):
     # 改写的事件方法，参数列表务必与PaddleHub内置的相应方法保持一致
-    print("This is the new _log_interval_event!")
+    print("This is the new log_interval_event!")
     scores, avg_loss, run_speed = calculate_metrics(run_states)
     record_value(scores, avg_loss, run_speed)
 
@@ -96,10 +98,10 @@ def new_log_interval_event(self, run_states):
 # name：hook名字，“default”表示PaddleHub内置_log_interval_event实现
 task.delete_hook(hook_type="log_interval_event", name="default")
 
-# 2. 增加自定义_log_interval_event实现(new_log_interval_event)
+# 2.增加自定义_log_interval_event实现(new_log_interval_event)
 # hook_type：你想要改写的事件hook类型
 # name: hook名字
-# func：自定义改写方法的名字
+# func：自定义改写的方法
 task.add_hook(hook_type="log_interval_event", name="new_log_interval_event", func=new_log_interval_event)
 
 # 打印hook信息
@@ -108,6 +110,7 @@ task.hook_info()
 
 **NOTE:**
 * 关于上述提到的run_states参见[RunEnv说明](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunEnv)
+* tb-paddle详细信息参见[官方文档](https://github.com/linshuliang/tb-paddle)
 * 改写的事件方法，参数列表务必与PaddleHub内置的相应方法保持一致。
 * 只支持改写/删除以下事件hook类型：
  "build_env_start_event"，"build_env_end_event"，"finetune_start_event"，"finetune_end_event"，"predict_start_event"，"predict_end_event"，"eval_start_event"，"eval_end_event"，"log_interval_event"，"save_ckpt_interval_event"，"eval_interval_event"，"run_step_event"。
