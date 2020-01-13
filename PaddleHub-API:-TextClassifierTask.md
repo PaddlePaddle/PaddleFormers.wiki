@@ -1,5 +1,5 @@
 # Class `hub.TextClassifierTask`
-文本分类任务Task，继承自[BasicTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask)，该Task基于输入的特征，添加一个Dropout层，以及一个或多个全连接层来创建一个文本分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
+文本分类任务Task，继承自[BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask)，该Task基于输入的特征，添加一个Dropout层，以及一个或多个全连接层来创建一个文本分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
 ```python
 hub.TextClassifierTask(
     feature,
@@ -28,4 +28,4 @@ hub.TextClassifierTask(
 
 **示例**
 
-[文本分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/demo/text-classification/text_classifier.py)
+[文本分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.4/demo/text_classification/text_classifier.py)
