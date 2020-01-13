@@ -1,6 +1,6 @@
 # Class `hub.RegressionTask`
 
-文本回归任务Task，继承自[BasicTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask)，该Task基于输入的特征，添加一个Dropout层，以及一个或多个全连接层来创建一个文本回归任务用于finetune，度量指标为准确率，损失函数为均方差损失函数。
+文本回归任务Task，继承自[BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask)，该Task基于输入的特征，添加一个Dropout层，以及一个或多个全连接层来创建一个文本回归任务用于finetune，度量指标为准确率，损失函数为均方差损失函数。
 
 ```python
 hub.RegressionTask(
@@ -29,4 +29,4 @@ hub.RegressionTask(
 
 **示例**
 
-[文本回归](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/demo/regression/regression.py)
+[文本回归](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.4/demo/regression/regression.py)
