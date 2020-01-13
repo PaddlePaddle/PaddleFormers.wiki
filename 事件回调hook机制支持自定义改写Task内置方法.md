@@ -11,7 +11,7 @@ Task定义了[组网事件](https://github.com/PaddlePaddle/PaddleHub/wiki/Paddl
 
 如果您需要对图中提到的事件的具体实现进行改写，可以通过Task提供的事件回调hook机制进行改写。
 
-如你想要改变任务评价指标，如下示例中将PaddleHub默认的accuracy评价指标改为F1评价指标。同时还想用自定义的可视化工具可视化模型训练过程，则你需要改写评估方法[log_interval_event](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#_log_interval_event)。这时候你可以用Hook实现。具体使用方法如下：
+如你想要改变任务评价指标，如下示例中将PaddleHub默认的accuracy评价指标改为F1评价指标。同时还想用自定义的可视化工具可视化模型训练过程，如下示例将可视化工具改写为tb-paddle。则你需要改写评估方法[log_interval_event](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#_log_interval_event)。这时候你可以用Hook实现。具体使用方法如下：
 
 ```python
 import numpy as np
@@ -65,6 +65,8 @@ def calculate_metrics(self, run_states):
     return scores, avg_loss, run_speed
 
 # 利用自定义可视化工具tb-paddle记录训练过程中的损失值，评估指标等
+from tb_paddle import SummaryWriter
+
 def record_value(evaluation_scores, loss, s)
     self.tb_writer.add_scalar(
         tag="Loss_{}".format(self.phase),
