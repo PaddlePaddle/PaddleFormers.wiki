@@ -1,8 +1,37 @@
-Task定义了[组网事件](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#%E7%BB%84%E7%BD%91%E4%BA%8B%E4%BB%B6)和[运行事件](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#%E8%BF%90%E8%A1%8C%E4%BA%8B%E4%BB%B6)。如果您需要对 **运行事件** 的具体实现进行改写，可以通过Task提供的事件回调hook机制进行改写。
+Task定义了[组网事件](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#%E7%BB%84%E7%BD%91%E4%BA%8B%E4%BB%B6)和[运行事件](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#%E8%BF%90%E8%A1%8C%E4%BA%8B%E4%BB%B6)。其中运行事件的工作流程如下图。
 
-如你想要改变任务评价指标，同时还想用自定义的可视化工具可视化模型训练过程，则你需要改写评估方法[log_interval_event](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#_log_interval_event)。这时候你可以用Hook实现。具体使用方法如下：
+<p align="center">
+<img src="https://github.com/PaddlePaddle/PaddleHub/blob/develop/docs/imgs/task_event_workflow.png" hspace='10'/> <br />
+</p>
+
+
+**NOTE:** 
+* 图中提到的运行设置config参见[RunConfig说明](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
+* "finetune_start_event"，"finetune_end_event"，"predict_start_event"，"predict_end_event"，"eval_start_event"，"eval_end_event"等事件是用于打印相应阶段的日志信息。"save_ckpt_interval_event"事件用于保存当前训练的模型参数。"log_interval_event"事件用于计算模型评价指标以及可视化这些指标。
+
+如果您需要对图中提到的事件的具体实现进行改写，可以通过Task提供的事件回调hook机制进行改写。
+
+如你想要改变任务评价指标，如下示例中将PaddleHub默认的accuracy评价指标改为F1评价指标。同时还想用自定义的可视化工具可视化模型训练过程，则你需要改写评估方法[log_interval_event](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#_log_interval_event)。这时候你可以用Hook实现。具体使用方法如下：
 
 ```python
+import numpy as np
+
+def calculate_f1_np(preds, labels):
+    # 计算F1分数
+    # preds：预测label
+    # labels： 真实labels
+    # 返回F1分数
+    preds = np.array(preds)
+    labels = np.array(labels)
+    tp = np.sum((labels == 1) & (preds == 1))
+    tn = np.sum((labels == 0) & (preds == 0))
+    fp = np.sum((labels == 0) & (preds == 1))
+    fn = np.sum((labels == 1) & (preds == 0))
+    p = tp / (tp + fp) if (tp + fp) else 0
+    r = tp / (tp + fn) if (tp + fn) else 0
+    f1 = (2 * p * r) / (p + r) if p + r else 0
+    return f1
+
 # 自定义评估方法实现
 def calculate_metrics(self, run_states):
     # run_states: list类型，每个元素是一个RunState对象，指明了该step的运行状态
@@ -30,19 +59,8 @@ def calculate_metrics(self, run_states):
 
     # The first key will be used as main metrics to update the best model
     scores = OrderedDict()
-
-    for metric in self.metrics_choices:
-        if metric == "acc":
-            avg_acc = acc_sum / run_examples
-            scores["acc"] = avg_acc
-        elif metric == "f1":
-            f1 = calculate_f1_np(all_infers, all_labels)
-            scores["f1"] = f1
-        elif metric == "matthews":
-            matthews = matthews_corrcoef(all_infers, all_labels)
-            scores["matthews"] = matthews
-        else:
-            raise ValueError("Not Support Metric: \"%s\"" % metric)
+    f1 = calculate_f1_np(all_infers, all_labels)
+    scores["f1"] = f1
 
     return scores, avg_loss, run_speed
 
@@ -87,6 +105,7 @@ task.hook_info()
 ```
 
 **NOTE:**
+* 关于上述提到的run_states参见[RunEnv说明](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunEnv)
 * 改写的事件方法，参数列表务必与PaddleHub内置的相应方法保持一致。
 * 只支持改写/删除以下事件hook类型：
  "build_env_start_event"，"build_env_end_event"，"finetune_start_event"，"finetune_end_event"，"predict_start_event"，"predict_end_event"，"eval_start_event"，"eval_end_event"，"log_interval_event"，"save_ckpt_interval_event"，"eval_interval_event"，"run_step_event"。
