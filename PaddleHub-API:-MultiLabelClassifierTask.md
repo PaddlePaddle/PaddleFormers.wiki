@@ -13,13 +13,13 @@ hub.MultiLabelClassifierTask(
 ```
 
 **参数**
-> * feature (fluid.Variable): 输入的特征矩阵。
-> * num_classes (int): 分类任务的类别数量
-> * feed_list (list): 待feed变量的名字列表
-> * data_reader: 提供数据的Reader
-> * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
-> * config ([RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)): 运行配置
-> * metrics_choices("default" or list ⊂ ["auc"]): 任务训练过程中需要计算的评估指标，默认为“default”，此时等效于["auc"]。
+* feature (fluid.Variable): 输入的特征矩阵。
+* num_classes (int): 分类任务的类别数量
+* feed_list (list): 待feed变量的名字列表
+* data_reader: 提供数据的Reader
+* startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
+* config ([RunConfig](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)): 运行配置
+* metrics_choices("default" or list ⊂ ["auc"]): 任务训练过程中需要计算的评估指标，默认为“default”，此时等效于["auc"]。
 
 **返回**
 
