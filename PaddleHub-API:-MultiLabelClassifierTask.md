@@ -1,5 +1,5 @@
 # Class `hub.MultiLabelClassifierTask`
-多标签分类Task，继承自[BasicTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BasicTask)，该Task基于输入的特征，添加一个或多个全连接层来创建一个多标签分类任务用于finetune，度量指标为多个标签的平均AUC，损失函数为多个标签的平均交叉熵。
+多标签分类Task，继承自[BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask)，该Task基于输入的特征，添加一个或多个全连接层来创建一个多标签分类任务用于finetune，度量指标为多个标签的平均AUC，损失函数为多个标签的平均交叉熵。
 ```python
 hub.MultiLabelClassifierTask(
     feature,
@@ -27,4 +27,4 @@ hub.MultiLabelClassifierTask(
 
 **示例**
 
-[多标签分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.2/demo/multi-label-classification/multi_label_classifier.py)
+[多标签分类](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.4/demo/multi_label_classification/multi_label_classifier.py)
