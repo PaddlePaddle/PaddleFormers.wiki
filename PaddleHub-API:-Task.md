@@ -27,6 +27,6 @@ PaddleHub预置了常见任务的Task，每种Task都有自己特有的应用场
 
 如果这些Task不支持您的特定需求，您也可以通过继承BasicTask来实现自己的任务，具体实现细节参见[自定义Task](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task)
 
-## 改写Task内置方法
+## 修改Task内置方法
 
-如果Task内置方法不满足您的需求，您可以通过Task支持的Hook机制改写方法实现，详细信息参见[Hook机制改写Task内置方法](https://github.com/PaddlePaddle/PaddleHub/wiki/%E4%BA%8B%E4%BB%B6%E5%9B%9E%E8%B0%83Hook%E6%9C%BA%E5%88%B6%E6%94%AF%E6%8C%81%E8%87%AA%E5%AE%9A%E4%B9%89%E6%94%B9%E5%86%99Task%E5%86%85%E7%BD%AE%E6%96%B9%E6%B3%95)
+如果Task内置方法不满足您的需求，您可以通过Task支持的Hook机制修改方法实现，详细信息参见[Hook机制改写Task内置方法](https://github.com/PaddlePaddle/PaddleHub/wiki/%E5%A6%82%E4%BD%95%E4%BF%AE%E6%94%B9Task%E5%86%85%E7%BD%AE%E6%96%B9%E6%B3%95%EF%BC%9F)
