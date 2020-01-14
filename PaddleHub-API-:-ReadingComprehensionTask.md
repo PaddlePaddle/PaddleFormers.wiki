@@ -1,5 +1,5 @@
 # Class `hub.ReadingComprehensionTask`
-阅读理解任务Task，继承自[BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask)，该Task基于输入的特征，添加一个全连接层，以及一个或多个全连接层来创建一个阅读理解任务用于finetune，损失函数为交叉熵Loss。
+阅读理解任务Task，继承自[BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask)，该Task基于输入的特征，添加一个全连接层来创建一个阅读理解任务用于Fine-tune，损失函数为交叉熵Loss。
 ```python
 hub.ReadingComprehensionTask(
     feature,
