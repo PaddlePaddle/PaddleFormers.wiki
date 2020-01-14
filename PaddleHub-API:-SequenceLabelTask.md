@@ -1,5 +1,5 @@
 # Class `hub.SequenceLabelTask`
-序列标注Task，继承自[BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask)，该Task基于输入的特征，添加一个全连接层来创建一个序列标注任务用于Fine-tune，度量指标为F1，损失函数为交叉熵Loss。
+序列标注Task，继承自[BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask)，该Task基于输入的特征，添加一个全连接层或者一个全连接层和CRF层来创建一个序列标注任务用于Fine-tune，度量指标为F1，损失函数为交叉熵Loss。
 ```python
 hub.SequenceLabelTask(
     feature,
