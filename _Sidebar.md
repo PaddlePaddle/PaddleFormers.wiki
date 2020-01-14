@@ -19,18 +19,18 @@
     [Task概述](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Task)
 
     [BaseTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-BaseTask)
-
-    [ReadingComprehensionTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API-:-ReadingComprehensionTask)
+    
+    [TextClassifierTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-TextClassifierTask)
 
     [ImageClassifierTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-ImageClassifierTask)
 
-    [MultiLabelClassifierTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-MultiLabelClassifierTask)
-
-    [RegressionTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RegressionTask)
-
     [SequenceLabelTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-SequenceLabelTask)
 
-    [TextClassifierTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-TextClassifierTask)
+    [MultiLabelClassifierTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-MultiLabelClassifierTask)
+
+    [ReadingComprehensionTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API-:-ReadingComprehensionTask)
+
+    [RegressionTask](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RegressionTask)
 
     [自定义Task](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task)
     
