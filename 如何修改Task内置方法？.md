@@ -1,3 +1,5 @@
+了解如何修改Task内置方法，我们首先了解下Task中的事件。
+
 Task定义了[组网事件](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#%E7%BB%84%E7%BD%91%E4%BA%8B%E4%BB%B6)和[运行事件](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#%E8%BF%90%E8%A1%8C%E4%BA%8B%E4%BB%B6)。其中运行事件的工作流程如下图。
 
 <p align="center">
@@ -9,7 +11,7 @@ Task定义了[组网事件](https://github.com/PaddlePaddle/PaddleHub/wiki/Paddl
 * 图中提到的运行设置config参见[RunConfig说明](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
 * "finetune_start_event"，"finetune_end_event"，"predict_start_event"，"predict_end_event"，"eval_start_event"，"eval_end_event"等事件是用于打印相应阶段的日志信息。"save_ckpt_interval_event"事件用于保存当前训练的模型参数。"log_interval_event"事件用于计算模型评价指标以及可视化这些指标。
 
-如果您需要对图中提到的事件的具体实现进行改写，可以通过Task提供的事件回调hook机制进行改写。
+如果您需要对图中提到的事件的具体实现进行修改，可以通过Task提供的事件回调hook机制进行改写。
 
 如你想要改变任务评价指标，如下示例中将PaddleHub默认的accuracy评价指标改为F1评价指标。同时还想用自定义的可视化工具可视化模型训练过程，如下示例将可视化工具改写为tb-paddle。则你需要改写评估方法[log_interval_event](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#_log_interval_event)。这时候你可以用Hook实现。具体使用方法如下：
 
