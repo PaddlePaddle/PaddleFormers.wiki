@@ -29,6 +29,13 @@ PaddleHub是飞桨预训练模型管理和迁移学习工具，通过PaddleHub�
 
 ![PaddleHub-Finetune](https://raw.githubusercontent.com/PaddlePaddle/PaddleHub/release/v1.4/docs/imgs/paddlehub_finetune.jpg)
 
+<p align="center">
+<img src="https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.4/docs/imgs/paddlehub_finetune.gif" hspace='10'/> <br />
+</p>
+
+
+https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.4/docs/imgs/paddlehub_finetune.gif
+
 * 示例合集
 
   PaddleHub提供了使用Finetune-API和预训练模型完成[文本分类](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.4/demo/text_classification)、[序列标注](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.4/demo/sequence_labeling)、[多标签分类](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.4/demo/multi_label_classification)、[图像分类](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.4/demo/image_classification)、[检索式问答任务](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.4/demo/qa_classification)、[回归任务](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.4/demo/regression)、[句子语义相似度计算](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.4/demo/sentence_similarity)、[阅读理解任务](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.4/demo/reading_comprehension)等迁移任务的使用示例，详细参见[demo](https://github.com/PaddlePaddle/PaddleHub/tree/release/v1.4/demo)。
