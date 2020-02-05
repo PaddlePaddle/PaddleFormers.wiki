@@ -130,7 +130,8 @@ class DemoDataset(BaseCVDataset):
             test_list_file="test_list.txt",
             predict_file="predict_list.txt",
             label_list_file="label_list.txt",
-            # label_list=["数据集所有类别"])
+            # label_list=["数据集所有类别"]
+            )
 dataset = DemoDataset()
 ```	
 
