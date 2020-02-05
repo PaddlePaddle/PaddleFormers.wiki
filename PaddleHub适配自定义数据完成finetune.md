@@ -82,12 +82,27 @@ dataset = DemoDataset()
 图片1路径 图片1标签	
 图片2路径 图片2标签	
 ...	
-```	
+```
+	
 label_list.txt的格式如下	
 ```	
 分类1名称	
 分类2名称	
 ...	
+```
+
+示例：
+以[DogCat数据集](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-Dataset#class-hubdatasetdogcatdataset)为示例，train_list.txt/test_list.txt/validate_list.txt内容如下示例
+```
+cat/3270.jpg 0
+cat/646.jpg 0
+dog/12488.jpg 1
+```
+
+label_list.txt内容如下：
+```
+cat
+dog
 ```
 
 ## 自定义数据加载
