@@ -64,17 +64,17 @@ PaddleHub是飞桨预训练模型管理和迁移学习工具，通过PaddleHub�
 
 [实现自定义迁移任务](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task)
 
-[ULMFiT优化策略](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.4/tutorial/strategy_exp.md)
+[ULMFiT优化策略](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.5/docs/tutorial/strategy_exp.md)
 
 ## 服务化部署PaddleHub Serving
 
 PaddleHub Serving是基于PaddleHub的一键模型服务部署工具，能够通过简单的Hub命令行工具轻松启动一个模型预测在线服务。
 其主要包括利用Bert Service实现embedding服务化，以及利用预测模型实现预训练模型预测服务化两大功能。未来还将支持开发者使用PaddleHub Fine-tune API的模型服务化。
 
-关于服务化部署详细信息参见[PaddleHub Serving一键服务部署](https://github.com/PaddlePaddle/PaddleHub/blob/develop/tutorial/serving.md)。
+关于服务化部署详细信息参见[PaddleHub Serving一键服务部署](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.5/docs/tutorial/serving.md)。
 
 ## 超参优化AutoDL Finetuner
 
 深度学习模型往往包含许多的超参数，而这些超参数的取值对模型性能起着至关重要的作用。因为模型参数空间大，目前超参调整都是通过手动，依赖人工经验或者不断尝试，且不同模型、样本数据和场景下不尽相同，所以需要大量尝试，时间成本和资源成本非常浪费。PaddleHub AutoDL Finetuner可以实现自动调整超参数，使得模型性能达到最优水平。它通过多种调优的算法来搜索最优超参。
 
-AutoDL Finetuner详细信息参见[PaddleHub超参优化](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.4/tutorial/autofinetune.md)。
+AutoDL Finetuner详细信息参见[PaddleHub超参优化](https://github.com/PaddlePaddle/PaddleHub/blob/release/v1.5/docs/tutorial/autofinetune.md)。
