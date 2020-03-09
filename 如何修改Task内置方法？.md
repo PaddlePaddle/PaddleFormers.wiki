@@ -35,7 +35,7 @@ def calculate_f1_np(preds, labels):
     return f1
 
 # 自定义评估方法实现
-def calculate_metrics(self, run_states):
+def calculate_metrics(run_states):
     # run_states: list类型，每个元素是一个RunState对象，指明了该step的运行状态
     # 返回评估得分，平均损失值和平局运行速度
     loss_sum = acc_sum = run_examples = 0
