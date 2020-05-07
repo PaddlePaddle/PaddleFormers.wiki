@@ -231,4 +231,4 @@ task.predict()
 ## Property `fetch_list`
 当前env下对应的fetch_list
 
-同时Task还支持事件回调机制，详情[Hook使用](）
+同时Task还支持事件回调机制，详情[Hook使用](https://github.com/PaddlePaddle/PaddleHub/wiki/%E5%A6%82%E4%BD%95%E4%BF%AE%E6%94%B9Task%E5%86%85%E7%BD%AE%E6%96%B9%E6%B3%95%EF%BC%9F)
