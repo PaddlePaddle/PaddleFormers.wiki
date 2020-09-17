@@ -11,9 +11,7 @@ Task定义了[组网事件](https://github.com/PaddlePaddle/PaddleHub/wiki/Paddl
 * 图中提到的运行设置config参见[RunConfig说明](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub-API:-RunConfig)
 * "finetune_start_event"，"finetune_end_event"，"predict_start_event"，"predict_end_event"，"eval_start_event"，"eval_end_event"等事件是用于打印相应阶段的日志信息。"save_ckpt_interval_event"事件用于保存当前训练的模型参数。"log_interval_event"事件用于计算模型评价指标以及可视化这些指标。
 
-如果您需要对图中提到的事件的具体实现进行修改，可以通过Task提供的事件回调hook机制进行改写。
-
-如下示例中将PaddleHub [log_interval_event](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#_log_interval_event)默认的accuracy评价指标改为F1评价指标:
+如果您需要对图中提到的事件的具体实现进行修改，可以通过Task提供的事件回调hook机制进行改写。如下示例中将PaddleHub [log_interval_event](https://github.com/PaddlePaddle/PaddleHub/wiki/PaddleHub:-%E8%87%AA%E5%AE%9A%E4%B9%89Task#_log_interval_event)默认的accuracy评价指标改为F1评价指标:
 
 ```python
 import time
